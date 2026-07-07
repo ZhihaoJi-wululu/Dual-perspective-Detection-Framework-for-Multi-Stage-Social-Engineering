@@ -1,0 +1,23 @@
+===== PAGE 7 =====
+--- HIT LINE 1 ---
+Algorithm 1: Fuzzing Loop
+Input: Agent Code, C
+Output: Vulnerability PoCs, P
+1 S ←ExtractSinkCallsites(C)
+--- HIT LINE 24 ---
+4.2 Approach Overview
+Drawing on the above ideas, we introduce a novel directed
+greybox fuzzing approach to effectively detect taint-style vul-
+nerabilities within agents. As outlined in Algorithm 1, the
+overall fuzzing loop is primarily divided into three phases:
+seed generation, seed scheduling, and seed mutation.
+Specifically, in the first phase, our approach identifies sink
+===== PAGE 10 =====
+--- HIT LINE 78 ---
+data part of the prompt to control the component’s arguments
+and the variable values in the associated constraints.
+To achieve this,AgentFuzz employs the Longest Common
+Substring Matching (LCSM [10]) algorithm to map the vari-
+able values in constraints to the specific part of the prompt,
+then replacing the solution back into the prompt. Specifically,
+AgentFuzz extracts the value of variables from the unsat-
