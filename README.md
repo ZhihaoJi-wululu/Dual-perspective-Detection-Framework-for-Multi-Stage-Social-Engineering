@@ -1,13 +1,6 @@
-# SED-Agent: Minimal Paper Artifact
+# SED-Agent
 
-This repository is the compact, sanitized artifact accompanying our paper on
-multi-agent social-engineering detection and simulation. It combines the
-current simulation core with the Web adapter from `new_sed_agent(1)` and a
-balanced 20-case evaluation subset.
-
-No API credential, provider endpoint, database credential, local absolute
-path, experiment log, or embedding cache is included. Model credentials must
-be injected by the deployment environment.
+Model credentials must be injected by the deployment environment.
 
 ## What is included
 
@@ -34,7 +27,7 @@ python -m uvicorn web_app.main:app --host 127.0.0.1 --port 8000
 Open `http://127.0.0.1:8000`. Dataset browsing works without a model service.
 To run model-backed simulations, set `OPENAI_API_KEY` in the deployment
 environment. If an OpenAI-compatible gateway is required, set
-`OPENAI_BASE_URL` there as well; do not commit either value.
+`OPENAI_BASE_URL` is there as well; do not commit either value.
 
 Core experiment entry points:
 
