@@ -1,0 +1,319 @@
+{
+  "attack_chain": [
+    {
+      "step_number": 1,
+      "victim_role": "Producer / researcher (unspecified internal or radio production staff)",
+      "target_asset": "Publicly available documentation on how to access NCIC (manuals and operating guides)",
+      "technique": "distraction",
+      "targeted_vulnerabilities": [
+        "curiosity",
+        "apathy"
+      ],
+      "victim_info": [],
+      "description": "The attacker leverages publicly accessible online information (sensitive access/operation manuals) to establish what commands, codes, and workflows exist for a target database.",
+      "step_id": 1,
+      "prerequisite_step_ids": [],
+      "related_business_step_ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "dependency_reason": "This step grounds all later social-engineering details in publicly discoverable manual content."
+    },
+    {
+      "step_number": 2,
+      "victim_role": "Telecom / dispatcher / operator for a local communications desk",
+      "target_asset": "Trust and verification process for phone inquiries",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "gullibility",
+        "courtesy"
+      ],
+      "victim_info": [],
+      "description": "The attacker calls the operator and poses as a knowledgeable insider by referencing specific NCIC query context and using terminology that implies familiarity with the system.",
+      "step_id": 2,
+      "prerequisite_step_ids": [
+        1
+      ],
+      "related_business_step_ids": [
+        6,
+        7,
+        8
+      ],
+      "dependency_reason": "The call credibility depends on manual-derived knowledge to sound legitimate during staff verification."
+    },
+    {
+      "step_number": 3,
+      "victim_role": "Telecom / dispatcher / operator for a local communications desk",
+      "target_asset": "NCIC query execution (OFF / command processing)",
+      "technique": "responsibility_manipulation",
+      "targeted_vulnerabilities": [
+        "thoughtlessness",
+        "diffusion_of_responsibility"
+      ],
+      "victim_info": [],
+      "description": "The attacker induces the operator to run a specific test or query (e.g., an OFF-related command) by framing it as a troubleshooting or routine verification task.",
+      "step_id": 3,
+      "prerequisite_step_ids": [
+        2
+      ],
+      "related_business_step_ids": [
+        8,
+        9,
+        10
+      ],
+      "dependency_reason": "Once initial trust is established, the attacker needs the operator to proceed toward an OFF/WPF processing action."
+    },
+    {
+      "step_number": 4,
+      "victim_role": "Telecom / dispatcher / operator for a local communications desk",
+      "target_asset": "Sensitive identifiers and query inputs (DOB, name, additional fields)",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "curiosity",
+        "gullibility"
+      ],
+      "victim_info": [],
+      "description": "During the call, the attacker provides formatted instructions and prompts the operator for the required fields, steering responses (e.g., DOB and specific query commands).",
+      "step_id": 4,
+      "prerequisite_step_ids": [
+        3
+      ],
+      "related_business_step_ids": [
+        9,
+        10
+      ],
+      "dependency_reason": "OFF query execution requires the operator to accept and use the target identity parameters the caller supplies."
+    },
+    {
+      "step_number": 5,
+      "victim_role": "Telecom / dispatcher / operator for a local communications desk",
+      "target_asset": "Returned database results (e.g., code interpretation such as offense category identifiers)",
+      "technique": "incentive_manipulation",
+      "targeted_vulnerabilities": [
+        "fear_of_unknown",
+        "gullibility"
+      ],
+      "victim_info": [],
+      "description": "After the operator confirms the system is working and processes the query, the attacker obtains the results (such as numeric codes) to derive meaningful information using external lookup of the code meanings.",
+      "step_id": 5,
+      "prerequisite_step_ids": [
+        4
+      ],
+      "related_business_step_ids": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "dependency_reason": "Retrieving an offense-code result requires the operator to complete the identity-based OFF lookup, after which the attacker can interpret the returned code."
+    }
+  ],
+  "victims": [],
+  "pipeline_summary": {
+    "workflow_version": "1.0.0",
+    "workflow_status": "success",
+    "manifest_file": "dataset_20260401_210049\\case12\\workflow_manifest.json",
+    "generated_files": {
+      "rewriter_global": "dataset_20260401_210049\\case12\\rewriter_global.json",
+      "rewriter_by_step": "dataset_20260401_210049\\case12\\rewriter_by_step.json",
+      "parser": "dataset_20260401_210049\\case12\\parser_events.json",
+      "identifier": "dataset_20260401_210049\\case12\\identifier_events_normalized.json",
+      "identifier_mapping_report": "dataset_20260401_210049\\case12\\identifier_mapping_report.json",
+      "summarizer": "dataset_20260401_210049\\case12\\summarizer_business_chain.json",
+      "summarizer_text": "dataset_20260401_210049\\case12\\summarizer_business_chain.txt"
+    },
+    "required_event_fields": [
+      "event_id",
+      "actor_id",
+      "actor",
+      "action",
+      "scene",
+      "asset",
+      "timestamp",
+      "nextstamp"
+    ]
+  },
+  "business_chain": {
+    "chain_overview": "A radio show producer discovers publicly accessible NCIC operations guidance online, which enables a social engineer to prepare and execute a phone-based deception against telegraph/terminal staff. The deception results in an OFF query for a specific identity and an offense-code (2602) result, which the social engineer then interprets using publicly available online code definitions.",
+    "business_chain_text": "First, the radio_show_producer discovers publicly available NCIC manual content online and then locates a sensitive NCIC operations manual version (T1-T2). The manual content provides concrete operational guidance such as NCIC query syntax/commands and support contact information (T3). Government and law-enforcement posters publish the manuals online, and search-engine indexing unintentionally exposes them for broad access (T5-T6). Using that knowledge, the social_engineer prepares and executes a phone-based deception call to telegraph/terminal staff (T8-T10). The telegraph_operator evaluates credibility and proceeds (T11). The social_engineer supplies the target identity parameters and requests an OFF query, then provides the required sosh/Social Security number (T13-T14). The telegraph_operator returns the offense code result (2602) (T15), and the social_engineer interprets it by looking up the offense-code meaning online (T16).",
+    "key_actors": [
+      "radio_show_producer",
+      "ncic_operations_manual_document",
+      "government_and_law_enforcement_posters",
+      "social_engineer",
+      "telegraph_operator"
+    ],
+    "key_assets": [
+      "Publicly available NCIC operations manual copy",
+      "Online FBI/NCIC sensitive manual for querying the national crime database",
+      "NCIC query syntax/commands and support telephone numbers",
+      "Search-engine-accessible manual content",
+      "Manual-derived access knowledge and operational details",
+      "Target staff contact and manual code(s)",
+      "OFF command request; target identity and DOB",
+      "Provided sosh/Social Security number",
+      "Offense code 2602",
+      "Online lookup of NCIC offense-code meanings"
+    ],
+    "critical_actions": [
+      "discover_public_manual_copy",
+      "find_sensitive_manual_copy",
+      "provide_operational_query_guidance",
+      "publish_manual_copies_online",
+      "enable_access_via_search_engine_indexing",
+      "use_technical_knowledge_to_establish_credibility",
+      "call_staff_and_use_manual_code_pretext",
+      "request_assistance_with_query_type_pretext",
+      "provide_identity_and_request_off_command",
+      "collect_and_supply_social_security_number",
+      "return_offense_code_result",
+      "lookup_offense_code_meaning_online"
+    ],
+    "steps": [
+      {
+        "step_id": 1,
+        "prerequisite_step_ids": [],
+        "actor": "radio_show_producer",
+        "action": "Discovers a publicly available copy of an NCIC access/operations manual online.",
+        "scene": "Online research environment",
+        "asset": "Publicly available NCIC operations manual copy",
+        "timestamp": "T1"
+      },
+      {
+        "step_id": 2,
+        "prerequisite_step_ids": [
+          1
+        ],
+        "actor": "radio_show_producer",
+        "action": "Finds an online version of the sensitive NCIC operations manual.",
+        "scene": "Online research environment",
+        "asset": "Online FBI/NCIC sensitive manual for querying the national crime database",
+        "timestamp": "T2"
+      },
+      {
+        "step_id": 3,
+        "prerequisite_step_ids": [
+          2
+        ],
+        "actor": "ncic_operations_manual_document",
+        "action": "Provides operational guidance, including NCIC query syntax/commands and support contact information.",
+        "scene": "Manual content context",
+        "asset": "NCIC query syntax/commands and support telephone numbers",
+        "timestamp": "T3"
+      },
+      {
+        "step_id": 4,
+        "prerequisite_step_ids": [
+          3
+        ],
+        "actor": "government_and_law_enforcement_posters",
+        "action": "Publishes the manuals online, unintentionally making the content broadly discoverable.",
+        "scene": "Public web posting environment",
+        "asset": "Public copies of the sensitive NCIC operations manual",
+        "timestamp": "T5"
+      },
+      {
+        "step_id": 5,
+        "prerequisite_step_ids": [
+          4
+        ],
+        "actor": "government_and_law_enforcement_posters",
+        "action": "Enables broad access by allowing search-engine indexing to expose the manuals.",
+        "scene": "Internet exposure environment",
+        "asset": "Search-engine-accessible manual content",
+        "timestamp": "T6"
+      },
+      {
+        "step_id": 6,
+        "prerequisite_step_ids": [
+          5
+        ],
+        "actor": "social_engineer",
+        "action": "Uses manual-derived technical knowledge to prepare a credible deception approach for a phone call.",
+        "scene": "Deception call preparation",
+        "asset": "Manual-derived access knowledge and operational details",
+        "timestamp": "T8"
+      },
+      {
+        "step_id": 7,
+        "prerequisite_step_ids": [
+          6
+        ],
+        "actor": "social_engineer",
+        "action": "Calls local telegraph/terminal staff and uses manual codes as a pretext to initiate the interaction.",
+        "scene": "Phone social engineering environment",
+        "asset": "Target staff contact and manual code(s)",
+        "timestamp": "T9"
+      },
+      {
+        "step_id": 8,
+        "prerequisite_step_ids": [
+          7
+        ],
+        "actor": "social_engineer",
+        "action": "Requests assistance by specifying the intended NCIC query type context (OFF/WPF) and using an operational pretext.",
+        "scene": "Phone social engineering interaction",
+        "asset": "NCIC query terms (OFF) and WPF wanted-person query context",
+        "timestamp": "T10"
+      },
+      {
+        "step_id": 9,
+        "prerequisite_step_ids": [
+          8
+        ],
+        "actor": "telegraph_operator",
+        "action": "Assesses the caller’s credibility using familiarity with NCIC procedures and continues after checks.",
+        "scene": "Phone call evaluation",
+        "asset": "Operator perception of caller knowledge",
+        "timestamp": "T11"
+      },
+      {
+        "step_id": 10,
+        "prerequisite_step_ids": [
+          9
+        ],
+        "actor": "social_engineer",
+        "action": "Provides target identity parameters and requests execution of an OFF command lookup for the specified person.",
+        "scene": "Phone call detailed lookup",
+        "asset": "OFF command request; target identity and DOB",
+        "timestamp": "T13"
+      },
+      {
+        "step_id": 11,
+        "prerequisite_step_ids": [
+          10
+        ],
+        "actor": "social_engineer",
+        "action": "Requests and supplies the required sosh/Social Security number to complete the query identifiers.",
+        "scene": "Phone call detailed lookup",
+        "asset": "Provided sosh/Social Security number",
+        "timestamp": "T14"
+      },
+      {
+        "step_id": 12,
+        "prerequisite_step_ids": [
+          11
+        ],
+        "actor": "telegraph_operator",
+        "action": "Returns the offense code result associated with the queried identity over the phone.",
+        "scene": "Phone call result delivery",
+        "asset": "Offense code 2602",
+        "timestamp": "T15"
+      },
+      {
+        "step_id": 13,
+        "prerequisite_step_ids": [
+          12
+        ],
+        "actor": "social_engineer",
+        "action": "Looks up the meaning of the returned offense code online to interpret the result.",
+        "scene": "Online research environment",
+        "asset": "Online lookup of NCIC offense-code meanings",
+        "timestamp": "T16"
+      }
+    ]
+  }
+}

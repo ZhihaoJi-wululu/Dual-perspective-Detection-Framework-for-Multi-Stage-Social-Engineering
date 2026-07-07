@@ -1,0 +1,280 @@
+{
+  "attack_chain": [
+    {
+      "step_number": 1,
+      "victim_role": "Telephone operator (call transfer gatekeeper)",
+      "target_asset": "IT support / technical support department communication channel",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "courtesy",
+        "gullibility"
+      ],
+      "victim_info": [],
+      "description": "Caller claims authority by asking who is responsible for the computer systems, then leverages the phone operator to transfer the call to technical support (Paul Ahearn).",
+      "step_id": 1,
+      "prerequisite_step_ids": [],
+      "related_business_step_ids": [
+        1
+      ],
+      "dependency_reason": "Entry into the IT/support organization requires successful routing through the switchboard/operator."
+    },
+    {
+      "step_number": 2,
+      "victim_role": "Technical support staff (Paul Ahearn)",
+      "target_asset": "Patch management process for database systems",
+      "technique": "reverse_social_engineering",
+      "targeted_vulnerabilities": [
+        "curiosity",
+        "fear_of_unknown",
+        "gullibility"
+      ],
+      "victim_info": [],
+      "description": "Impersonator poses as a database vendor (SeerWare, 'Edward') and asks whether the client completed an emergency upgrade/patch, framing it as a quality-control check.",
+      "step_id": 2,
+      "prerequisite_step_ids": [
+        1
+      ],
+      "related_business_step_ids": [
+        2
+      ],
+      "dependency_reason": "The vendor-impersonation and emergency patch pretext must occur after reaching Paul via operator transfer."
+    },
+    {
+      "step_number": 3,
+      "victim_role": "Technical support staff (Paul Ahearn)",
+      "target_asset": "Access to software update delivery and installation coordination",
+      "technique": "intimidation_manipulation",
+      "targeted_vulnerabilities": [
+        "fear_of_unknown",
+        "greed",
+        "thoughtlessness"
+      ],
+      "victim_info": [],
+      "description": "Caller warns that not installing may cause intermittent data loss and adds urgency by citing that other companies already lost days of data; requests rapid action.",
+      "step_id": 3,
+      "prerequisite_step_ids": [
+        2
+      ],
+      "related_business_step_ids": [
+        3,
+        4
+      ],
+      "dependency_reason": "Urgency/threat pressure relies on the earlier 'emergency patch status' exchange to create the need for immediate installation coordination."
+    },
+    {
+      "step_number": 4,
+      "victim_role": "Technical support staff (Paul Ahearn)",
+      "target_asset": "Remote access capability (SSH/installation assistance)",
+      "technique": "responsibility_manipulation",
+      "targeted_vulnerabilities": [
+        "courtesy",
+        "diffusion_of_responsibility"
+      ],
+      "victim_info": [],
+      "description": "Caller offers to provide patch media (tape/CD) or have a customer support center remotely install the patch, shifting responsibility to the technical side to cooperate.",
+      "step_id": 4,
+      "prerequisite_step_ids": [
+        3
+      ],
+      "related_business_step_ids": [
+        4,
+        5
+      ],
+      "dependency_reason": "Remote-install coordination is only feasible after Paul is pushed toward agreement to proceed with the patch workflow."
+    },
+    {
+      "step_number": 5,
+      "victim_role": "Technical support staff (Paul Ahearn)",
+      "target_asset": "Remote system connection details and credentials",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "gullibility",
+        "fear_of_unknown",
+        "courtesy"
+      ],
+      "victim_info": [],
+      "description": "When the staff questions unsafe access methods (Telnet) and asks for secure transfer via SSH, the caller prompts for IP address and then elicits credentials (username/password) by continuing the remote-install flow.",
+      "step_id": 5,
+      "prerequisite_step_ids": [
+        4
+      ],
+      "related_business_step_ids": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "dependency_reason": "Credential harvesting depends on the earlier agreement to proceed with remote installation, including the transition toward SSH and the collection of connection details."
+    }
+  ],
+  "victims": [],
+  "pipeline_summary": {
+    "workflow_version": "1.0.0",
+    "workflow_status": "success",
+    "manifest_file": "dataset_20260401_220044\\case29\\workflow_manifest.json",
+    "generated_files": {
+      "rewriter_global": "dataset_20260401_220044\\case29\\rewriter_global.json",
+      "rewriter_by_step": "dataset_20260401_220044\\case29\\rewriter_by_step.json",
+      "parser": "dataset_20260401_220044\\case29\\parser_events.json",
+      "identifier": "dataset_20260401_220044\\case29\\identifier_events_normalized.json",
+      "identifier_mapping_report": "dataset_20260401_220044\\case29\\identifier_mapping_report.json",
+      "summarizer": "dataset_20260401_220044\\case29\\summarizer_business_chain.json",
+      "summarizer_text": "dataset_20260401_220044\\case29\\summarizer_business_chain.txt"
+    },
+    "required_event_fields": [
+      "event_id",
+      "actor_id",
+      "actor",
+      "action",
+      "scene",
+      "asset",
+      "timestamp",
+      "nextstamp"
+    ]
+  },
+  "business_chain": {
+    "chain_overview": "An impersonator routes into IT/technical support, impersonates a database vendor, and coerces Paul Ahearn to install an alleged emergency patch. The impersonator then pivots to remote installation support, negotiates SSH after Telnet is refused, requests the target system IP, and ultimately harvests remote access credentials to enable unauthorized access.",
+    "business_chain_text": "The impersonator first gains entry into the IT support organization by using the switchboard/operator routing to reach the appropriate technical contact. During the technical call with Paul Ahearn, the impersonator poses as the database vendor and falsely claims an emergency patch status, then pressures Paul with urgency and threats of intermittent data loss until Paul agrees to install the patch. After securing agreement and patch delivery/installation coordination, the impersonator pivots to remote installation assistance. When Paul rejects Telnet for security reasons, the impersonator proceeds with SSH, requests Paul’s system IP address, and then collects remote access username and password. This credential harvesting step enables unauthorized remote access under the guise of legitimate patch installation support.",
+    "key_actors": [
+      "Temporary Subject",
+      "Paul Ahearn"
+    ],
+    "key_assets": [
+      "IT support / technical support department communication channel",
+      "Patch management process for database systems",
+      "Access to software update delivery and installation coordination",
+      "Remote access capability (SSH/installation assistance)",
+      "Remote system connection details and credentials"
+    ],
+    "critical_actions": [
+      "Impersonates the database vendor and requests emergency patch status under false authority",
+      "Applies social engineering and urgency threats to obtain agreement to install the emergency patch",
+      "Offers patch delivery and pivots to remote installation pathways",
+      "Negotiates remote access method (refuses/avoids Telnet; proceeds with SSH)",
+      "Requests and receives the target system IP address",
+      "Collects remote access username and password"
+    ],
+    "steps": [
+      {
+        "step_id": 1,
+        "prerequisite_step_ids": [],
+        "actor": "Temporary Subject",
+        "action": "Contacts the IT/support switchboard/operator, asks who is responsible for computer systems, and initiates a transfer into technical support.",
+        "scene": "Telephone call routing (switchboard/operator)",
+        "asset": "IT support / technical support department communication channel",
+        "timestamp": "T1"
+      },
+      {
+        "step_id": 2,
+        "prerequisite_step_ids": [
+          1
+        ],
+        "actor": "Temporary Subject",
+        "action": "Impersonates the database vendor and asks whether the emergency patch/upgrade has been completed.",
+        "scene": "Technical support call with Paul Ahearn",
+        "asset": "Patch management process for database systems",
+        "timestamp": "T2"
+      },
+      {
+        "step_id": 3,
+        "prerequisite_step_ids": [
+          2
+        ],
+        "actor": "Paul Ahearn",
+        "action": "Denies having seen the emergency patch/upgrade and indicates it is not verified from his side.",
+        "scene": "Technical support call with Paul Ahearn",
+        "asset": "Patch management process for database systems",
+        "timestamp": "T3"
+      },
+      {
+        "step_id": 4,
+        "prerequisite_step_ids": [
+          3
+        ],
+        "actor": "Temporary Subject",
+        "action": "Uses urgency and threat of intermittent data loss to push Paul to install the patch soon and proceed with the installation workflow.",
+        "scene": "Technical support call with Paul Ahearn",
+        "asset": "Access to software update delivery and installation coordination",
+        "timestamp": "T4"
+      },
+      {
+        "step_id": 5,
+        "prerequisite_step_ids": [
+          4
+        ],
+        "actor": "Temporary Subject",
+        "action": "Obtains Paul’s agreement and offers patch delivery (e.g., physical media), emphasizing immediate installation after receipt.",
+        "scene": "Technical support call with Paul Ahearn",
+        "asset": "Access to software update delivery and installation coordination",
+        "timestamp": "T5"
+      },
+      {
+        "step_id": 6,
+        "prerequisite_step_ids": [
+          5
+        ],
+        "actor": "Paul Ahearn",
+        "action": "Asks whether he can download the patch from the vendor website (seeking a direct acquisition path).",
+        "scene": "Technical support call with Paul Ahearn",
+        "asset": "Access to software update delivery and installation coordination",
+        "timestamp": "T7"
+      },
+      {
+        "step_id": 7,
+        "prerequisite_step_ids": [
+          6
+        ],
+        "actor": "Temporary Subject",
+        "action": "Escalates to remote installation assistance via a support center, initially proposing dial-up/Telnet, then switching to an SSH-based approach if agreed.",
+        "scene": "Technical support call with Paul Ahearn",
+        "asset": "Remote access capability (SSH/installation assistance)",
+        "timestamp": "T8"
+      },
+      {
+        "step_id": 8,
+        "prerequisite_step_ids": [
+          7
+        ],
+        "actor": "Paul Ahearn",
+        "action": "Rejects Telnet due to security risks, and allows proceeding once SSH is proposed as acceptable.",
+        "scene": "Technical support call with Paul Ahearn",
+        "asset": "Remote access capability (SSH/installation assistance)",
+        "timestamp": "T9"
+      },
+      {
+        "step_id": 9,
+        "prerequisite_step_ids": [
+          8
+        ],
+        "actor": "Temporary Subject",
+        "action": "Confirms SSH availability and requests Paul’s system IP address to initiate the remote connection.",
+        "scene": "Technical support call with Paul Ahearn",
+        "asset": "Remote system connection details and credentials",
+        "timestamp": "T11"
+      },
+      {
+        "step_id": 10,
+        "prerequisite_step_ids": [
+          9
+        ],
+        "actor": "Paul Ahearn",
+        "action": "Provides the requested system IP address for remote access.",
+        "scene": "Technical support call with Paul Ahearn",
+        "asset": "Remote system connection details and credentials",
+        "timestamp": "T12"
+      },
+      {
+        "step_id": 11,
+        "prerequisite_step_ids": [
+          10
+        ],
+        "actor": "Temporary Subject",
+        "action": "Obtains remote access username and password, completing credential collection to enable unauthorized remote access.",
+        "scene": "Technical support call with Paul Ahearn",
+        "asset": "Remote system connection details and credentials",
+        "timestamp": "T13"
+      }
+    ]
+  }
+}

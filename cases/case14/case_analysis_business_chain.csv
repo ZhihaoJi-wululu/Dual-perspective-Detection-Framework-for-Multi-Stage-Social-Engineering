@@ -1,0 +1,16 @@
+﻿step_id,prerequisite_step_ids,actor,action,scene,asset,timestamp
+1,,security_trainer_narrator,Establishes security-awareness expectations and the social-engineering threat model for new employees.,security_awareness_briefing,N/A (awareness framing),T1
+2,1,Andrea Calhoon,Answers an incoming HR call and identifies herself and HR as the recipient.,human_resources_phone_line,HR contact details,T2
+3,2,Alex,"Impersonates the company security department, claiming a security purpose and requesting sensitive HR roster contact data (names and phone numbers).",human_resources_phone_line,New employee roster data (names and phone numbers),T3
+4,3,Alex,Requests an HR extension and confirms a callback time window to continue the request.,human_resources_phone_line,Callback timing (around 4:00 PM),T6
+5,4,Andrea Calhoon,"On callback, discloses the HR-provided employee contact list (names and phone numbers) to the caller.",human_resources_phone_line,HR-provided contact list (names and phone numbers),T7
+6,5,Rosemary Morgan,Receives the follow-up incoming call at her office phone/workspace and engages in the conversation.,office_phone_workspace,Rosemary Morgan's phone-based communication channel,T8
+7,6,Bill Joddy,Verifies Rosemary Morgan’s identity and opens a security/onboarding guidance conversation to build trust.,office_phone_workspace,Rosemary Morgan's name (used for identity verification),T10
+8,7,Bill Joddy,Provides policy guidance on unauthorized software and probes email-security knowledge to increase legitimacy.,office_phone_workspace,Company software and email security policy topics,T11
+9,8,Bill Joddy,Requests Rosemary Morgan’s email address and login/username details to target the account.,office_phone_workspace,Rosemary Morgan's email address and login username,T13
+10,9,Rosemary Morgan,Responds by providing her email address and actual login username format.,office_phone_workspace,Rosemary Morgan's email address and login username,T16
+11,10,Bill Joddy,"Steers into credential compromise by providing phishing/malware attachment guidance, then requesting password-change timing and password composition characteristics.",office_phone_workspace,Password policy context and password trait requirements,T18
+12,11,Rosemary Morgan,Discloses password-change status and provides her current password and its weakness.,office_phone_workspace,Rosemary Morgan's current password,T21
+13,12,Bill Joddy,Provides password hardening instructions with a month-identifier update rule and prompts for formatting/clarification to steer a weak updated password selection.,office_phone_workspace,Password update rule using a month identifier,T22
+14,13,Rosemary Morgan,Clarifies the month-identifier formatting and selects/proposes an updated password format consistent with the guidance.,office_phone_workspace,Proposed updated password format (month-based rule),T24
+15,14,Bill Joddy,"Provides endpoint security maintenance instructions and requests support confirmation, then provides the Information Security support phone number.",office_phone_workspace,Information Security support phone number; endpoint security maintenance instructions,T28

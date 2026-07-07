@@ -1,0 +1,382 @@
+{
+  "attack_chain": [
+    {
+      "step_number": 1,
+      "victim_role": "Public telephone system users (DMV public number exposure)",
+      "target_asset": "DMV telephone contact information (public-facing phone number)",
+      "technique": "reverse_social_engineering",
+      "targeted_vulnerabilities": [
+        "curiosity",
+        "courtesy",
+        "fear_of_unknown"
+      ],
+      "victim_info": [],
+      "description": "The attacker first determines the DMV headquarters public phone number by querying a call directory/phone lookup service.",
+      "step_id": 1,
+      "prerequisite_step_ids": [],
+      "related_business_step_ids": [
+        1
+      ],
+      "dependency_reason": "The attacker needs the correct public DMV entry point to initiate the later social-engineered connection to law-enforcement communications."
+    },
+    {
+      "step_number": 2,
+      "victim_role": "Law enforcement telegraph/communications room staff",
+      "target_asset": "DMV law-enforcement direct (private) hotline numbers and line mapping",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "gullibility",
+        "courtesy",
+        "fear_of_unknown",
+        "thoughtlessness"
+      ],
+      "victim_info": [],
+      "description": "The attacker calls the county communications room, impersonates a person with authorization, and claims he is checking the phone number used by law enforcement to call the DMV. He provides a partially guessed number and elicits the correct private hotline number from the staff.",
+      "step_id": 2,
+      "prerequisite_step_ids": [
+        1
+      ],
+      "related_business_step_ids": [
+        2,
+        3,
+        4
+      ],
+      "dependency_reason": "Without the initial DMV public contact context, the attacker cannot credibly request/obtain the law-enforcement-specific direct-line details from the teletype/communications room."
+    },
+    {
+      "step_number": 3,
+      "victim_role": "Telecommunications / switching technical personnel (state telecom provider)",
+      "target_asset": "Access to the telephone exchange (switch) used to connect law-enforcement calls to DMV",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "gullibility",
+        "courtesy",
+        "fear_of_unknown",
+        "diffusion_of_responsibility"
+      ],
+      "victim_info": [],
+      "description": "The attacker calls the state telecom organization and impersonates a Nortel DMS-100 vendor/technical support contact, requesting transfer to a switch technician. He claims remote software upgrade work and asks for the switch’s trunk/carry-in (access) number so he can perform the upgrade.",
+      "step_id": 3,
+      "prerequisite_step_ids": [
+        2
+      ],
+      "related_business_step_ids": [
+        5,
+        6,
+        7
+      ],
+      "dependency_reason": "To re-route calls, the attacker needs exchange connectivity details (trunk/input and an exchange access path) that can only be obtained after identifying the target law-enforcement call path."
+    },
+    {
+      "step_number": 4,
+      "victim_role": "Switch authentication mechanism (via human password guessing / default credential handling)",
+      "target_asset": "Switch administrative access credentials to control call routing",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "thoughtlessness",
+        "apathy",
+        "gullibility"
+      ],
+      "victim_info": [],
+      "description": "After obtaining the switch access details, the attacker logs in by leveraging known/default username patterns and repeatedly trying likely common passwords until access is granted.",
+      "step_id": 4,
+      "prerequisite_step_ids": [
+        3
+      ],
+      "related_business_step_ids": [
+        8,
+        9
+      ],
+      "dependency_reason": "Exchange administration changes require successful authentication; access details obtained from the technician are prerequisites for credential guessing/login attempts."
+    },
+    {
+      "step_number": 5,
+      "victim_role": "Switch call-routing logic (operational systems and processes)",
+      "target_asset": "Call routing from law enforcement to DMV (enabling call diversion)",
+      "technique": "intimidation_manipulation",
+      "targeted_vulnerabilities": [
+        "apathy",
+        "thoughtlessness"
+      ],
+      "victim_info": [],
+      "description": "With authenticated access, the attacker enumerates the lines/paths used for law-enforcement calls to DMV, then adds call-forwarding/diversion rules on a selected line so incoming calls are rerouted to attacker-controlled mobile service.",
+      "step_id": 5,
+      "prerequisite_step_ids": [
+        4
+      ],
+      "related_business_step_ids": [
+        10,
+        11
+      ],
+      "dependency_reason": "Call forwarding must be configured on the correct exchange line associated with the DMV law-enforcement route, which depends on authenticated administration and routing enumeration."
+    },
+    {
+      "step_number": 6,
+      "victim_role": "Law enforcement officers / detectives contacting DMV",
+      "target_asset": "DMV query identifiers and data request workflow",
+      "technique": "reverse_social_engineering",
+      "targeted_vulnerabilities": [
+        "gullibility",
+        "courtesy",
+        "fear_of_unknown",
+        "curiosity"
+      ],
+      "victim_info": [],
+      "description": "The attacker, now receiving the diverted calls, impersonates a DMV contact. He collects identity-related details and extracts query codes used to request DMV records, while terminating calls smoothly by claiming system/computer issues and requesting the requester call back for assistance.",
+      "step_id": 6,
+      "prerequisite_step_ids": [
+        5
+      ],
+      "related_business_step_ids": [
+        12,
+        13
+      ],
+      "dependency_reason": "The attacker can only collect officer/identity and verification data if the diversion is already active and the redirected calls reach the attacker instead of the legitimate DMV intake process."
+    },
+    {
+      "step_number": 7,
+      "victim_role": "DMV call intake process and participating investigative units (ongoing callers)",
+      "target_asset": "Sustained access to law-enforcement-origin DMV queries and identifiers",
+      "technique": "responsibility_manipulation",
+      "targeted_vulnerabilities": [
+        "diffusion_of_responsibility",
+        "apathy",
+        "gullibility"
+      ],
+      "victim_info": [],
+      "description": "Over subsequent months, the attacker repeatedly re-accesses the switch and maintains/activates call-forwarding so additional diverted officer calls yield more query codes and authorization-like identifiers.",
+      "step_id": 7,
+      "prerequisite_step_ids": [
+        5,
+        6
+      ],
+      "related_business_step_ids": [
+        14,
+        15,
+        16
+      ],
+      "dependency_reason": "Long-term harvesting requires the diversion workflow to remain controllable across sessions (restarting exchange access and re-enabling forwarding), not just the initial successful data capture."
+    }
+  ],
+  "victims": [],
+  "pipeline_summary": {
+    "workflow_version": "1.0.0",
+    "workflow_status": "success",
+    "manifest_file": "dataset_20260401_220044\\case18\\workflow_manifest.json",
+    "generated_files": {
+      "rewriter_global": "dataset_20260401_220044\\case18\\rewriter_global.json",
+      "rewriter_by_step": "dataset_20260401_220044\\case18\\rewriter_by_step.json",
+      "parser": "dataset_20260401_220044\\case18\\parser_events.json",
+      "identifier": "dataset_20260401_220044\\case18\\identifier_events_normalized.json",
+      "identifier_mapping_report": "dataset_20260401_220044\\case18\\identifier_mapping_report.json",
+      "summarizer": "dataset_20260401_220044\\case18\\summarizer_business_chain.json",
+      "summarizer_text": "dataset_20260401_220044\\case18\\summarizer_business_chain.txt"
+    },
+    "required_event_fields": [
+      "event_id",
+      "actor_id",
+      "actor",
+      "action",
+      "scene",
+      "asset",
+      "timestamp",
+      "nextstamp"
+    ]
+  },
+  "business_chain": {
+    "chain_overview": "Eric obtains DMV law-enforcement contact numbers via phone social engineering, gains access to a telephone exchange by impersonating telecom/vendor/technical support roles, and administers exchange routing. He configures call forwarding (with a busy/trigger condition) to divert targeted law-enforcement calls to his prepaid mobile, then impersonates DMV communications to collect officer and identity/verification details. After harvesting, he disables forwarding and repeats the process across subsequent months.",
+    "business_chain_text": "Eric starts by obtaining the DMV public headquarters phone number via phone directory lookup, then social-engineers a connection from the sheriff's office to the teletype room. Through impersonation, he obtains a claimed law-enforcement calling number and the teletype officer verifies the request and provides the confirmed DMV law-enforcement direct-line number. With the target routing identified, Eric reconnoiters the telephone exchange and impersonates telecom/vendor and technical support roles to obtain exchange trunk/input details and an exchange access phone number from an exchange technician. He attempts to authenticate to the exchange with default/guessed credentials, enumerates DMV law-enforcement-connected lines, and analyzes call-hunting/routing behavior. He then configures call forwarding on line 18 to a prepaid mobile number with a busy/trigger condition so diverted law-enforcement calls reliably reach him. During diverted calls, he impersonates DMV communications, answers officers, and extracts/records sensitive identity and verification details, then terminates calls under a technical excuse. After collection, he returns to the exchange to disable forwarding and repeats the same exchange access and call-forwarding harvest operation over subsequent months.",
+    "key_actors": [
+      "Eric",
+      "Teletype officer",
+      "Exchange technician"
+    ],
+    "key_assets": [
+      "DMV public headquarters number 503-555-5000",
+      "Claimed law-enforcement number 503-555-5753",
+      "DMV law-enforcement direct-line number 503-555-6127",
+      "Exchange access phone number",
+      "Default exchange account name NTAS",
+      "Prepaid mobile phone number",
+      "Exchange trunk/input number",
+      "DMV law-enforcement routing; list of 20 lines",
+      "Line 18 call-forwarding setting",
+      "Line 18 call-forwarding trigger condition",
+      "Collected identity/verification data (query code, driver license number, birth date)"
+    ],
+    "critical_actions": [
+      "Obtain the DMV law-enforcement direct-line number by impersonating an authorized caller and passing verification with the teletype officer",
+      "Obtain exchange trunk/input and access details by impersonating telecom/vendor/technical support and receiving information from an exchange technician",
+      "Authenticate to the exchange using default/guessed credentials",
+      "Enumerate and analyze exchange routing/call-hunting for the DMV law-enforcement call path",
+      "Configure call forwarding on line 18 to a prepaid mobile with a busy/trigger condition",
+      "Receive redirected law-enforcement calls and impersonate DMV communications to collect officer and identity/verification details",
+      "Disable call forwarding after data collection and repeat the operation over subsequent months"
+    ],
+    "steps": [
+      {
+        "step_id": 1,
+        "prerequisite_step_ids": [],
+        "actor": "Eric",
+        "action": "Look up the DMV public headquarters phone number via phone directory services.",
+        "scene": "phone_directory_lookup",
+        "asset": "DMV public headquarters number 503-555-5000",
+        "timestamp": "T1"
+      },
+      {
+        "step_id": 2,
+        "prerequisite_step_ids": [
+          1
+        ],
+        "actor": "Eric",
+        "action": "Call the sheriff's office and request connection to the teletype room for records/document routing.",
+        "scene": "phone_contact_center",
+        "asset": "Sheriff's office teletype room",
+        "timestamp": "T2"
+      },
+      {
+        "step_id": 3,
+        "prerequisite_step_ids": [
+          2
+        ],
+        "actor": "Eric",
+        "action": "Impersonate an authorized caller to obtain a law-enforcement calling number used for DMV communications.",
+        "scene": "teletype_room_conversation",
+        "asset": "Claimed law-enforcement number 503-555-5753",
+        "timestamp": "T3"
+      },
+      {
+        "step_id": 4,
+        "prerequisite_step_ids": [
+          3
+        ],
+        "actor": "Teletype officer",
+        "action": "Verify Eric's claimed identity and provide the confirmed DMV law-enforcement direct-line number.",
+        "scene": "teletype_room_identity_verification",
+        "asset": "DMV law-enforcement direct-line number 503-555-6127",
+        "timestamp": "T4"
+      },
+      {
+        "step_id": 5,
+        "prerequisite_step_ids": [
+          4
+        ],
+        "actor": "Eric",
+        "action": "Reconnaissance planning to identify the exchange configuration and line scope needed to target DMV law-enforcement call routing.",
+        "scene": "prepositioning_planning",
+        "asset": "Target telephone exchange configuration",
+        "timestamp": "T6"
+      },
+      {
+        "step_id": 6,
+        "prerequisite_step_ids": [
+          5
+        ],
+        "actor": "Eric",
+        "action": "Impersonate a telecom/vendor representative and obtain a transfer to an exchange technician.",
+        "scene": "phone_call_state_telecom_office",
+        "asset": "DMS-100 exchange technician contact path",
+        "timestamp": "T7"
+      },
+      {
+        "step_id": 7,
+        "prerequisite_step_ids": [
+          6
+        ],
+        "actor": "Eric",
+        "action": "Impersonate technical support to request the exchange trunk/input details needed for remote upgrade/access.",
+        "scene": "exchange_technician_conversation",
+        "asset": "Exchange trunk/input number",
+        "timestamp": "T8"
+      },
+      {
+        "step_id": 8,
+        "prerequisite_step_ids": [
+          7
+        ],
+        "actor": "Exchange technician",
+        "action": "Disclose the exchange access phone number and related access information.",
+        "scene": "exchange_access_details_handover",
+        "asset": "Exchange access phone number",
+        "timestamp": "T9"
+      },
+      {
+        "step_id": 9,
+        "prerequisite_step_ids": [
+          8
+        ],
+        "actor": "Eric",
+        "action": "Attempt authentication to the exchange using default account name and guessed passwords.",
+        "scene": "exchange_login_attempts",
+        "asset": "Default exchange account name NTAS; guessed passwords",
+        "timestamp": "T10"
+      },
+      {
+        "step_id": 10,
+        "prerequisite_step_ids": [
+          9
+        ],
+        "actor": "Eric",
+        "action": "Query exchange administration data, enumerate DMV law-enforcement-connected lines, and analyze call-hunting/routing behavior.",
+        "scene": "exchange_administration_interface",
+        "asset": "DMV law-enforcement routing; list of 20 lines",
+        "timestamp": "T11"
+      },
+      {
+        "step_id": 11,
+        "prerequisite_step_ids": [
+          10
+        ],
+        "actor": "Eric",
+        "action": "Configure call forwarding on line 18 to a prepaid mobile number using a busy/trigger condition so diverted calls reliably route to the destination.",
+        "scene": "exchange_configuration_changes",
+        "asset": "Line 18 call-forwarding setting; Line 18 call-forwarding trigger condition; Prepaid mobile phone number",
+        "timestamp": "T13"
+      },
+      {
+        "step_id": 12,
+        "prerequisite_step_ids": [
+          11
+        ],
+        "actor": "Eric",
+        "action": "Receive redirected law-enforcement calls and impersonate DMV communications during the diverted sessions to collect officer and identity/verification information.",
+        "scene": "phone_call_reception",
+        "asset": "Redirected inbound calls; Eric's phone",
+        "timestamp": "T15"
+      },
+      {
+        "step_id": 13,
+        "prerequisite_step_ids": [
+          12
+        ],
+        "actor": "Eric",
+        "action": "Answer calls and extract/record sensitive identifiers (including Soundex-related records request context, query code, driver license number, and birth date), then terminate the call under a technical excuse.",
+        "scene": "telephone_call_verification_and_closure",
+        "asset": "Collected identity/verification data (query code, driver license number, birth date)",
+        "timestamp": "T18"
+      },
+      {
+        "step_id": 14,
+        "prerequisite_step_ids": [
+          13
+        ],
+        "actor": "Eric",
+        "action": "Return to the exchange and disable call forwarding after harvesting the required details.",
+        "scene": "exchange_access_after_collection",
+        "asset": "Collected query codes; call-forwarding configuration",
+        "timestamp": "T19"
+      },
+      {
+        "step_id": 15,
+        "prerequisite_step_ids": [
+          14
+        ],
+        "actor": "Eric",
+        "action": "Repeat the exchange access and call-forwarding diversion/harvest operation over subsequent months to collect additional officer identity information.",
+        "scene": "multi_month_repeat_operations",
+        "asset": "Exchange access; call-forwarding capability; additional harvested officer identity data",
+        "timestamp": "T20"
+      }
+    ]
+  }
+}

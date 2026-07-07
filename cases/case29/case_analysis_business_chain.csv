@@ -1,0 +1,16 @@
+﻿step_id,prerequisite_step_ids,actor,action,scene,asset,timestamp
+1,,Arturo,"Observes his apartment from a distance and confirms raid aftermath (e.g., lights off)",street,Arturo's apartment windows/lights,T1
+2,1,Arturo,Questions a neighbor to learn what the police removed and raid outcomes,residential_doorway,Neighbor's information about the raid,T2
+3,2,Arturo,Inspects police paperwork and discovers his computer is missing,residential_apartment_interior,Police notice/document; missing computer,T4
+4,3,Arturo,Flees to a friend and initiates a remote workflow to retrieve warrant-related documents,friend_location,Arturo's temporary hiding location,T5
+5,4,Arturo,Requests copy-shop fax contact/details to set up fax-based document delivery and initiates authority-seeking,district_attorney_office,DA office staff contact channel / fax delivery setup,T6
+6,5,DA_case_records_staff_member,Confirms warrant issuance authority and explains the process/case linkage for retrieving warrant-related documents,district_attorney_office,Claim of authority to issue search warrants; address-linked case descriptor,T8
+7,6,Arturo,"Uses pretext and urgency to provide required details, request specific copies, and obtain approval to copy and route for delivery (fax)",district_attorney_office,Request for written testimony and warrant copies,T13
+8,7,DA_case_records_staff_member,Approves copying/pickup transition and directs fax handling logistics via the clerks’ office fax access,district_attorney_office,Fax machine access via clerks' office downstairs,T16
+9,8,clerks_office_staff_member,Requires billing/payment authorization through a financial account to enable processing,clerk_office,Clerks' office billing requirement (financial account),T20
+10,9,Arturo,Impersonates/engineers authority to obtain the DA financial billing account number and supplies billing details,district_attorney_office,DA office financial billing account number,T22
+11,10,da_front_desk_staff_member,Discloses the financial account number to complete billing authorization,district_attorney_office,Financial account number,T23
+12,11,Arturo,"Verifies fax status, assesses surveillance risk, and social-engineers copy-shop operations to obtain manager identity and route fax to the correct branch",travel_and_planning_area,Copy shop manager contact and store fax routing / fax transmission confirmation,T25
+13,12,copy_shop_manager,Authorizes internal transfer of the incoming fax to the intended branch for Arturo’s collection,copy_shop_branch,Fax transfer to Hartfield branch,T29
+14,13,Arturo,"Collects the faxed documents, directs disposal of physical documents to reduce traces, and attempts suppression of copy-shop operational records",copy_shop_branch,Received fax; discarded physical documents; operational logs/records,T30
+15,14,Arturo,"Leaves with the fax before follow-up staff arrive, reviews the documents, then escapes across state lines to plan an identity change",state_border,Written testimony and search warrant content; new identity plan,T35

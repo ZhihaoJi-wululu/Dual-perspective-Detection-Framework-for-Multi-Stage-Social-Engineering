@@ -1,0 +1,8 @@
+﻿step_id,prerequisite_step_ids,actor,action,scene,asset,timestamp
+1,,Turner,Works at a CIA-contracted research facility,Research facility workplace,CIA contract research facility,T1
+2,1,Turner,Discovers coworkers have been murdered,Research facility interior,Coworkers (deceased),T2
+3,2,Turner,Assesses the threat and starts figuring out the attacker,Research facility interior,Turner’s situational awareness / threat assessment,T3
+4,3,Turner,Obtains the attacker’s/killer’s phone number,Undisclosed indoor location,Killer’s phone number,T4
+5,4,Turner,Uses telephone operator knowledge to plan and initiate a CNA directory lookup call,Narrative planning and call preparation,Turner’s telephone switching and procedural knowledge,T5
+6,5,Turner,Dials CNA and requests a directory lookup for the specific phone number,Ongoing telephone call with CNA operator,CNA directory service,T7
+7,6,Coleman,Requests the caller to hold and provides the directory result (address/name) for the number,Ongoing telephone call with CNA operator,CNA directory result (address/name),T10

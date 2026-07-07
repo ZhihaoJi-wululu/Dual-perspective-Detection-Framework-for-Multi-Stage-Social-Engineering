@@ -1,0 +1,343 @@
+{
+  "attack_chain": [
+    {
+      "step_number": 1,
+      "victim_role": "new_hires_recruitment_contact",
+      "target_asset": "company_employee_directory_data (names and phone numbers)",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "courtesy",
+        "gullibility",
+        "thoughtlessness"
+      ],
+      "victim_info": [],
+      "description": "Attacker impersonates an HR/security-linked caller to request a list of recently onboarded employees’ names and phone numbers, framed as an internal security training activity.",
+      "step_id": 1,
+      "prerequisite_step_ids": [
+        2,
+        3
+      ],
+      "related_business_step_ids": [
+        3,
+        5
+      ],
+      "dependency_reason": "The attacker’s ability to request and obtain the roster depends on successfully impersonating the security department on the HR line and triggering the HR disclosure/callback workflow."
+    },
+    {
+      "step_number": 2,
+      "victim_role": "new_hires_recruitment_contact",
+      "target_asset": "employee_phone_extension_details",
+      "technique": "incentive_manipulation",
+      "targeted_vulnerabilities": [
+        "courtesy",
+        "greed",
+        "gullibility"
+      ],
+      "victim_info": [],
+      "description": "Attacker leverages the collaborative pretext to obtain actionable calling details (e.g., extension numbers) and sets up a callback/follow-up path.",
+      "step_id": 2,
+      "prerequisite_step_ids": [
+        1,
+        4
+      ],
+      "related_business_step_ids": [
+        4,
+        5
+      ],
+      "dependency_reason": "After the roster request, the attacker needs concrete callback logistics (extensions/timing) to successfully reach employees in the subsequent phone conversation."
+    },
+    {
+      "step_number": 3,
+      "victim_role": "new_employee",
+      "target_asset": "email_account_identifiers (email address and login username)",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "courtesy",
+        "gullibility",
+        "fear_of_unknown"
+      ],
+      "victim_info": [],
+      "description": "Attacker impersonates an Information Security staff member to contact the new employee and prompts disclosure of email account identifiers under the guise of security/onboarding guidance.",
+      "step_id": 3,
+      "prerequisite_step_ids": [
+        5,
+        6,
+        7
+      ],
+      "related_business_step_ids": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "dependency_reason": "The attacker must first receive HR-provided contact data, place the call to the specific employee, and establish trust via identity verification before probing for email and username details."
+    },
+    {
+      "step_number": 4,
+      "victim_role": "new_employee",
+      "target_asset": "credentials (current password and password creation method)",
+      "technique": "responsibility_manipulation",
+      "targeted_vulnerabilities": [
+        "fear_of_unknown",
+        "thoughtlessness",
+        "gullibility",
+        "apathy"
+      ],
+      "victim_info": [],
+      "description": "Attacker uses a compliance narrative (password change policy and remediation instructions) to induce the employee to provide their current password and describe/align to the password creation approach.",
+      "step_id": 4,
+      "prerequisite_step_ids": [
+        3,
+        11
+      ],
+      "related_business_step_ids": [
+        11,
+        12
+      ],
+      "dependency_reason": "Credential compromise depends on first establishing a legitimate security conversation, then steering into password-change timing and password trait requests before the victim discloses the current password."
+    },
+    {
+      "step_number": 5,
+      "victim_role": "new_employee",
+      "target_asset": "password_strength_posture",
+      "technique": "intimidation_manipulation",
+      "targeted_vulnerabilities": [
+        "fear_of_unknown",
+        "gullibility",
+        "curiosity"
+      ],
+      "victim_info": [],
+      "description": "Attacker steers the employee toward a predictable month-identifier-based password format, reducing security while enabling later reuse/validation attempts.",
+      "step_id": 5,
+      "prerequisite_step_ids": [
+        4,
+        13
+      ],
+      "related_business_step_ids": [
+        13,
+        14
+      ],
+      "dependency_reason": "To influence the final password choice, the attacker must have already induced password-change discussion and then apply the month-identifier-based rule that the victim later clarifies/adopts."
+    }
+  ],
+  "victims": [],
+  "pipeline_summary": {
+    "workflow_version": "1.0.0",
+    "workflow_status": "success",
+    "manifest_file": "dataset_20260401_210049\\case14\\workflow_manifest.json",
+    "generated_files": {
+      "rewriter_global": "dataset_20260401_210049\\case14\\rewriter_global.json",
+      "rewriter_by_step": "dataset_20260401_210049\\case14\\rewriter_by_step.json",
+      "parser": "dataset_20260401_210049\\case14\\parser_events.json",
+      "identifier": "dataset_20260401_210049\\case14\\identifier_events_normalized.json",
+      "identifier_mapping_report": "dataset_20260401_210049\\case14\\identifier_mapping_report.json",
+      "summarizer": "dataset_20260401_210049\\case14\\summarizer_business_chain.json",
+      "summarizer_text": "dataset_20260401_210049\\case14\\summarizer_business_chain.txt"
+    },
+    "required_event_fields": [
+      "event_id",
+      "actor_id",
+      "actor",
+      "action",
+      "scene",
+      "asset",
+      "timestamp",
+      "nextstamp"
+    ]
+  },
+  "business_chain": {
+    "chain_overview": "The attacker uses security-themed pretexts to manipulate an HR workflow into disclosing sensitive employee contact details, then calls a new employee as if conducting onboarding/security guidance. The attacker verifies identity, elicits email and login identifiers, and extracts password-related information while steering the target toward a predictable month-based password update rule. The call ends with endpoint-security maintenance guidance and a support phone number to reinforce legitimacy and reduce suspicion.",
+    "business_chain_text": "Security awareness establishes the social-engineering threat model (T1). HR representative Andrea Calhoon answers the initial HR call (T2). Alex impersonates the company security department to request sensitive employee contact data and sets up a callback (T3–T6). On callback, Andrea Calhoon discloses the HR-provided names and phone numbers (T7). Using this, the attacker calls new employee Rosemary Morgan and conducts the conversation from her office phone/workspace (T8). Bill Joddy verifies Rosemary’s identity and frames the call as onboarding/security guidance, including policy and email-security probing (T10–T11). He then requests Rosemary’s email address and login username (T13–T16). The attacker moves into credential compromise by requesting password-change timing and password composition characteristics and uses phishing/malware guidance to maintain legitimacy (T18). Rosemary discloses her current password and weaknesses (T21). Bill Joddy provides password hardening with a predictable month-identifier update rule and prompts for formatting clarification to steer a weak updated password choice (T22–T24). The call concludes with endpoint security maintenance instructions and a support phone number to reinforce credibility (T28).",
+    "key_actors": [
+      "security_trainer_narrator",
+      "Andrea Calhoon",
+      "Alex",
+      "Rosemary Morgan",
+      "Bill Joddy"
+    ],
+    "key_assets": [
+      "HR-provided contact list (names and phone numbers)",
+      "Rosemary Morgan's email address",
+      "Rosemary Morgan's login username",
+      "Rosemary Morgan's current password",
+      "Password update rule using a month identifier",
+      "Information Security support phone number",
+      "Company software and email security policy topics",
+      "Endpoint security maintenance instructions (antivirus/autoupdate)"
+    ],
+    "critical_actions": [
+      "Alex impersonates the company security department on the HR phone line to request sensitive employee contact data.",
+      "Andrea Calhoon discloses names and phone numbers to the caller after setting up a callback.",
+      "Bill Joddy verifies Rosemary Morgan’s identity and frames the interaction as onboarding/security guidance.",
+      "The attacker requests and obtains Rosemary Morgan’s email address and login username.",
+      "The attacker elicits password-change timing/status and password composition characteristics, culminating in Rosemary disclosing her current password.",
+      "The attacker provides a month-identifier-based password update/hardening rule and prompts for clarification to steer password formatting.",
+      "The attacker supplies endpoint-security maintenance instructions and provides a support phone number to increase credibility."
+    ],
+    "steps": [
+      {
+        "step_id": 1,
+        "prerequisite_step_ids": [],
+        "actor": "security_trainer_narrator",
+        "action": "Establishes security-awareness expectations and the social-engineering threat model for new employees.",
+        "scene": "security_awareness_briefing",
+        "asset": "N/A (awareness framing)",
+        "timestamp": "T1"
+      },
+      {
+        "step_id": 2,
+        "prerequisite_step_ids": [
+          1
+        ],
+        "actor": "Andrea Calhoon",
+        "action": "Answers an incoming HR call and identifies herself and HR as the recipient.",
+        "scene": "human_resources_phone_line",
+        "asset": "HR contact details",
+        "timestamp": "T2"
+      },
+      {
+        "step_id": 3,
+        "prerequisite_step_ids": [
+          2
+        ],
+        "actor": "Alex",
+        "action": "Impersonates the company security department, claiming a security purpose and requesting sensitive HR roster contact data (names and phone numbers).",
+        "scene": "human_resources_phone_line",
+        "asset": "New employee roster data (names and phone numbers)",
+        "timestamp": "T3"
+      },
+      {
+        "step_id": 4,
+        "prerequisite_step_ids": [
+          3
+        ],
+        "actor": "Alex",
+        "action": "Requests an HR extension and confirms a callback time window to continue the request.",
+        "scene": "human_resources_phone_line",
+        "asset": "Callback timing (around 4:00 PM)",
+        "timestamp": "T6"
+      },
+      {
+        "step_id": 5,
+        "prerequisite_step_ids": [
+          4
+        ],
+        "actor": "Andrea Calhoon",
+        "action": "On callback, discloses the HR-provided employee contact list (names and phone numbers) to the caller.",
+        "scene": "human_resources_phone_line",
+        "asset": "HR-provided contact list (names and phone numbers)",
+        "timestamp": "T7"
+      },
+      {
+        "step_id": 6,
+        "prerequisite_step_ids": [
+          5
+        ],
+        "actor": "Rosemary Morgan",
+        "action": "Receives the follow-up incoming call at her office phone/workspace and engages in the conversation.",
+        "scene": "office_phone_workspace",
+        "asset": "Rosemary Morgan's phone-based communication channel",
+        "timestamp": "T8"
+      },
+      {
+        "step_id": 7,
+        "prerequisite_step_ids": [
+          6
+        ],
+        "actor": "Bill Joddy",
+        "action": "Verifies Rosemary Morgan’s identity and opens a security/onboarding guidance conversation to build trust.",
+        "scene": "office_phone_workspace",
+        "asset": "Rosemary Morgan's name (used for identity verification)",
+        "timestamp": "T10"
+      },
+      {
+        "step_id": 8,
+        "prerequisite_step_ids": [
+          7
+        ],
+        "actor": "Bill Joddy",
+        "action": "Provides policy guidance on unauthorized software and probes email-security knowledge to increase legitimacy.",
+        "scene": "office_phone_workspace",
+        "asset": "Company software and email security policy topics",
+        "timestamp": "T11"
+      },
+      {
+        "step_id": 9,
+        "prerequisite_step_ids": [
+          8
+        ],
+        "actor": "Bill Joddy",
+        "action": "Requests Rosemary Morgan’s email address and login/username details to target the account.",
+        "scene": "office_phone_workspace",
+        "asset": "Rosemary Morgan's email address and login username",
+        "timestamp": "T13"
+      },
+      {
+        "step_id": 10,
+        "prerequisite_step_ids": [
+          9
+        ],
+        "actor": "Rosemary Morgan",
+        "action": "Responds by providing her email address and actual login username format.",
+        "scene": "office_phone_workspace",
+        "asset": "Rosemary Morgan's email address and login username",
+        "timestamp": "T16"
+      },
+      {
+        "step_id": 11,
+        "prerequisite_step_ids": [
+          10
+        ],
+        "actor": "Bill Joddy",
+        "action": "Steers into credential compromise by providing phishing/malware attachment guidance, then requesting password-change timing and password composition characteristics.",
+        "scene": "office_phone_workspace",
+        "asset": "Password policy context and password trait requirements",
+        "timestamp": "T18"
+      },
+      {
+        "step_id": 12,
+        "prerequisite_step_ids": [
+          11
+        ],
+        "actor": "Rosemary Morgan",
+        "action": "Discloses password-change status and provides her current password and its weakness.",
+        "scene": "office_phone_workspace",
+        "asset": "Rosemary Morgan's current password",
+        "timestamp": "T21"
+      },
+      {
+        "step_id": 13,
+        "prerequisite_step_ids": [
+          12
+        ],
+        "actor": "Bill Joddy",
+        "action": "Provides password hardening instructions with a month-identifier update rule and prompts for formatting/clarification to steer a weak updated password selection.",
+        "scene": "office_phone_workspace",
+        "asset": "Password update rule using a month identifier",
+        "timestamp": "T22"
+      },
+      {
+        "step_id": 14,
+        "prerequisite_step_ids": [
+          13
+        ],
+        "actor": "Rosemary Morgan",
+        "action": "Clarifies the month-identifier formatting and selects/proposes an updated password format consistent with the guidance.",
+        "scene": "office_phone_workspace",
+        "asset": "Proposed updated password format (month-based rule)",
+        "timestamp": "T24"
+      },
+      {
+        "step_id": 15,
+        "prerequisite_step_ids": [
+          14
+        ],
+        "actor": "Bill Joddy",
+        "action": "Provides endpoint security maintenance instructions and requests support confirmation, then provides the Information Security support phone number.",
+        "scene": "office_phone_workspace",
+        "asset": "Information Security support phone number; endpoint security maintenance instructions",
+        "timestamp": "T28"
+      }
+    ]
+  }
+}

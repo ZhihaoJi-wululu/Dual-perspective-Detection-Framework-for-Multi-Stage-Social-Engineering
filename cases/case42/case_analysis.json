@@ -1,0 +1,362 @@
+{
+  "attack_chain": [
+    {
+      "step_number": 1,
+      "victim_role": "Security guard on duty (front lobby)",
+      "target_asset": "Marchand Systems building access/physical presence enabling entry to computer room",
+      "technique": "reverse_social_engineering",
+      "targeted_vulnerabilities": [
+        "courtesy",
+        "fear_of_unknown"
+      ],
+      "victim_info": [],
+      "description": "Attacker calls the building at night with an urgent pretext that a car broke down and claims he urgently needs help, persuading a security guard to assist and direct him toward the relevant authority and location.",
+      "step_id": 1,
+      "prerequisite_step_ids": [],
+      "related_business_step_ids": [
+        1
+      ],
+      "dependency_reason": "Initial deception is required to obtain routing/coordination for movement toward the computer room."
+    },
+    {
+      "step_number": 2,
+      "victim_role": "Security guard on duty (handles call and facilitates routing)",
+      "target_asset": "Coordination/dispatch process to reach the security manager",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "gullibility",
+        "curiosity"
+      ],
+      "victim_info": [],
+      "description": "Attacker leverages impersonation of an emergency requester to get the guard to act as an intermediary and enable movement toward the computer room.",
+      "step_id": 2,
+      "prerequisite_step_ids": [
+        1
+      ],
+      "related_business_step_ids": [
+        2
+      ],
+      "dependency_reason": "The intermediary routing depends on the earlier urgent-impersonation call establishing credibility."
+    },
+    {
+      "step_number": 3,
+      "victim_role": "Security manager Isaiah Adams",
+      "target_asset": "Computer room terminal with privileged access",
+      "technique": "intimidation_manipulation",
+      "targeted_vulnerabilities": [
+        "fear_of_unknown",
+        "courtesy"
+      ],
+      "victim_info": [],
+      "description": "Attacker requests assistance from the security manager, providing a plausible urgency and steering the manager to the computer room by suggesting where to go.",
+      "step_id": 3,
+      "prerequisite_step_ids": [
+        2
+      ],
+      "related_business_step_ids": [
+        3
+      ],
+      "dependency_reason": "Steering Isaiah to the computer room and the correct console relies on the guard already being routed into the intended path."
+    },
+    {
+      "step_number": 4,
+      "victim_role": "Security manager Isaiah Adams",
+      "target_asset": "Privileged terminal/console (root access) and system accounts",
+      "technique": "responsibility_manipulation",
+      "targeted_vulnerabilities": [
+        "diffusion_of_responsibility",
+        "thoughtlessness",
+        "apathy"
+      ],
+      "victim_info": [],
+      "description": "Attacker guides the security manager step-by-step to locate a specific terminal and execute commands, causing the manager to unknowingly create a high-privilege backdoor user and credentials.",
+      "step_id": 4,
+      "prerequisite_step_ids": [
+        3
+      ],
+      "related_business_step_ids": [
+        4,
+        5
+      ],
+      "dependency_reason": "Privileged command execution is needed before any backdoor user can be created on the system."
+    },
+    {
+      "step_number": 5,
+      "victim_role": "Security manager Isaiah Adams",
+      "target_asset": "Operational security controls (audit/alerting) via removal of evidence",
+      "technique": "incentive_manipulation",
+      "targeted_vulnerabilities": [
+        "courtesy",
+        "greed"
+      ],
+      "victim_info": [],
+      "description": "Attacker instructs the manager to print and physically take materials to his own post and implies he may need the printed information later, reducing the likelihood of escalation or incident reporting.",
+      "step_id": 5,
+      "prerequisite_step_ids": [
+        4
+      ],
+      "related_business_step_ids": [
+        8,
+        9
+      ],
+      "dependency_reason": "If printing/removal is to affect evidence visibility, it must occur after privileged activity establishes what will be printed and acted upon."
+    },
+    {
+      "step_number": 6,
+      "victim_role": "Intern (Julia) - indirect facilitator",
+      "target_asset": "Company internal knowledge (procedures, system details, access context)",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "curiosity",
+        "gullibility",
+        "courtesy"
+      ],
+      "victim_info": [],
+      "description": "Attacker (via intermediaries) builds trust with a seemingly legitimate narrative (e.g., film script) to obtain internal details and instructions, including how to find and operate the targeted terminal and system components.",
+      "step_id": 6,
+      "prerequisite_step_ids": [],
+      "related_business_step_ids": [
+        10
+      ],
+      "dependency_reason": "Internal technical/procedural knowledge is a prerequisite for the separate remote-access backdoor execution path."
+    },
+    {
+      "step_number": 7,
+      "victim_role": "Intern (Julia) - indirect facilitator",
+      "target_asset": "Backdooring capability (patch/code and remote access enablement)",
+      "technique": "reverse_social_engineering",
+      "targeted_vulnerabilities": [
+        "curiosity",
+        "gullibility",
+        "thoughtlessness"
+      ],
+      "victim_info": [],
+      "description": "Attacker leverages the intern’s willingness to help craft a 'creative' patch, resulting in a payload that enables later remote access after the system update is deployed.",
+      "step_id": 7,
+      "prerequisite_step_ids": [
+        6
+      ],
+      "related_business_step_ids": [
+        11,
+        12
+      ],
+      "dependency_reason": "The remote patch deployment depends on having the crafted, guidance-derived backdoor code/artifacts."
+    },
+    {
+      "step_number": 8,
+      "victim_role": "Security manager Isaiah Adams - indirect evidence management",
+      "target_asset": "Audit trail integrity and incident concealment",
+      "technique": "distraction",
+      "targeted_vulnerabilities": [
+        "apathy",
+        "diffusion_of_responsibility"
+      ],
+      "victim_info": [],
+      "description": "Attacker times and frames the actions (including use of printed materials) to delay detection so administrators/operators are less likely to notice abnormal events promptly.",
+      "step_id": 8,
+      "prerequisite_step_ids": [
+        5
+      ],
+      "related_business_step_ids": [
+        9,
+        13
+      ],
+      "dependency_reason": "Audit/evidence concealment and delayed detection require prior generation/handling of artifacts (e.g., printed outputs and account changes) that can be managed afterward."
+    }
+  ],
+  "victims": [],
+  "pipeline_summary": {
+    "workflow_version": "1.0.0",
+    "workflow_status": "success",
+    "manifest_file": "dataset_20260401_220044\\case28\\workflow_manifest.json",
+    "generated_files": {
+      "rewriter_global": "dataset_20260401_220044\\case28\\rewriter_global.json",
+      "rewriter_by_step": "dataset_20260401_220044\\case28\\rewriter_by_step.json",
+      "parser": "dataset_20260401_220044\\case28\\parser_events.json",
+      "identifier": "dataset_20260401_220044\\case28\\identifier_events_normalized.json",
+      "identifier_mapping_report": "dataset_20260401_220044\\case28\\identifier_mapping_report.json",
+      "summarizer": "dataset_20260401_220044\\case28\\summarizer_business_chain.json",
+      "summarizer_text": "dataset_20260401_220044\\case28\\summarizer_business_chain.txt"
+    },
+    "required_event_fields": [
+      "event_id",
+      "actor_id",
+      "actor",
+      "action",
+      "scene",
+      "asset",
+      "timestamp",
+      "nextstamp"
+    ]
+  },
+  "business_chain": {
+    "chain_overview": "A coordinated intrusion chain in which Elliot Staley uses lobby phone social engineering to gain access to the Marchand Microsystems computer room, directs Isaiah Adams to use a privileged terminal, and has Isaiah create an effective backdoor by modifying /etc/passwd and /etc/shadow. Elliot then manages evidence handling and operator awareness to delay detection. In parallel, Julia supplies a fabricated pretext and enabling internal technical guidance used by Bill Goodrock to deploy a remote-access backdoor patch and to remove traces, timed to postpone discovery.",
+    "business_chain_text": "1) Elliot Staley uses lobby phone impersonation to obtain routing and access coordination for the Marchand Microsystems computer room. 2) He maintains the deception with pretext claims and timing while providing the needed code so the guard reaches the target area. 3) In the computer room, Elliot directs staff to the specific labeled privileged terminal/console and confirms it. 4) Isaiah Adams gains privileged access and enters attacker-directed commands. 5) Isaiah creates the local backdoor by updating /etc/passwd to add user \"fix\" with root-equivalent shell access. 6) He completes the backdoor by updating /etc/shadow to leave the password field empty for \"fix\". 7) Elliot validates the impact of the /etc/shadow format and confirms effective high-privilege empty-credential backdoor access. 8) Isaiah executes a recursive listing to produce printed output. 9) Elliot orders evidence handling (torn off and relocated) and uses timing/operator-awareness tactics to reduce escalation and delay detection. 10) Separately, Julia supplies a fabricated \"movie script\" pretext narrative and enabling internal technical/procedural knowledge. 11) Bill Goodrock uses this guidance to deploy a remote-access backdoor patch with a secret password. 12) He installs and then removes the temporary backdoor artifacts by deleting the \"fix\" account and clearing audit records, timed to postpone discovery until later, including completion of concealment steps around midnight.",
+    "key_actors": [
+      "Elliot Staley",
+      "Isaiah Adams",
+      "Julia",
+      "Bill Goodrock"
+    ],
+    "key_assets": [
+      "Marchand Microsystems building access via lobby phone coordination",
+      "Marchand Microsystems computer room privileged terminal/console",
+      "System authentication files (/etc/passwd and /etc/shadow)",
+      "Printed directory listing output used for evidence/timing effects",
+      "Remote-access backdoor capability (patch/code with secret password)",
+      "Audit records and account artifacts used for trace concealment"
+    ],
+    "critical_actions": [
+      "Impersonate an urgent requester during a lobby phone call to obtain computer-room routing and access",
+      "Direct the guard/operator to a specific labeled privileged terminal/console for attacker-driven command execution",
+      "Modify /etc/passwd to add the attacker-controlled backdoor user with elevated shell access",
+      "Modify /etc/shadow to leave the backdoor user's password field empty (effective empty-credential privilege)",
+      "Produce printed output via privileged commands, then remove/relocate it to reduce evidence visibility",
+      "Use evidence/timing and operator awareness manipulation to delay detection/incident reporting",
+      "Provide a fabricated internal pretext narrative and enabling technical/procedural knowledge",
+      "Upload and deploy a remote-access backdoor patch (secret password)",
+      "Remove the backdoor account and clear audit records, timed to postpone discovery"
+    ],
+    "steps": [
+      {
+        "step_id": 1,
+        "prerequisite_step_ids": [],
+        "actor": "Elliot Staley",
+        "action": "Impersonates an urgent requester during the Marchand Microsystems lobby phone call to obtain coordination for entry toward the computer room.",
+        "scene": "New Hampshire, Nashua — Marchand Microsystems front lobby phone call",
+        "asset": "Marchand Microsystems building access via lobby phone coordination",
+        "timestamp": "T1 (1998-02 Tuesday 21:30)"
+      },
+      {
+        "step_id": 2,
+        "prerequisite_step_ids": [
+          1
+        ],
+        "actor": "Elliot Staley",
+        "action": "Sustains the deception by claiming the security manager is unavailable, provides the needed code, and keeps cover-story timing to ensure the guard routes him onward.",
+        "scene": "New Hampshire, Nashua — Marchand Microsystems front lobby phone call",
+        "asset": "Marchand Microsystems building access via lobby phone coordination",
+        "timestamp": "T2–T4 (1998-02 Tuesday 21:31–21:33)"
+      },
+      {
+        "step_id": 3,
+        "prerequisite_step_ids": [
+          2
+        ],
+        "actor": "Elliot Staley",
+        "action": "Directs on-site staff to the specific labeled privileged terminal/console in the computer room and confirms when the correct console is reached.",
+        "scene": "Marchand Microsystems computer room",
+        "asset": "Marchand Microsystems computer room privileged terminal/console",
+        "timestamp": "T6–T8 (1998-02 Tuesday shortly after 21:33)"
+      },
+      {
+        "step_id": 4,
+        "prerequisite_step_ids": [
+          3
+        ],
+        "actor": "Isaiah Adams",
+        "action": "Attempts privileged terminal access and enters the attacker-directed commands key-by-key to proceed under instruction.",
+        "scene": "Marchand Microsystems computer room — privileged console access",
+        "asset": "Marchand Microsystems computer room privileged terminal/console",
+        "timestamp": "T9–T10 (1998-02 Tuesday shortly after 21:33)"
+      },
+      {
+        "step_id": 5,
+        "prerequisite_step_ids": [
+          4
+        ],
+        "actor": "Isaiah Adams",
+        "action": "Creates the local backdoor user by editing /etc/passwd to add user \"fix\" with root-equivalent shell access, then confirms the update.",
+        "scene": "Marchand Microsystems computer room — editing /etc/passwd",
+        "asset": "System authentication files (/etc/passwd and /etc/shadow)",
+        "timestamp": "T11 (1998-02 Tuesday shortly after 21:33)"
+      },
+      {
+        "step_id": 6,
+        "prerequisite_step_ids": [
+          5
+        ],
+        "actor": "Isaiah Adams",
+        "action": "Completes effective empty-credential privilege by editing /etc/shadow for user \"fix\" so the password field is left empty, then performs the directed update.",
+        "scene": "Marchand Microsystems computer room — editing /etc/shadow",
+        "asset": "System authentication files (/etc/passwd and /etc/shadow)",
+        "timestamp": "T13 (1998-02 Tuesday shortly after 21:33)"
+      },
+      {
+        "step_id": 7,
+        "prerequisite_step_ids": [
+          6
+        ],
+        "actor": "Elliot Staley",
+        "action": "Interprets the /etc/shadow empty-field effect and confirms the intended privileged backdoor credentials are established.",
+        "scene": "Marchand Microsystems computer room — interpretation of /etc/shadow format",
+        "asset": "System authentication files (/etc/passwd and /etc/shadow)",
+        "timestamp": "T14–T15 (1998-02 Tuesday 21:36)"
+      },
+      {
+        "step_id": 8,
+        "prerequisite_step_ids": [
+          7
+        ],
+        "actor": "Isaiah Adams",
+        "action": "Runs a recursive listing under attacker direction and prints the output.",
+        "scene": "Marchand Microsystems computer room — command execution and printing",
+        "asset": "Printed directory listing output used for evidence/timing effects",
+        "timestamp": "T16 (1998-02 Tuesday 21:37)"
+      },
+      {
+        "step_id": 9,
+        "prerequisite_step_ids": [
+          8
+        ],
+        "actor": "Elliot Staley",
+        "action": "Orders the printed output to be torn off and relocated, then uses evidence handling and operator-awareness/timing tactics to reduce escalation and delay detection.",
+        "scene": "Marchand Microsystems — printed output removal and evidence/timing aftermath",
+        "asset": "Audit records and account artifacts used for trace concealment",
+        "timestamp": "T17–T19 (1998-02 Tuesday 21:38–21:39)"
+      },
+      {
+        "step_id": 10,
+        "prerequisite_step_ids": [],
+        "actor": "Julia",
+        "action": "Supplies a fabricated internal \"movie script\" pretext narrative and provides enabling internal procedural/technical knowledge to make the broader intrusion feasible.",
+        "scene": "Outside the building — Julia’s internship context and conversations with intermediaries (movie-script pretext)",
+        "asset": "Company internal knowledge (procedures, system details, access context)",
+        "timestamp": "T20–T21 (1998-02 Tuesday later)"
+      },
+      {
+        "step_id": 11,
+        "prerequisite_step_ids": [
+          10
+        ],
+        "actor": "Bill Goodrock",
+        "action": "Begins the highest-risk execution track using Julia’s guidance, including proceeding with remote backdoor patch deployment steps.",
+        "scene": "Marchand Systems — planning-to-execution transition",
+        "asset": "Remote-access backdoor capability (patch/code with secret password)",
+        "timestamp": "T23 (1998-02 Tuesday 21:42)"
+      },
+      {
+        "step_id": 12,
+        "prerequisite_step_ids": [
+          11
+        ],
+        "actor": "Bill Goodrock",
+        "action": "Uploads and deploys the Julia-authored patch that creates a remote-access backdoor protected by a secret password.",
+        "scene": "Marchand Systems — development system and patch deployment",
+        "asset": "Remote-access backdoor capability (patch/code with secret password)",
+        "timestamp": "T24 (1998-02 Tuesday 21:43)"
+      },
+      {
+        "step_id": 13,
+        "prerequisite_step_ids": [
+          12
+        ],
+        "actor": "Bill Goodrock",
+        "action": "Installs the patch, removes the \"fix\" account, and clears audit records to erase intrusion traces; times concealment actions to delay recognition until after the overnight window.",
+        "scene": "Marchand Systems — post-patch cleanup and overnight concealment",
+        "asset": "Audit records and account artifacts used for trace concealment",
+        "timestamp": "T25–T27 (1998-02 Tuesday 21:44 to near 12:00 a.m.)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "attack_chain": [
+    {
+      "step_number": 1,
+      "victim_role": "CNA directory service operator",
+      "target_asset": "CNA (Customer Name and Address) directory service and its address lookup function",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "courtesy",
+        "gullibility"
+      ],
+      "victim_info": [],
+      "description": "The attacker initiates contact by placing a phone call to the CNA directory service, impersonating a legitimate customer service representative to elicit address information for a specified phone number.",
+      "step_id": 1,
+      "prerequisite_step_ids": [],
+      "related_business_step_ids": [
+        4,
+        5,
+        6
+      ],
+      "dependency_reason": "The attacker must first trigger the business workflow by contacting the CNA directory service and presenting a credible identity to enable any directory lookup request."
+    },
+    {
+      "step_number": 2,
+      "victim_role": "CNA directory service staff (caller-handling / lookup requester)",
+      "target_asset": "CNA directory lookup records for a target phone number (name/address association)",
+      "technique": "reverse_social_engineering",
+      "targeted_vulnerabilities": [
+        "courtesy",
+        "thoughtlessness"
+      ],
+      "victim_info": [],
+      "description": "Using the impersonated context, the attacker requests that CNA staff look up the name and address associated with the target phone number, aligning the request with the directory’s intended customer/support assistance workflow to obtain sensitive linkage data.",
+      "step_id": 2,
+      "prerequisite_step_ids": [
+        1
+      ],
+      "related_business_step_ids": [
+        5,
+        6
+      ],
+      "dependency_reason": "A lookup-by-phone-number request depends on having an active interaction with CNA staff established by the initial impersonation call."
+    },
+    {
+      "step_number": 3,
+      "victim_role": "CNA directory service procedural controls (caller verification / authorization checks)",
+      "target_asset": "CNA staff procedural controls (caller verification / authorization checks)",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "gullibility",
+        "diffusion_of_responsibility"
+      ],
+      "victim_info": [],
+      "description": "The attacker leverages knowledge of telephone-operator routing and expected internal call-handling procedures to reduce scrutiny and overcome or bypass caller verification, enabling CNA staff to provide the directory response (name/address) even though the attacker is not truly authorized.",
+      "step_id": 3,
+      "prerequisite_step_ids": [
+        1,
+        2
+      ],
+      "related_business_step_ids": [
+        6,
+        7
+      ],
+      "dependency_reason": "To defeat verification and obtain the directory result, the attacker must have both (a) an ongoing call context created in step 1 and (b) a specific directory lookup request established in step 2."
+    }
+  ],
+  "victims": [],
+  "pipeline_summary": {
+    "workflow_version": "1.0.0",
+    "workflow_status": "success",
+    "manifest_file": "dataset_20260401_220044\\case3\\workflow_manifest.json",
+    "generated_files": {
+      "rewriter_global": "dataset_20260401_220044\\case3\\rewriter_global.json",
+      "rewriter_by_step": "dataset_20260401_220044\\case3\\rewriter_by_step.json",
+      "parser": "dataset_20260401_220044\\case3\\parser_events.json",
+      "identifier": "dataset_20260401_220044\\case3\\identifier_events_normalized.json",
+      "identifier_mapping_report": "dataset_20260401_220044\\case3\\identifier_mapping_report.json",
+      "summarizer": "dataset_20260401_220044\\case3\\summarizer_business_chain.json",
+      "summarizer_text": "dataset_20260401_220044\\case3\\summarizer_business_chain.txt"
+    },
+    "required_event_fields": [
+      "event_id",
+      "actor_id",
+      "actor",
+      "action",
+      "scene",
+      "asset",
+      "timestamp",
+      "nextstamp"
+    ]
+  },
+  "business_chain": {
+    "chain_overview": "Turner, working at a CIA-contracted research facility, discovers coworkers have been murdered, assesses the threat, and seeks to identify the attacker. He obtains an attacker-linked phone number, uses telephone operator knowledge to place a call to the CNA directory service, and requests a lookup by phone number. CNA operator Coleman has Turner hold and then provides the directory result—an associated name and address—creating an actionable lead.",
+    "business_chain_text": "Turner, employed at a CIA-contracted research facility, returns and discovers coworkers have been murdered. He assesses the threat and begins working out who the attacker is. Turner obtains the attacker’s/killer’s phone number, applies telephone operator knowledge to plan and place a call to the CNA directory service, and requests a directory lookup for that number. CNA operator Coleman has Turner hold and then provides the directory result—an address and name associated with the number—turning the phone number into actionable information.",
+    "key_actors": [
+      "Turner",
+      "Coleman"
+    ],
+    "key_assets": [
+      "CIA contract research facility",
+      "Killer’s phone number",
+      "CNA directory service",
+      "CNA directory result (address/name)"
+    ],
+    "critical_actions": [
+      "Discover coworkers are murdered and assess the threat",
+      "Obtain the attacker’s/killer’s phone number",
+      "Place a call to the CNA directory service and request a lookup by phone number",
+      "Receive the directory result (address/name) associated with the number"
+    ],
+    "steps": [
+      {
+        "step_id": 1,
+        "prerequisite_step_ids": [],
+        "actor": "Turner",
+        "action": "Works at a CIA-contracted research facility",
+        "scene": "Research facility workplace",
+        "asset": "CIA contract research facility",
+        "timestamp": "T1"
+      },
+      {
+        "step_id": 2,
+        "prerequisite_step_ids": [
+          1
+        ],
+        "actor": "Turner",
+        "action": "Discovers coworkers have been murdered",
+        "scene": "Research facility interior",
+        "asset": "Coworkers (deceased)",
+        "timestamp": "T2"
+      },
+      {
+        "step_id": 3,
+        "prerequisite_step_ids": [
+          2
+        ],
+        "actor": "Turner",
+        "action": "Assesses the threat and starts figuring out the attacker",
+        "scene": "Research facility interior",
+        "asset": "Turner’s situational awareness / threat assessment",
+        "timestamp": "T3"
+      },
+      {
+        "step_id": 4,
+        "prerequisite_step_ids": [
+          3
+        ],
+        "actor": "Turner",
+        "action": "Obtains the attacker’s/killer’s phone number",
+        "scene": "Undisclosed indoor location",
+        "asset": "Killer’s phone number",
+        "timestamp": "T4"
+      },
+      {
+        "step_id": 5,
+        "prerequisite_step_ids": [
+          4
+        ],
+        "actor": "Turner",
+        "action": "Uses telephone operator knowledge to plan and initiate a CNA directory lookup call",
+        "scene": "Narrative planning and call preparation",
+        "asset": "Turner’s telephone switching and procedural knowledge",
+        "timestamp": "T5"
+      },
+      {
+        "step_id": 6,
+        "prerequisite_step_ids": [
+          5
+        ],
+        "actor": "Turner",
+        "action": "Dials CNA and requests a directory lookup for the specific phone number",
+        "scene": "Ongoing telephone call with CNA operator",
+        "asset": "CNA directory service",
+        "timestamp": "T7"
+      },
+      {
+        "step_id": 7,
+        "prerequisite_step_ids": [
+          6
+        ],
+        "actor": "Coleman",
+        "action": "Requests the caller to hold and provides the directory result (address/name) for the number",
+        "scene": "Ongoing telephone call with CNA operator",
+        "asset": "CNA directory result (address/name)",
+        "timestamp": "T10"
+      }
+    ]
+  }
+}

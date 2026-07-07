@@ -1,0 +1,265 @@
+{
+  "attack_chain": [
+    {
+      "step_number": 1,
+      "victim_role": "Student registration office staff (phone contact)",
+      "target_asset": "University student records infrastructure (web/hostname and server location)",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "curiosity",
+        "courtesy",
+        "gullibility"
+      ],
+      "victim_info": [],
+      "description": "Attacker calls the student registration office and impersonates the computing center, asking which server staff connect to when searching student academic information, eliciting the server hostname (target system location).",
+      "step_id": 1,
+      "prerequisite_step_ids": [],
+      "related_business_step_ids": [
+        1,
+        2
+      ],
+      "dependency_reason": "The attacker needs the specific student-records lookup server location/hostname to proceed with remote probing and later access."
+    },
+    {
+      "step_number": 2,
+      "victim_role": "University network/services (automated exposure surface)",
+      "target_asset": "Remote access pathway to the student records system",
+      "technique": "distraction",
+      "targeted_vulnerabilities": [
+        "apathy",
+        "thoughtlessness"
+      ],
+      "victim_info": [],
+      "description": "Attacker attempts access via the discovered URL; despite firewall blocks, he probes for exposed services and finds a reachable Telnet port to enable remote connectivity.",
+      "step_id": 2,
+      "prerequisite_step_ids": [
+        1
+      ],
+      "related_business_step_ids": [
+        3
+      ],
+      "dependency_reason": "Telnet access can only be identified and used after the target hostname/server routing is known."
+    },
+    {
+      "step_number": 3,
+      "victim_role": "Student registration office staff (phone contact)",
+      "target_asset": "Telnet access to the specific university host running the student records-related workflow",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "gullibility",
+        "fear_of_unknown",
+        "courtesy"
+      ],
+      "victim_info": [],
+      "description": "Attacker calls again, impersonating the computing center during a test/installation scenario, instructing the staff member to connect to the provided IP address step-by-step.",
+      "step_id": 3,
+      "prerequisite_step_ids": [
+        2
+      ],
+      "related_business_step_ids": [
+        4
+      ],
+      "dependency_reason": "The staff member must initiate a Telnet session to a reachable target host, which requires having already identified Telnet as the viable remote pathway."
+    },
+    {
+      "step_number": 4,
+      "victim_role": "Student registration office staff (hands-on guidance participant)",
+      "target_asset": "Credentials harvesting mechanism (fake login environment leading to credential submission)",
+      "technique": "reverse_social_engineering",
+      "targeted_vulnerabilities": [
+        "curiosity",
+        "courtesy",
+        "gullibility"
+      ],
+      "victim_info": [],
+      "description": "Through the attacker-controlled session, a simulated login screen is presented; the staff member enters username/password which are captured by the attacker.",
+      "step_id": 4,
+      "prerequisite_step_ids": [
+        3
+      ],
+      "related_business_step_ids": [
+        5
+      ],
+      "dependency_reason": "Credential capture depends on the victim successfully connecting via the attacker-enabled Telnet path."
+    },
+    {
+      "step_number": 5,
+      "victim_role": "Student records/database administrator",
+      "target_asset": "Student degree database query capability and export of graduates list",
+      "technique": "responsibility_manipulation",
+      "targeted_vulnerabilities": [
+        "fear_of_unknown",
+        "diffusion_of_responsibility",
+        "gullibility"
+      ],
+      "victim_info": [],
+      "description": "Attacker contacts the database administrator pretending to be from the dean/registration side, claims urgent inability to get degree records, and appeals to empathy and the administrator’s role to provide assistance with a specific query time range.",
+      "step_id": 5,
+      "prerequisite_step_ids": [
+        4
+      ],
+      "related_business_step_ids": [
+        6,
+        7
+      ],
+      "dependency_reason": "The attacker needs the earlier harvested access/operation cover story to convincingly impersonate senior roles and obtain guided help for the specific graduates query."
+    },
+    {
+      "step_number": 6,
+      "victim_role": "Database administrator (information consumer for attacker-led query)",
+      "target_asset": "Graduates' personal identifiers and degree details (e.g., names and SSN from database records)",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "gullibility",
+        "courtesy",
+        "apathy"
+      ],
+      "victim_info": [],
+      "description": "With guidance from the administrator, attacker retrieves a complete list of computer science graduates for the requested years and identifies matching individuals to obtain personal identifiers and stored record details.",
+      "step_id": 6,
+      "prerequisite_step_ids": [
+        5
+      ],
+      "related_business_step_ids": [
+        8
+      ],
+      "dependency_reason": "Retrieval of the graduates dataset containing sensitive identifiers requires that the administrator has been redirected and then guides execution of the requested 1990–2000 query."
+    }
+  ],
+  "victims": [],
+  "pipeline_summary": {
+    "workflow_version": "1.0.0",
+    "workflow_status": "success",
+    "manifest_file": "dataset_20260401_220044\\case16\\workflow_manifest.json",
+    "generated_files": {
+      "rewriter_global": "dataset_20260401_220044\\case16\\rewriter_global.json",
+      "rewriter_by_step": "dataset_20260401_220044\\case16\\rewriter_by_step.json",
+      "parser": "dataset_20260401_220044\\case16\\parser_events.json",
+      "identifier": "dataset_20260401_220044\\case16\\identifier_events_normalized.json",
+      "identifier_mapping_report": "dataset_20260401_220044\\case16\\identifier_mapping_report.json",
+      "summarizer": "dataset_20260401_220044\\case16\\summarizer_business_chain.json",
+      "summarizer_text": "dataset_20260401_220044\\case16\\summarizer_business_chain.txt"
+    },
+    "required_event_fields": [
+      "event_id",
+      "actor_id",
+      "actor",
+      "action",
+      "scene",
+      "asset",
+      "timestamp",
+      "nextstamp"
+    ]
+  },
+  "business_chain": {
+    "chain_overview": "Michael Parker performs social engineering from a university library to identify the student-records server, obtains remote access via credential harvesting, and then impersonates senior administration to get a student records/database administrator to guide and execute a query retrieving a sensitive graduates dataset for 1990–2000 CS students.",
+    "business_chain_text": "Michael Parker impersonates computing center staff from a university library to determine which server hosts student record lookups (T1). Student registration office staff disclose the target hostname (admin.mu.edu) (T2). Parker probes the host and identifies Telnet for remote connectivity (T3), then impersonates again to persuade staff to connect to a test system using an IP address (T4). Through the resulting Telnet session, Parker deploys a fake login screen to capture staff username and password (T5) and maintains the operation with follow-up reassurance (T6). Parker then impersonates senior administration to route to the student records/database administrator and obtain guidance for a query targeting 1990–2000 CS graduates (T7). The administrator guides the query to retrieve the graduates dataset containing sensitive personal identifiers and degree details, including Social Security Numbers (T8).",
+    "key_actors": [
+      "Michael Parker",
+      "Student registration office staff",
+      "Student records/database administrator"
+    ],
+    "key_assets": [
+      "admin.mu.edu server hostname and routing for student record lookups",
+      "Telnet remote access pathway to the target host",
+      "Harvested Telnet session credentials (username and password)",
+      "Graduates dataset for 1990–2000 CS (personal identifiers and degree details, including Social Security Number)"
+    ],
+    "critical_actions": [
+      "Impersonates computing center staff to obtain the student-records server hostname",
+      "Identifies Telnet as a remote connectivity pathway to the host",
+      "Impersonates again to persuade staff to connect to a test system using a provided IP address",
+      "Deploys a fake login screen to capture staff credentials",
+      "Uses follow-up reassurance to sustain the operation for continued access",
+      "Impersonates senior administration to obtain guided assistance executing a graduates dataset query (1990–2000 CS)"
+    ],
+    "steps": [
+      {
+        "step_id": 1,
+        "prerequisite_step_ids": [],
+        "actor": "Michael Parker",
+        "action": "Impersonates computing center staff to ask which server is used for student record lookups.",
+        "scene": "University campus library (attacker at a terminal) followed by a phone call to the student registration office.",
+        "asset": "Target server location information needed to proceed (web/hostname and routing).",
+        "timestamp": "T1"
+      },
+      {
+        "step_id": 2,
+        "prerequisite_step_ids": [
+          1
+        ],
+        "actor": "Student registration office staff",
+        "action": "Discloses the target server hostname used for student record searches.",
+        "scene": "Phone call with the student registration office.",
+        "asset": "Target system location (server hostname: admin.mu.edu).",
+        "timestamp": "T2"
+      },
+      {
+        "step_id": 3,
+        "prerequisite_step_ids": [
+          2
+        ],
+        "actor": "Michael Parker",
+        "action": "Probes the host for exposed services and identifies Telnet for remote connectivity.",
+        "scene": "Attacker workstation at the university campus library terminal.",
+        "asset": "Remote access pathway to the student records host (Telnet service).",
+        "timestamp": "T3"
+      },
+      {
+        "step_id": 4,
+        "prerequisite_step_ids": [
+          3
+        ],
+        "actor": "Michael Parker",
+        "action": "Impersonates computing center staff and directs a staff member to connect to a test system using a provided IP address.",
+        "scene": "Phone call to the student registration office with a different staff member.",
+        "asset": "Telnet access opportunity to the specific university host running the student-records workflow.",
+        "timestamp": "T4"
+      },
+      {
+        "step_id": 5,
+        "prerequisite_step_ids": [
+          4
+        ],
+        "actor": "Michael Parker",
+        "action": "Deploys a fake login screen to capture the staff member's submitted username and password.",
+        "scene": "University library attacker-controlled terminal reached via the staff member's Telnet session.",
+        "asset": "Harvested credentials enabling unauthorized access.",
+        "timestamp": "T5"
+      },
+      {
+        "step_id": 6,
+        "prerequisite_step_ids": [
+          5
+        ],
+        "actor": "Michael Parker",
+        "action": "Uses reassurance and follow-up pretext to keep the session believable and sustain access efforts.",
+        "scene": "Phone follow-up planning after credential harvesting.",
+        "asset": "Operational cover story to continue access using harvested credentials.",
+        "timestamp": "T6"
+      },
+      {
+        "step_id": 7,
+        "prerequisite_step_ids": [
+          6
+        ],
+        "actor": "Michael Parker",
+        "action": "Impersonates senior administration to redirect and obtain help executing a database query for 1990–2000 CS graduates.",
+        "scene": "Phone calls routing from registration to the database administrator, then requesting query guidance.",
+        "asset": "Ability to execute or obtain guidance for a sensitive graduates query.",
+        "timestamp": "T7"
+      },
+      {
+        "step_id": 8,
+        "prerequisite_step_ids": [
+          7
+        ],
+        "actor": "Student records/database administrator",
+        "action": "Guides the query process and retrieves the requested graduates dataset containing personal identifiers and degree details.",
+        "scene": "Database administrator’s guided query leading to data retrieval.",
+        "asset": "Graduates dataset for 1990–2000 CS (personal identifiers and degree details, including Social Security Number).",
+        "timestamp": "T8"
+      }
+    ]
+  }
+}

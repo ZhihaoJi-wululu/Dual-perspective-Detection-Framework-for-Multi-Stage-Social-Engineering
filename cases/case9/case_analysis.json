@@ -1,0 +1,274 @@
+{
+  "attack_chain": [
+    {
+      "step_number": 1,
+      "victim_role": "Video rental store manager contact (targeted via phone impersonation)",
+      "target_asset": "Video rental store manager contact details (name, address, business number)",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "courtesy",
+        "curiosity",
+        "gullibility"
+      ],
+      "victim_info": [],
+      "description": "Caller obtains the store manager's name and address, then requests the corporate/business phone number by presenting a context that requires sending a letter and thanking the recipient for help.",
+      "step_id": 1,
+      "prerequisite_step_ids": [],
+      "related_business_step_ids": [
+        1
+      ],
+      "dependency_reason": "Credible impersonation requires manager identity and business communication details before contacting employees at the target store."
+    },
+    {
+      "step_number": 2,
+      "victim_role": "Store employee handling incoming calls (Andrea Lopez)",
+      "target_asset": "Corporate/business phone number and store communication information",
+      "technique": "responsibility_manipulation",
+      "targeted_vulnerabilities": [
+        "courtesy",
+        "gullibility"
+      ],
+      "victim_info": [],
+      "description": "Using the initial rapport/requests, the caller extends information gathering by asking for the business number and receiving store information, establishing a basis for later impersonation.",
+      "step_id": 2,
+      "prerequisite_step_ids": [
+        1
+      ],
+      "related_business_step_ids": [
+        1
+      ],
+      "dependency_reason": "To successfully route the impersonation to the correct store and establish a credible calling path, the attacker needs verified headquarters/store communication information."
+    },
+    {
+      "step_number": 3,
+      "victim_role": "Call recipient at the target store (Ginny)",
+      "target_asset": "Manager identity and ongoing call channel",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "courtesy",
+        "gullibility",
+        "fear_of_unknown"
+      ],
+      "victim_info": [],
+      "description": "Attacker impersonates the manager (Tommy Allison) and repeatedly contacts the call recipient with reasonable-sounding assistance requests to normalize the interaction and reduce suspicion.",
+      "step_id": 3,
+      "prerequisite_step_ids": [
+        1,
+        2
+      ],
+      "related_business_step_ids": [
+        2,
+        3
+      ],
+      "dependency_reason": "Building trust and reducing suspicion before the urgent pretext requires prior manager identity and store communications that support the manager framing."
+    },
+    {
+      "step_number": 4,
+      "victim_role": "Store employee / support contact (Ginny)",
+      "target_asset": "Customer identity lookup and account number",
+      "technique": "reverse_social_engineering",
+      "targeted_vulnerabilities": [
+        "curiosity",
+        "gullibility",
+        "diffusion_of_responsibility"
+      ],
+      "victim_info": [],
+      "description": "Attacker introduces an urgent disruption scenario (telecom/internet outage) and requests assistance to verify a customer's information, prompting the recipient to search a system and provide an account number.",
+      "step_id": 4,
+      "prerequisite_step_ids": [
+        3
+      ],
+      "related_business_step_ids": [
+        4,
+        5
+      ],
+      "dependency_reason": "The urgent disruption pretext must be accepted within an ongoing trusted conversation to trigger the back-office lookup that yields customer account details."
+    },
+    {
+      "step_number": 5,
+      "victim_role": "Store employee / support contact (Ginny)",
+      "target_asset": "Payment card information (Visa card number and expiration date)",
+      "technique": "incentive_manipulation",
+      "targeted_vulnerabilities": [
+        "fear_of_unknown",
+        "courtesy",
+        "gullibility",
+        "greed"
+      ],
+      "victim_info": [],
+      "description": "Under the guise of restoring services after the outage, the attacker requests the customer's Visa card number and expiration date for charge recording, leading the recipient to disclose sensitive payment data.",
+      "step_id": 5,
+      "prerequisite_step_ids": [
+        4
+      ],
+      "related_business_step_ids": [
+        5,
+        6
+      ],
+      "dependency_reason": "Once customer verification is already underway, the attacker can extend the same disruption narrative to obtain payment credentials needed for offsite fraud."
+    },
+    {
+      "step_number": 6,
+      "victim_role": "Fraud operator coordinating from offsite",
+      "target_asset": "Stolen payment card used for fraudulent charges",
+      "technique": "intimidation_manipulation",
+      "targeted_vulnerabilities": [
+        "apathy",
+        "thoughtlessness",
+        "diffusion_of_responsibility"
+      ],
+      "victim_info": [],
+      "description": "With the obtained card credentials, the attacker coordinates a fraudulent transaction by redirecting the card to cover expenses, relying on the assumption the account holder will not dispute or immediately detect the misuse.",
+      "step_id": 6,
+      "prerequisite_step_ids": [
+        5
+      ],
+      "related_business_step_ids": [
+        7
+      ],
+      "dependency_reason": "Fraud transaction setup and the plan to reduce chargeback risk depend on collecting both the customer account context and the Visa card number/expiration prior to initiating the offsite purchase."
+    }
+  ],
+  "victims": [],
+  "pipeline_summary": {
+    "workflow_version": "1.0.0",
+    "workflow_status": "success",
+    "manifest_file": "dataset_20260401_210049\\case9\\workflow_manifest.json",
+    "generated_files": {
+      "rewriter_global": "dataset_20260401_210049\\case9\\rewriter_global.json",
+      "rewriter_by_step": "dataset_20260401_210049\\case9\\rewriter_by_step.json",
+      "parser": "dataset_20260401_210049\\case9\\parser_events.json",
+      "identifier": "dataset_20260401_210049\\case9\\identifier_events_normalized.json",
+      "identifier_mapping_report": "dataset_20260401_210049\\case9\\identifier_mapping_report.json",
+      "summarizer": "dataset_20260401_210049\\case9\\summarizer_business_chain.json",
+      "summarizer_text": "dataset_20260401_210049\\case9\\summarizer_business_chain.txt"
+    },
+    "required_event_fields": [
+      "event_id",
+      "actor_id",
+      "actor",
+      "action",
+      "scene",
+      "asset",
+      "timestamp",
+      "nextstamp"
+    ]
+  },
+  "business_chain": {
+    "chain_overview": "An impersonator uses phone-based social engineering to gain a store employee’s trust, then triggers an urgent telecom-outage disruption pretext to induce a system lookup and disclosure of customer and Visa card credentials. The stolen details are then used to set up and complete an offsite fraudulent card transaction, followed by planning to discourage the cardholder from disputing the charge.",
+    "business_chain_text": "Andrea Lopez answers the impersonator’s initial call and provides manager contact details and corporate communication information that support credibility. The impersonator then contacts Ginny, impersonates the manager, and builds rapport to get her to help with cross-store rental availability checks. Over continued interactions, Ginny remains unaware. The impersonator escalates by claiming an urgent telecom-outage disruption and requests cooperation to verify a customer. Ginny agrees, performs a system lookup in the back office, and discloses the customer account number and account status. Under the same disruption pretext, Ginny provides the Visa card number and expiration date. The impersonator uses the stolen information to initiate offsite fraudulent transaction activity and plans intimidation-based tactics intended to reduce the chance of the cardholder disputing the charge. A fraud collaborator then processes the fraudulent Visa card transaction at a bar/merchant location.",
+    "key_actors": [
+      "Andrea Lopez",
+      "Impersonator",
+      "Ginny",
+      "fraud_collaborator"
+    ],
+    "key_assets": [
+      "Store phone line",
+      "Manager name and physical contact address",
+      "Headquarters business phone number",
+      "Store communication information",
+      "Rental availability information",
+      "Customer account number",
+      "Customer account status (no overdue items)",
+      "Visa card number and expiration date"
+    ],
+    "critical_actions": [
+      "Impersonator impersonates store management and establishes rapport to gain trust",
+      "Impersonator creates a telecom-outage disruption pretext to request customer verification",
+      "Ginny performs a system lookup and discloses customer account details",
+      "Ginny discloses Visa card number and expiration date",
+      "Impersonator initiates offsite fraudulent transaction setup using stolen credentials",
+      "fraud_collaborator processes the fraudulent Visa card transaction at a bar",
+      "Impersonator plans intimidation-based non-dispute to reduce chargeback risk"
+    ],
+    "steps": [
+      {
+        "step_id": 1,
+        "prerequisite_step_ids": [],
+        "actor": "Andrea Lopez",
+        "action": "Answers the call and provides manager/contact details and store communication information that the caller uses to build credibility.",
+        "scene": "video_rental_store_call_center",
+        "asset": "Manager name and physical contact address; Store communication information; Headquarters business phone number",
+        "timestamp": "T1"
+      },
+      {
+        "step_id": 2,
+        "prerequisite_step_ids": [
+          1
+        ],
+        "actor": "Impersonator",
+        "action": "Impersonates the store manager, builds rapport, and requests a cross-store rental availability check (using a plausible assistance/manager framing).",
+        "scene": "target_store_phone_line",
+        "asset": "Rental availability information (requested title context)",
+        "timestamp": "T7"
+      },
+      {
+        "step_id": 3,
+        "prerequisite_step_ids": [
+          2
+        ],
+        "actor": "Ginny",
+        "action": "Provides rental availability information and continues taking calls without suspicion.",
+        "scene": "store_communications",
+        "asset": "Rental availability information; Reduced suspicion",
+        "timestamp": "T11"
+      },
+      {
+        "step_id": 4,
+        "prerequisite_step_ids": [
+          3
+        ],
+        "actor": "Impersonator",
+        "action": "Creates an urgent telecom-outage disruption pretext and requests cooperation to verify a customer’s details.",
+        "scene": "target_store_phone_line",
+        "asset": "Disruption pretext; Customer verification request",
+        "timestamp": "T15"
+      },
+      {
+        "step_id": 5,
+        "prerequisite_step_ids": [
+          4
+        ],
+        "actor": "Ginny",
+        "action": "Performs the system lookup and discloses the customer account number and account status.",
+        "scene": "target_store_back_office",
+        "asset": "Customer account number; Customer account status (no overdue items)",
+        "timestamp": "T20"
+      },
+      {
+        "step_id": 6,
+        "prerequisite_step_ids": [
+          5
+        ],
+        "actor": "Ginny",
+        "action": "Discloses the Visa card number and expiration date to complete credential collection.",
+        "scene": "target_store_back_office",
+        "asset": "Visa card number and expiration date",
+        "timestamp": "T25"
+      },
+      {
+        "step_id": 7,
+        "prerequisite_step_ids": [
+          6
+        ],
+        "actor": "Impersonator",
+        "action": "Initiates offsite fraudulent transaction setup using the stolen store/customer/card information, and plans intimidation-based non-dispute to reduce chargeback risk.",
+        "scene": "offsite_fraud_transaction_setup",
+        "asset": "Stolen Visa card used for fraud; Cardholder non-dispute plan",
+        "timestamp": "T27"
+      },
+      {
+        "step_id": 8,
+        "prerequisite_step_ids": [
+          7
+        ],
+        "actor": "fraud_collaborator",
+        "action": "Processes a fraudulent Visa card transaction at a bar/merchant location.",
+        "scene": "merchant_bar_location",
+        "asset": "Visa card charged for fraudulent expenses",
+        "timestamp": "T28"
+      }
+    ]
+  }
+}

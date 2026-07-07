@@ -1,0 +1,240 @@
+{
+  "attack_chain": [
+    {
+      "step_number": 1,
+      "victim_role": "Potential insider (attacker-initiator) influenced by prior bribery attempt",
+      "target_asset": "Attacker-initiator decision-making and access intent",
+      "technique": "incentive_manipulation",
+      "targeted_vulnerabilities": [
+        "greed",
+        "curiosity"
+      ],
+      "victim_info": [],
+      "description": "The attacker-initiator is previously approached by a journalist with an offer (flowers/meal) in exchange for product information, reinforcing the incentive to obtain and share confidential materials.",
+      "step_id": 1,
+      "prerequisite_step_ids": [],
+      "related_business_step_ids": [
+        1
+      ],
+      "dependency_reason": "Establishes the bribery/incentive motive needed to begin the insider-driven theft of early product information."
+    },
+    {
+      "step_number": 2,
+      "victim_role": "Martin Johansson (colleague using company systems)",
+      "target_asset": "Company network credentials (username/password)",
+      "technique": "shoulder_surfing",
+      "targeted_vulnerabilities": [
+        "thoughtlessness",
+        "courtesy"
+      ],
+      "victim_info": [],
+      "description": "",
+      "step_id": 2,
+      "prerequisite_step_ids": [
+        1
+      ],
+      "related_business_step_ids": [
+        2
+      ],
+      "dependency_reason": "Credential theft is the next operational action once the insider is committed by the incentive arrangement."
+    },
+    {
+      "step_number": 3,
+      "victim_role": "Martin Johansson (as implied system user/authorization subject)",
+      "target_asset": "Internal authorization process (trust in signatures/memo directives)",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "gullibility",
+        "courtesy",
+        "diffusion_of_responsibility"
+      ],
+      "victim_info": [],
+      "description": "",
+      "step_id": 3,
+      "prerequisite_step_ids": [
+        2
+      ],
+      "related_business_step_ids": [
+        3
+      ],
+      "dependency_reason": "The forged memo is prepared to enable the subsequent permission/security change workflow, leveraging the stolen identity context obtained earlier."
+    },
+    {
+      "step_number": 4,
+      "victim_role": "IT/security and administrative workflow (process recipients)",
+      "target_asset": "Server access permissions",
+      "technique": "reverse_social_engineering",
+      "targeted_vulnerabilities": [
+        "gullibility",
+        "fear_of_unknown",
+        "diffusion_of_responsibility"
+      ],
+      "victim_info": [],
+      "description": "",
+      "step_id": 4,
+      "prerequisite_step_ids": [
+        3
+      ],
+      "related_business_step_ids": [
+        4
+      ],
+      "dependency_reason": "Faxing the forged memo is required to trigger the organization’s permission-change process before access attempts."
+    },
+    {
+      "step_number": 5,
+      "victim_role": "Martin Johansson (account holder) / company network access controls",
+      "target_asset": "Cobra 273 product specification files",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "thoughtlessness",
+        "apathy",
+        "gullibility"
+      ],
+      "victim_info": [],
+      "description": "",
+      "step_id": 5,
+      "prerequisite_step_ids": [
+        4
+      ],
+      "related_business_step_ids": [
+        5
+      ],
+      "dependency_reason": "Successful retrieval and download of confidential specification files depends on having the post-fax permission changes in place and the ability to access the account."
+    },
+    {
+      "step_number": 6,
+      "victim_role": "Journalist (external recipient of stolen information)",
+      "target_asset": "Confidential product information (exfiltrated data)",
+      "technique": "incentive_manipulation",
+      "targeted_vulnerabilities": [
+        "greed",
+        "curiosity"
+      ],
+      "victim_info": [],
+      "description": "",
+      "step_id": 6,
+      "prerequisite_step_ids": [
+        5
+      ],
+      "related_business_step_ids": [
+        6
+      ],
+      "dependency_reason": "Delivery to the journalist is only possible after the confidential documents have been retrieved and staged for transfer."
+    }
+  ],
+  "victims": [],
+  "pipeline_summary": {
+    "workflow_version": "1.0.0",
+    "workflow_status": "success",
+    "manifest_file": "dataset_20260401_220044\\case36\\workflow_manifest.json",
+    "generated_files": {
+      "rewriter_global": "dataset_20260401_220044\\case36\\rewriter_global.json",
+      "rewriter_by_step": "dataset_20260401_220044\\case36\\rewriter_by_step.json",
+      "parser": "dataset_20260401_220044\\case36\\parser_events.json",
+      "identifier": "dataset_20260401_220044\\case36\\identifier_events_normalized.json",
+      "identifier_mapping_report": "dataset_20260401_220044\\case36\\identifier_mapping_report.json",
+      "summarizer": "dataset_20260401_220044\\case36\\summarizer_business_chain.json",
+      "summarizer_text": "dataset_20260401_220044\\case36\\summarizer_business_chain.txt"
+    },
+    "required_event_fields": [
+      "event_id",
+      "actor_id",
+      "actor",
+      "action",
+      "scene",
+      "asset",
+      "timestamp",
+      "nextstamp"
+    ]
+  },
+  "business_chain": {
+    "chain_overview": "An external journalist incentivizes an insider to obtain early confidential Cobra 273 product information. The insider steals network credentials, forges an authorization memo to trigger permission changes, uses the access to retrieve and download specification files to a ZIP drive, then prepares delivery of the stolen information to the journalist.",
+    "business_chain_text": "The journalist_external_contact sets up an incentive/bribery arrangement to obtain early Cobra 273 product information (T1). Samantha Gregson then steals Johansson's network password via shoulder-surfing (T2), creates a forged authorization memo to change security settings (T3), and faxes it to trigger server permission changes (T4). With the resulting access, she logs in using stolen credentials, retrieves the confidential specification files, and downloads them to a ZIP drive (T5). Finally, she prepares the stolen information for delivery to the journalist_external_contact (T6).",
+    "key_actors": [
+      "journalist_external_contact",
+      "Samantha Gregson"
+    ],
+    "key_assets": [
+      "incentive plan for obtaining Cobra 273 product information",
+      "company network password for Johansson's account",
+      "forged internal authorization memo targeting Johansson's access",
+      "faxed forged memo for server access permission changes",
+      "Cobra 273 product specification files on a ZIP drive",
+      "exfiltrated confidential product information destined for the journalist"
+    ],
+    "critical_actions": [
+      "Offer bribery and rewards to obtain early Cobra 273 product information",
+      "Steal a company network password by shoulder-surfing",
+      "Create a forged internal authorization memo to change security settings",
+      "Fax the forged memo to trigger server permission changes",
+      "Log in with stolen credentials to retrieve and download confidential documents to a ZIP drive",
+      "Prepare delivery of the exfiltrated confidential product information to the journalist"
+    ],
+    "steps": [
+      {
+        "step_id": 1,
+        "prerequisite_step_ids": [],
+        "actor": "journalist_external_contact",
+        "action": "Offer bribery and rewards to obtain early Cobra 273 product information",
+        "scene": "workplace_event",
+        "asset": "incentive plan for obtaining Cobra 273 product information",
+        "timestamp": "T1"
+      },
+      {
+        "step_id": 2,
+        "prerequisite_step_ids": [
+          1
+        ],
+        "actor": "Samantha Gregson",
+        "action": "Steal a company network password by shoulder-surfing Johansson's login",
+        "scene": "office_network_login",
+        "asset": "company network password for Johansson's account",
+        "timestamp": "T2"
+      },
+      {
+        "step_id": 3,
+        "prerequisite_step_ids": [
+          2
+        ],
+        "actor": "Samantha Gregson",
+        "action": "Create a forged internal authorization memo to change security settings",
+        "scene": "office_workspace_preparing_forgery",
+        "asset": "forged internal authorization memo targeting Johansson's access",
+        "timestamp": "T3"
+      },
+      {
+        "step_id": 4,
+        "prerequisite_step_ids": [
+          3
+        ],
+        "actor": "Samantha Gregson",
+        "action": "Falsify and fax the forged memo to trigger server permission changes",
+        "scene": "office_fax_transmission",
+        "asset": "faxed forged memo for server access permission changes",
+        "timestamp": "T4"
+      },
+      {
+        "step_id": 5,
+        "prerequisite_step_ids": [
+          4
+        ],
+        "actor": "Samantha Gregson",
+        "action": "Log in with stolen credentials, retrieve the confidential documents, and download them to a ZIP drive",
+        "scene": "office_after_hours_document_retrieval",
+        "asset": "Cobra 273 product specification files on a ZIP drive",
+        "timestamp": "T5"
+      },
+      {
+        "step_id": 6,
+        "prerequisite_step_ids": [
+          5
+        ],
+        "actor": "Samantha Gregson",
+        "action": "Prepare delivery of the exfiltrated confidential product information to the journalist",
+        "scene": "post_theft_evening",
+        "asset": "exfiltrated confidential product information destined for the journalist",
+        "timestamp": "T6"
+      }
+    ]
+  }
+}

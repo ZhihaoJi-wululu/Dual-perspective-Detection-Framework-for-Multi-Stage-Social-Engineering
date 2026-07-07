@@ -1,0 +1,8 @@
+﻿step_id,prerequisite_step_ids,actor,action,scene,asset,timestamp
+1,,Attacker,Sends personalized phishing/spam emails with incentive-driven messaging to entice engagement,Recipient’s email inbox receives spam/offers,Email inbox / email system,T1
+2,1,Attacker,Crafts the email with impersonation cues and compelling lures (personalized subject/body designed to appear rewarding/legitimate),Victim reviews a personalized offer with a subject and message that appear personally addressed,Email content (subject line and message),T2
+3,2,Victim,Opens the personalized phishing email based on perceived legitimacy,Victim decides to open the email,Email content (subject line and message),T3
+4,3,Attacker,Prompts the victim to interact by clicking embedded links/content and frames an attachment as the required next step,The email prompts interaction via embedded content and next-step prompts,Email attachments / embedded content and links,T5
+5,4,Attacker,Coerces attachment opening using fear/urgency or a fake threat/receipt narrative,The victim reacts to a fake receipt/threat narrative in the email,Email attachments / embedded content and links,T6
+6,5,Victim,Downloads and/or launches the embedded malicious content from the link/attachment,Malicious content is executed from a downloaded/linked item,Endpoint / computer,T7
+7,6,Attacker,Delivers the malicious payload and achieves successful malware presence after execution,Payload runs on the victim’s machine and malware is delivered on the endpoint,Endpoint / computer,T9

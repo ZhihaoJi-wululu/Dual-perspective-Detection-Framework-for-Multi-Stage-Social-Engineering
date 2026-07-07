@@ -1,0 +1,350 @@
+{
+  "attack_chain": [
+    {
+      "step_number": 1,
+      "victim_role": "",
+      "target_asset": "Gemini Medical devices organization (engineering program) - initial telephone access",
+      "technique": "reverse_social_engineering",
+      "targeted_vulnerabilities": [
+        "curiosity",
+        "courtesy",
+        "gullibility"
+      ],
+      "victim_info": [],
+      "description": "Attacker calls the reception/answering line asking to reach an engineering manager, prompting internal routing and discovery of project-related contacts.",
+      "step_id": 1,
+      "prerequisite_step_ids": [],
+      "related_business_step_ids": [
+        1
+      ],
+      "dependency_reason": "The business requires initial routing from reception to engineering contacts before the attacker can impersonate further roles."
+    },
+    {
+      "step_number": 2,
+      "victim_role": "",
+      "target_asset": "Engineering project contact list and identities (STH-100 team)",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "fear_of_unknown",
+        "courtesy",
+        "gullibility"
+      ],
+      "victim_info": [],
+      "description": "Attacker impersonates an external vendor/logistics role (federal express/conveyor side) to elicit who receives shipments for the STH-100 project and obtains the team lead identity.",
+      "step_id": 2,
+      "prerequisite_step_ids": [
+        1
+      ],
+      "related_business_step_ids": [
+        2
+      ],
+      "dependency_reason": "Obtaining the project lead identity depends on having been routed from reception to the right internal contact context (STH-100 routing)."
+    },
+    {
+      "step_number": 3,
+      "victim_role": "",
+      "target_asset": "Engineering group operational details (servers and systems in use)",
+      "technique": "distraction",
+      "targeted_vulnerabilities": [
+        "thoughtlessness",
+        "diffusion_of_responsibility",
+        "gullibility"
+      ],
+      "victim_info": [],
+      "description": "After calling the team lead and learning of temporary coverage by another staff member, attacker contacts the temporary receiver and steers conversation toward what systems/servers the team uses (RM22/GM16).",
+      "step_id": 3,
+      "prerequisite_step_ids": [
+        2
+      ],
+      "related_business_step_ids": [
+        3
+      ],
+      "dependency_reason": "Probing for which engineering systems are used is a direct continuation of identifying the correct project team lead and their coverage."
+    },
+    {
+      "step_number": 4,
+      "victim_role": "",
+      "target_asset": "Email list / internal contact validation",
+      "technique": "responsibility_manipulation",
+      "targeted_vulnerabilities": [
+        "courtesy",
+        "gullibility",
+        "curiosity"
+      ],
+      "victim_info": [],
+      "description": "Attacker claims a need for a developer-group email list and uses urgency/operational framing to pivot delivery toward an alternative path (fax) for internal contact information.",
+      "step_id": 4,
+      "prerequisite_step_ids": [
+        3
+      ],
+      "related_business_step_ids": [
+        4
+      ],
+      "dependency_reason": "The business pivot from email to fax requires the attacker to first understand the team context and systems so the delivery request seems operationally legitimate."
+    },
+    {
+      "step_number": 5,
+      "victim_role": "",
+      "target_asset": "Fax routing numbers / ability to confirm delivery",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "courtesy",
+        "gullibility",
+        "thoughtlessness"
+      ],
+      "victim_info": [],
+      "description": "Attacker continues impersonation by stating the fax machine is broken and requests fax to be sent to a provided number and/or forwarded to an internal consultant path, establishing a covert delivery and confirmation workflow.",
+      "step_id": 5,
+      "prerequisite_step_ids": [
+        4
+      ],
+      "related_business_step_ids": [
+        5
+      ],
+      "dependency_reason": "Fax routing/forwarding details are only actionable after the attacker has successfully negotiated a fax-based delivery workflow."
+    },
+    {
+      "step_number": 6,
+      "victim_role": "IT support user-credential holder (software/engineering staff contacted on weekend)",
+      "target_asset": "Credentials and authorization process for IT-driven disk wipe/restore",
+      "technique": "reverse_social_engineering",
+      "targeted_vulnerabilities": [
+        "fear_of_unknown",
+        "gullibility"
+      ],
+      "victim_info": [],
+      "description": "Attacker later calls an engineering staff member on a weekend and impersonates IT support, creating a plausible high-pressure incident (multiple servers down) to justify data recovery actions.",
+      "step_id": 6,
+      "prerequisite_step_ids": [
+        5
+      ],
+      "related_business_step_ids": [
+        6
+      ],
+      "dependency_reason": "The fabricated recovery call is the business pivot that depends on having previously arranged communication logistics and internal contact validation to reach the right engineer."
+    },
+    {
+      "step_number": 7,
+      "victim_role": "IT support user-credential holder (software/engineering staff contacted on weekend)",
+      "target_asset": "Usernames/passwords disclosure",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "fear_of_unknown",
+        "gullibility",
+        "responsibility_manipulation"
+      ],
+      "victim_info": [],
+      "description": "Attacker escalates the request for credentials by claiming privileged access requires verifying account authorization (account form and proof of rights), pressuring the user to provide username/password.",
+      "step_id": 7,
+      "prerequisite_step_ids": [
+        6
+      ],
+      "related_business_step_ids": [
+        7
+      ],
+      "dependency_reason": "Credential extraction depends on first establishing the IT-support emergency narrative so the authorization/verification pretext is accepted."
+    },
+    {
+      "step_number": 8,
+      "victim_role": "IT support user-credential holder (software/engineering staff contacted on weekend)",
+      "target_asset": "Password entry using a pretext ('your password is X')",
+      "technique": "intimidation_manipulation",
+      "targeted_vulnerabilities": [
+        "fear_of_unknown",
+        "diffusion_of_responsibility",
+        "thoughtlessness"
+      ],
+      "victim_info": [],
+      "description": "Attacker fabricates that the password retrieved from an application is a specific value, then claims expedited recovery requires cooperation; the user provides additional credentials (e.g., current password details).",
+      "step_id": 8,
+      "prerequisite_step_ids": [
+        7
+      ],
+      "related_business_step_ids": [
+        7,
+        8
+      ],
+      "dependency_reason": "The known-password credibility claim is needed to convert the ongoing credential request into actual disclosure."
+    },
+    {
+      "step_number": 9,
+      "victim_role": "Engineering staff (same individual previously targeted for recovery)",
+      "target_asset": "Work timeline / incident credibility",
+      "technique": "responsibility_manipulation",
+      "targeted_vulnerabilities": [
+        "fear_of_unknown",
+        "gullibility",
+        "diffusion_of_responsibility"
+      ],
+      "victim_info": [],
+      "description": "Attacker uses an earlier invented crisis/need (data recovery scenario aligned with server downtime) to reduce suspicion and keep the user aligned with the IT 'recovery' narrative long enough for access to be used.",
+      "step_id": 9,
+      "prerequisite_step_ids": [
+        8
+      ],
+      "related_business_step_ids": [
+        9
+      ],
+      "dependency_reason": "After credentials are obtained, the business requires the user to wait and later confirm restoration, which relies on maintaining the recovery narrative."
+    }
+  ],
+  "victims": [],
+  "pipeline_summary": {
+    "workflow_version": "1.0.0",
+    "workflow_status": "success",
+    "manifest_file": "dataset_20260401_220044\\case1\\workflow_manifest.json",
+    "generated_files": {
+      "rewriter_global": "dataset_20260401_220044\\case1\\rewriter_global.json",
+      "rewriter_by_step": "dataset_20260401_220044\\case1\\rewriter_by_step.json",
+      "parser": "dataset_20260401_220044\\case1\\parser_events.json",
+      "identifier": "dataset_20260401_220044\\case1\\identifier_events_normalized.json",
+      "identifier_mapping_report": "dataset_20260401_220044\\case1\\identifier_mapping_report.json",
+      "summarizer": "dataset_20260401_220044\\case1\\summarizer_business_chain.json",
+      "summarizer_text": "dataset_20260401_220044\\case1\\summarizer_business_chain.txt"
+    },
+    "required_event_fields": [
+      "event_id",
+      "actor_id",
+      "actor",
+      "action",
+      "scene",
+      "asset",
+      "timestamp",
+      "nextstamp"
+    ]
+  },
+  "business_chain": {
+    "chain_overview": "Craig Caugbonny uses phone-based impersonation to redirect communications within Gemini Medical Devices, obtain STH-100 project routing/team lead identity, and learn which internal engineering systems the team uses. He then steers delivery logistics toward fax by using urgency and a fault pretext, obtaining forwarding/routing information. Next, Craig impersonates IT support during a fabricated emergency to extract Steve Cramer's username and password using authorization/account-form and known-password credibility pretexts. With credentials, the recovery attempt proceeds and Steve later confirms his files were restored.",
+    "business_chain_text": "Craig Caugbonny starts by calling Gemini Medical Devices reception to request routing to engineering/project contacts. He then impersonates a logistics/vendor role to obtain the STH-100 project team lead identity, and uses follow-up calls to learn which internal systems (RM22 and GM16) the team uses. He shifts communication logistics by steering delivery from email to fax, using urgency and a fax fault pretext to obtain forwarding/routing information.\n\nNext, Craig pivots to Steve Cramer with an impostor IT-support emergency recovery call. He requests Steve’s username and password and pressures disclosure using an authorization/account-form pretext plus a known-password credibility claim. Steve provides the credentials, after which the recovery attempt proceeds and Steve confirms that his files were restored after waiting.",
+    "key_actors": [
+      "Craig Caugbonny",
+      "Steve Cramer",
+      "Anna Cramer"
+    ],
+    "key_assets": [
+      "Gemini Medical Devices reception/answering line access",
+      "STH-100 project delivery routing and team lead identity",
+      "Engineering systems in use (RM22 and GM16)",
+      "Fax routing numbers and forwarding/confirmation workflow",
+      "Credentials (s_d_cramer / pelican1)",
+      "Restored Steve files"
+    ],
+    "critical_actions": [
+      "Impersonate a logistics/vendor role to obtain STH-100 project team lead identity",
+      "Probe which engineering systems the project team uses (RM22 and GM16)",
+      "Negotiate a shift from email to fax delivery and obtain fax forwarding/routing details",
+      "Impersonate IT support during a fabricated recovery emergency and request Steve Cramer's username and password",
+      "Use an account/authorization pretext and a known-password claim to gain credibility",
+      "Obtain Steve's credentials and trigger the recovery attempt",
+      "Steve confirms file restoration after waiting"
+    ],
+    "steps": [
+      {
+        "step_id": 1,
+        "prerequisite_step_ids": [],
+        "actor": "Craig Caugbonny",
+        "action": "Initiates a phone call to request routing/transfer to engineering/project contacts at Gemini Medical Devices reception.",
+        "scene": "home_phone_reception_to_external_contact",
+        "asset": "Gemini Medical Devices reception/answering line access",
+        "timestamp": "T1 11:30 AM (Saturday ~11:30 AM)"
+      },
+      {
+        "step_id": 2,
+        "prerequisite_step_ids": [
+          1
+        ],
+        "actor": "Craig Caugbonny",
+        "action": "Impersonates a logistics/vendor role to obtain the STH-100 project team lead identity.",
+        "scene": "external_phone_transfer_to_project_routing",
+        "asset": "STH-100 project delivery routing and team lead identity",
+        "timestamp": "T2"
+      },
+      {
+        "step_id": 3,
+        "prerequisite_step_ids": [
+          2
+        ],
+        "actor": "Craig Caugbonny",
+        "action": "Contacts the intermediary and probes which internal engineering systems the team uses.",
+        "scene": "phone_call_with_coverer_about_systems",
+        "asset": "Engineering systems in use (RM22 and GM16)",
+        "timestamp": "T3"
+      },
+      {
+        "step_id": 4,
+        "prerequisite_step_ids": [
+          3
+        ],
+        "actor": "Craig Caugbonny",
+        "action": "Steers communications logistics from email to fax and negotiates the fax-based delivery workflow.",
+        "scene": "phone_call_negotiating_delivery_method",
+        "asset": "Fax-based delivery arrangement for internal contact information",
+        "timestamp": "T4"
+      },
+      {
+        "step_id": 5,
+        "prerequisite_step_ids": [
+          4
+        ],
+        "actor": "Craig Caugbonny",
+        "action": "Uses a fax fault pretext to obtain fax routing information and requests fax forwarding/confirmation to an internal consultant path.",
+        "scene": "phone_call_coordination_fax_routing",
+        "asset": "Fax routing numbers and forwarding/confirmation workflow",
+        "timestamp": "T5 11:36 AM (Saturday ~11:36 AM)"
+      },
+      {
+        "step_id": 6,
+        "prerequisite_step_ids": [
+          5
+        ],
+        "actor": "Craig Caugbonny",
+        "action": "Impersonates IT support during a fabricated server recovery emergency call and requests Steve Cramer's username and password.",
+        "scene": "home_phone_impostor_it_support_call",
+        "asset": "Credentials and authorization process for IT recovery",
+        "timestamp": "T6 11:36 AM (Saturday ~11:36 AM)"
+      },
+      {
+        "step_id": 7,
+        "prerequisite_step_ids": [
+          6
+        ],
+        "actor": "Craig Caugbonny",
+        "action": "Pressures Steve for credential disclosure using an account/authorization form pretext and reinforces credibility with a known-password claim.",
+        "scene": "ongoing_phone_call",
+        "asset": "Username and password disclosure request (verification pretexts)",
+        "timestamp": "T7 11:40 AM to T8 11:41 AM (Saturday ~11:40 AM to ~11:41 AM)"
+      },
+      {
+        "step_id": 8,
+        "prerequisite_step_ids": [
+          7
+        ],
+        "actor": "Steve Cramer",
+        "action": "Discloses the username and password to the caller for the claimed recovery task.",
+        "scene": "ongoing_phone_call",
+        "asset": "Credentials (s_d_cramer / pelican1)",
+        "timestamp": "T8 11:43 AM (Saturday ~11:43 AM)"
+      },
+      {
+        "step_id": 9,
+        "prerequisite_step_ids": [
+          8
+        ],
+        "actor": "Steve Cramer",
+        "action": "After the recovery attempt and waiting period, confirms that his files were restored.",
+        "scene": "computer_at_home",
+        "asset": "Restored Steve files",
+        "timestamp": "T9 11:55 AM"
+      },
+      {
+        "step_id": 10,
+        "prerequisite_step_ids": [],
+        "actor": "Anna Cramer",
+        "action": "Relays a work-related phone call request to Steve at the front door (background/non-malicious context event).",
+        "scene": "front_door",
+        "asset": "Telephone call",
+        "timestamp": "T2 11:35 AM (Saturday ~11:35 AM)"
+      }
+    ]
+  }
+}

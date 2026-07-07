@@ -1,0 +1,9 @@
+﻿step_id,prerequisite_step_ids,actor,action,scene,asset,timestamp
+1,,Andrea Lopez,Answers the call and provides manager/contact details and store communication information that the caller uses to build credibility.,video_rental_store_call_center,Manager name and physical contact address; Store communication information; Headquarters business phone number,T1
+2,1,Impersonator,"Impersonates the store manager, builds rapport, and requests a cross-store rental availability check (using a plausible assistance/manager framing).",target_store_phone_line,Rental availability information (requested title context),T7
+3,2,Ginny,Provides rental availability information and continues taking calls without suspicion.,store_communications,Rental availability information; Reduced suspicion,T11
+4,3,Impersonator,Creates an urgent telecom-outage disruption pretext and requests cooperation to verify a customer’s details.,target_store_phone_line,Disruption pretext; Customer verification request,T15
+5,4,Ginny,Performs the system lookup and discloses the customer account number and account status.,target_store_back_office,Customer account number; Customer account status (no overdue items),T20
+6,5,Ginny,Discloses the Visa card number and expiration date to complete credential collection.,target_store_back_office,Visa card number and expiration date,T25
+7,6,Impersonator,"Initiates offsite fraudulent transaction setup using the stolen store/customer/card information, and plans intimidation-based non-dispute to reduce chargeback risk.",offsite_fraud_transaction_setup,Stolen Visa card used for fraud; Cardholder non-dispute plan,T27
+8,7,fraud_collaborator,Processes a fraudulent Visa card transaction at a bar/merchant location.,merchant_bar_location,Visa card charged for fraudulent expenses,T28

@@ -1,0 +1,10 @@
+﻿step_id,prerequisite_step_ids,actor,action,scene,asset,timestamp
+1,,Dorothy,Answers the office phone for Ron Hillyard’s office and confirms she can route access-related requests.,office_telephone_contact,Ron Hillyard's office phone line,T1
+2,1,Kyle Bellamy,"Introduces himself, explains he arrived for production work, and asks how access/entry should be handled for a planned writer visit.",office_telephone_contact,Planned writer visit,T2
+3,2,Dorothy,"Instructs Kyle to contact the security department using specific extension numbers, and tells him to mention that Dorothy recommended him if Lauren answers.",security_phone_contact,Security contact extensions (7 and 6138),T5
+4,3,Kyle Bellamy,Plans to arrange entry independently: gathers producer contact information (via Los Angeles Times) and calls through the studio main switchboard to reach the target office.,information_reconnaissance,Los Angeles Times,T9
+5,4,Kyle Bellamy,"Connects via the studio phone main line and then identifies Dorothy as the referenced contact by tone, preparing to use her name for authorization.",office_telephone_contact,Studio phone main line,T10
+6,5,Kyle Bellamy,Uses Dorothy’s name as authorization to obtain security-related contact information and assistance.,security_phone_contact,Dorothy's name used as authorization,T13
+7,6,Lauren,Approves Kyle’s access request without verifying the provided name in the employee database.,security_access_approval,Employee database (not checked),T14
+8,7,gate_staff,Registers Kyle on the visitor list and prepares reserved parking when he arrives at the main gate.,studio_main_gate,Visitor list entry and Reserved parking space,T15
+9,8,Kyle Bellamy,"On-site, roams and then secretly observes filming at multiple locations before leaving in the evening.",production_area,Filming sets and production activity,T17

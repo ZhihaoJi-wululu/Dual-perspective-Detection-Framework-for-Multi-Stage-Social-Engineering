@@ -1,0 +1,462 @@
+{
+  "attack_chain": [
+    {
+      "step_number": 1,
+      "victim_role": "DA investigator impersonated (implicit)",
+      "target_asset": "Local DA office records / search-warrant documentation (fax target)",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "gullibility",
+        "courtesy"
+      ],
+      "victim_info": [],
+      "description": "Arturo initiates contact by pretending to be a law-enforcement/DA-related investigator seeking written testimony and copies of a search warrant.",
+      "step_id": 1,
+      "prerequisite_step_ids": [],
+      "related_business_step_ids": [
+        4,
+        5,
+        6
+      ],
+      "dependency_reason": "He needs to establish a credible investigation cover to align with the later DA case-record document retrieval workflow."
+    },
+    {
+      "step_number": 2,
+      "victim_role": "Copy shop staff (implicit)",
+      "target_asset": "Copier shop contact information (fax number)",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "curiosity",
+        "courtesy"
+      ],
+      "victim_info": [],
+      "description": "He calls a nearby copy shop to obtain the fax number, enabling later document interception.",
+      "step_id": 2,
+      "prerequisite_step_ids": [
+        1
+      ],
+      "related_business_step_ids": [
+        5
+      ],
+      "dependency_reason": "The DA records request (Step 1) requires a fax delivery endpoint to move the workflow into the copy-shop channel."
+    },
+    {
+      "step_number": 3,
+      "victim_role": "DA office communications / routing staff (implicit)",
+      "target_asset": "DA office communications routing (case record department connection)",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "gullibility",
+        "courtesy"
+      ],
+      "victim_info": [],
+      "description": "He calls the local district attorney office and requests transfer to the case record department, claiming investigator credentials and authority.",
+      "step_id": 3,
+      "prerequisite_step_ids": [
+        1
+      ],
+      "related_business_step_ids": [
+        5,
+        6
+      ],
+      "dependency_reason": "To obtain warrant/document specifics, he must reach the DA case-record staff who confirm issuance authority and process retrieval."
+    },
+    {
+      "step_number": 4,
+      "victim_role": "DA case records staff (implicit)",
+      "target_asset": "DA office case record process (address-based warrant documentation)",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "gullibility",
+        "fear_of_unknown"
+      ],
+      "victim_info": [],
+      "description": "He provides an address and asserts he is responsible for issuing the search warrant, prompting the staff to believe he is entitled to the documents.",
+      "step_id": 4,
+      "prerequisite_step_ids": [
+        3
+      ],
+      "related_business_step_ids": [
+        6,
+        7
+      ],
+      "dependency_reason": "DA staff will only proceed with document retrieval once they believe the request is tied to an appropriate case/address linkage."
+    },
+    {
+      "step_number": 5,
+      "victim_role": "DA case records staff (implicit)",
+      "target_asset": "Copying and faxing workflow (document preparation and sending)",
+      "technique": "incentive_manipulation",
+      "targeted_vulnerabilities": [
+        "courtesy",
+        "gullibility",
+        "thoughtlessness"
+      ],
+      "victim_info": [],
+      "description": "He requests that the documents be faxed to his location due to time constraints, driving the staff to prepare and send the fax.",
+      "step_id": 5,
+      "prerequisite_step_ids": [
+        4
+      ],
+      "related_business_step_ids": [
+        7,
+        8
+      ],
+      "dependency_reason": "The DA case-record staff must agree to copying and faxing the exact warrant/testimony package as the business workflow’s next step."
+    },
+    {
+      "step_number": 6,
+      "victim_role": "Clerks’ office / internal fax logistics staff (implicit)",
+      "target_asset": "Fax capability / routing through an office downstairs",
+      "technique": "responsibility_manipulation",
+      "targeted_vulnerabilities": [
+        "diffusion_of_responsibility",
+        "courtesy"
+      ],
+      "victim_info": [],
+      "description": "When told only a specific fax setup is available, he redirects the process by arranging for the clerk office downstairs to use their fax machine.",
+      "step_id": 6,
+      "prerequisite_step_ids": [
+        5
+      ],
+      "related_business_step_ids": [
+        8
+      ],
+      "dependency_reason": "Copying alone is insufficient; the clerk office fax machine access is required to complete transmission."
+    },
+    {
+      "step_number": 7,
+      "victim_role": "DA front desk staff (implicit)",
+      "target_asset": "DA office financial account identifier (billing details)",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "gullibility",
+        "courtesy"
+      ],
+      "victim_info": [],
+      "description": "He calls the DA front desk again, posing as an officer, to obtain a required financial account for the clerk office to process the fax.",
+      "step_id": 7,
+      "prerequisite_step_ids": [
+        6
+      ],
+      "related_business_step_ids": [
+        9,
+        10,
+        11
+      ],
+      "dependency_reason": "Clerks’ fax handling depends on billing authorization, which requires the DA financial account number."
+    },
+    {
+      "step_number": 8,
+      "victim_role": "Clerks’ office staff member (implicit)",
+      "target_asset": "Access/permission to retrieve and transmit the fax",
+      "technique": "responsibility_manipulation",
+      "targeted_vulnerabilities": [
+        "thoughtlessness",
+        "courtesy"
+      ],
+      "victim_info": [],
+      "description": "Using the obtained billing/account information as a pretext, he manipulates the clerk office staff into handling the fax transmission.",
+      "step_id": 8,
+      "prerequisite_step_ids": [
+        7
+      ],
+      "related_business_step_ids": [
+        9,
+        10,
+        11
+      ],
+      "dependency_reason": "Without valid billing/payment authorization, clerks cannot operationalize the fax step of the business workflow."
+    },
+    {
+      "step_number": 9,
+      "victim_role": "Second copy shop branch contact (implicit)",
+      "target_asset": "Interception via a second copy shop location (recipient routing)",
+      "technique": "reverse_social_engineering",
+      "targeted_vulnerabilities": [
+        "curiosity",
+        "gullibility"
+      ],
+      "victim_info": [],
+      "description": "He gathers additional routing/manager contact details from a different copy shop branch using a crafted scenario, setting up where the fax will ultimately be delivered.",
+      "step_id": 9,
+      "prerequisite_step_ids": [
+        8
+      ],
+      "related_business_step_ids": [
+        12
+      ],
+      "dependency_reason": "Once the DA-to-copy-shop fax pathway is enabled, the attacker needs accurate internal routing to ensure documents land at a controllable branch."
+    },
+    {
+      "step_number": 10,
+      "victim_role": "First copy shop manager (implicit)",
+      "target_asset": "Second-branch fax delivery and retrieval",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "gullibility",
+        "courtesy"
+      ],
+      "victim_info": [],
+      "description": "He calls the first store again using manager/branch misdirection claims so the manager arranges an immediate send of the fax to the correct second-branch location.",
+      "step_id": 10,
+      "prerequisite_step_ids": [
+        9
+      ],
+      "related_business_step_ids": [
+        12,
+        13
+      ],
+      "dependency_reason": "He must obtain the copy shop manager’s authorization to transfer the incoming fax to the intended branch for collection."
+    },
+    {
+      "step_number": 11,
+      "victim_role": "Clerks’ office staff and first shop manager (implicit, multi-recipient)",
+      "target_asset": "Document removal confirmation and cleanup of traces",
+      "technique": "intimidation_manipulation",
+      "targeted_vulnerabilities": [
+        "fear_of_unknown",
+        "thoughtlessness",
+        "diffusion_of_responsibility"
+      ],
+      "victim_info": [],
+      "description": "After retrieving the fax, he calls the clerk office to discourage further handling (e.g., disposal) and calls the first shop manager to reduce evidence/record traces in case of later questions.",
+      "step_id": 11,
+      "prerequisite_step_ids": [
+        10
+      ],
+      "related_business_step_ids": [
+        14
+      ],
+      "dependency_reason": "Trace reduction and disposal suppression only becomes relevant after the attacker has successfully induced routing and obtained the documents."
+    }
+  ],
+  "victims": [],
+  "pipeline_summary": {
+    "workflow_version": "1.0.0",
+    "workflow_status": "success",
+    "manifest_file": "dataset_20260401_220044\\case15\\workflow_manifest.json",
+    "generated_files": {
+      "rewriter_global": "dataset_20260401_220044\\case15\\rewriter_global.json",
+      "rewriter_by_step": "dataset_20260401_220044\\case15\\rewriter_by_step.json",
+      "parser": "dataset_20260401_220044\\case15\\parser_events.json",
+      "identifier": "dataset_20260401_220044\\case15\\identifier_events_normalized.json",
+      "identifier_mapping_report": "dataset_20260401_220044\\case15\\identifier_mapping_report.json",
+      "summarizer": "dataset_20260401_220044\\case15\\summarizer_business_chain.json",
+      "summarizer_text": "dataset_20260401_220044\\case15\\summarizer_business_chain.txt"
+    },
+    "required_event_fields": [
+      "event_id",
+      "actor_id",
+      "actor",
+      "action",
+      "scene",
+      "asset",
+      "timestamp",
+      "nextstamp"
+    ]
+  },
+  "business_chain": {
+    "chain_overview": "After observing the aftermath of a raid at his apartment, Arturo asks a neighbor for details, discovers his computer is missing, and flees. He then uses layered social engineering and impersonation to obtain and exfiltrate copies of search-warrant related documents through DA office records and a copy-shop fax workflow, arranges billing authorization, manipulates routing via the clerks’ office and copy-shop branches, directs disposal to reduce traces, attempts record suppression, reviews the documents, and escapes across state lines to plan an identity change.",
+    "business_chain_text": "Arturo confirms the raid aftermath by observing his apartment from across the street, then learns raid details from a neighbor. After inspecting police paperwork, he discovers his computer is missing and flees to a friend. From there, he sets up a fax-based workflow with a copy shop and uses impersonation/social engineering to contact DA case records. DA_case_records_staff_member confirms warrant issuance authority and explains how to retrieve warrant-related documents tied to Arturo’s address. Arturo uses urgency and a cover story to request specific copies and obtain approval for copying and fax-based routing.\n\nBilling authorization becomes the next barrier: clerks_office_staff_member requires a financial account. Arturo engineers access to the DA financial billing account number via the DA office front desk, and da_front_desk_staff_member discloses the number. With billing enabled, Arturo verifies fax progress and uses further pretext to obtain the copy_shop_manager identity and ensure the fax is routed to the correct branch. The copy_shop_manager authorizes internal transfer to the Hartfield branch, allowing Arturo to collect the faxed documents. Arturo then directs disposal of physical copies and attempts to suppress copy-shop operational records to reduce traceability. He reviews the documents, departs before follow-up staff arrive, escapes across state lines, and plans an identity change.",
+    "key_actors": [
+      "Arturo",
+      "Neighbor",
+      "DA_case_records_staff_member",
+      "da_front_desk_staff_member",
+      "clerks_office_staff_member",
+      "copy_shop_manager"
+    ],
+    "key_assets": [
+      "Arturo's apartment windows/lights",
+      "Police notice/document; missing computer",
+      "Search warrant and written testimony documents (faxed copies)",
+      "Fax number and fax delivery workflow",
+      "DA office case-type details tied to Arturo's address",
+      "DA office financial billing account number",
+      "Clerks' office fax machine access",
+      "Copy shop manager contact and internal fax routing",
+      "Operational logs/records at the copy shop",
+      "New identity plan"
+    ],
+    "critical_actions": [
+      "Arturo observes his apartment from across the street and confirms raid aftermath",
+      "Arturo questions a neighbor to learn what the police removed",
+      "Arturo inspects police paperwork and discovers his computer is missing",
+      "Arturo flees to a friend and begins a document-exfiltration plan",
+      "Arturo contacts DA case records (via impersonation) to obtain warrant/document authority",
+      "Arturo requests warrant-related document copies using pretext and urgency",
+      "DA_case_records_staff_member confirms document availability and supports copying/fax handling",
+      "Arturo obtains/uses clerks’ billing authorization by impersonating authority",
+      "Arturo verifies fax progress and social-engineers copy-shop operations to route delivery to the correct branch",
+      "copy_shop_manager authorizes internal transfer of the fax",
+      "Arturo collects the fax, directs disposal of physical documents, and attempts record suppression",
+      "Arturo reviews the received documents, then escapes across state lines and plans identity change"
+    ],
+    "steps": [
+      {
+        "step_id": 1,
+        "prerequisite_step_ids": [],
+        "actor": "Arturo",
+        "action": "Observes his apartment from a distance and confirms raid aftermath (e.g., lights off)",
+        "scene": "street",
+        "asset": "Arturo's apartment windows/lights",
+        "timestamp": "T1"
+      },
+      {
+        "step_id": 2,
+        "prerequisite_step_ids": [
+          1
+        ],
+        "actor": "Arturo",
+        "action": "Questions a neighbor to learn what the police removed and raid outcomes",
+        "scene": "residential_doorway",
+        "asset": "Neighbor's information about the raid",
+        "timestamp": "T2"
+      },
+      {
+        "step_id": 3,
+        "prerequisite_step_ids": [
+          2
+        ],
+        "actor": "Arturo",
+        "action": "Inspects police paperwork and discovers his computer is missing",
+        "scene": "residential_apartment_interior",
+        "asset": "Police notice/document; missing computer",
+        "timestamp": "T4"
+      },
+      {
+        "step_id": 4,
+        "prerequisite_step_ids": [
+          3
+        ],
+        "actor": "Arturo",
+        "action": "Flees to a friend and initiates a remote workflow to retrieve warrant-related documents",
+        "scene": "friend_location",
+        "asset": "Arturo's temporary hiding location",
+        "timestamp": "T5"
+      },
+      {
+        "step_id": 5,
+        "prerequisite_step_ids": [
+          4
+        ],
+        "actor": "Arturo",
+        "action": "Requests copy-shop fax contact/details to set up fax-based document delivery and initiates authority-seeking",
+        "scene": "district_attorney_office",
+        "asset": "DA office staff contact channel / fax delivery setup",
+        "timestamp": "T6"
+      },
+      {
+        "step_id": 6,
+        "prerequisite_step_ids": [
+          5
+        ],
+        "actor": "DA_case_records_staff_member",
+        "action": "Confirms warrant issuance authority and explains the process/case linkage for retrieving warrant-related documents",
+        "scene": "district_attorney_office",
+        "asset": "Claim of authority to issue search warrants; address-linked case descriptor",
+        "timestamp": "T8"
+      },
+      {
+        "step_id": 7,
+        "prerequisite_step_ids": [
+          6
+        ],
+        "actor": "Arturo",
+        "action": "Uses pretext and urgency to provide required details, request specific copies, and obtain approval to copy and route for delivery (fax)",
+        "scene": "district_attorney_office",
+        "asset": "Request for written testimony and warrant copies",
+        "timestamp": "T13"
+      },
+      {
+        "step_id": 8,
+        "prerequisite_step_ids": [
+          7
+        ],
+        "actor": "DA_case_records_staff_member",
+        "action": "Approves copying/pickup transition and directs fax handling logistics via the clerks’ office fax access",
+        "scene": "district_attorney_office",
+        "asset": "Fax machine access via clerks' office downstairs",
+        "timestamp": "T16"
+      },
+      {
+        "step_id": 9,
+        "prerequisite_step_ids": [
+          8
+        ],
+        "actor": "clerks_office_staff_member",
+        "action": "Requires billing/payment authorization through a financial account to enable processing",
+        "scene": "clerk_office",
+        "asset": "Clerks' office billing requirement (financial account)",
+        "timestamp": "T20"
+      },
+      {
+        "step_id": 10,
+        "prerequisite_step_ids": [
+          9
+        ],
+        "actor": "Arturo",
+        "action": "Impersonates/engineers authority to obtain the DA financial billing account number and supplies billing details",
+        "scene": "district_attorney_office",
+        "asset": "DA office financial billing account number",
+        "timestamp": "T22"
+      },
+      {
+        "step_id": 11,
+        "prerequisite_step_ids": [
+          10
+        ],
+        "actor": "da_front_desk_staff_member",
+        "action": "Discloses the financial account number to complete billing authorization",
+        "scene": "district_attorney_office",
+        "asset": "Financial account number",
+        "timestamp": "T23"
+      },
+      {
+        "step_id": 12,
+        "prerequisite_step_ids": [
+          11
+        ],
+        "actor": "Arturo",
+        "action": "Verifies fax status, assesses surveillance risk, and social-engineers copy-shop operations to obtain manager identity and route fax to the correct branch",
+        "scene": "travel_and_planning_area",
+        "asset": "Copy shop manager contact and store fax routing / fax transmission confirmation",
+        "timestamp": "T25"
+      },
+      {
+        "step_id": 13,
+        "prerequisite_step_ids": [
+          12
+        ],
+        "actor": "copy_shop_manager",
+        "action": "Authorizes internal transfer of the incoming fax to the intended branch for Arturo’s collection",
+        "scene": "copy_shop_branch",
+        "asset": "Fax transfer to Hartfield branch",
+        "timestamp": "T29"
+      },
+      {
+        "step_id": 14,
+        "prerequisite_step_ids": [
+          13
+        ],
+        "actor": "Arturo",
+        "action": "Collects the faxed documents, directs disposal of physical documents to reduce traces, and attempts suppression of copy-shop operational records",
+        "scene": "copy_shop_branch",
+        "asset": "Received fax; discarded physical documents; operational logs/records",
+        "timestamp": "T30"
+      },
+      {
+        "step_id": 15,
+        "prerequisite_step_ids": [
+          14
+        ],
+        "actor": "Arturo",
+        "action": "Leaves with the fax before follow-up staff arrive, reviews the documents, then escapes across state lines to plan an identity change",
+        "scene": "state_border",
+        "asset": "Written testimony and search warrant content; new identity plan",
+        "timestamp": "T35"
+      }
+    ]
+  }
+}

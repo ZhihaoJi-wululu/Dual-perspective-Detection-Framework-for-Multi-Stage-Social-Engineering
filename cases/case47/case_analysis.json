@@ -1,0 +1,237 @@
+{
+  "attack_chain": [
+    {
+      "step_number": 1,
+      "victim_role": "Main switchboard operator",
+      "target_asset": "Telephony routing to internal department (customer service / telecommunications)",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "courtesy",
+        "thoughtlessness",
+        "diffusion_of_responsibility"
+      ],
+      "victim_info": [],
+      "description": "Attacker calls the credit card company's main line and impersonates an internal person, requesting transfer to the telecommunications department.",
+      "step_id": 1,
+      "prerequisite_step_ids": [],
+      "related_business_step_ids": [
+        2
+      ],
+      "dependency_reason": "Routing/transfer is needed to reach the telecommunications staff responsible for voice mailbox provisioning."
+    },
+    {
+      "step_number": 2,
+      "victim_role": "Telecommunications / voice mailbox administrator handler",
+      "target_asset": "Voice mailbox administration and access credentials (extension number and temporary password)",
+      "technique": "reverse_social_engineering",
+      "targeted_vulnerabilities": [
+        "fear_of_unknown",
+        "curiosity",
+        "gullibility"
+      ],
+      "victim_info": [],
+      "description": "Once connected, attacker impersonates a specific office contact and requests a voice mailbox for travel, framing it as a convenience; the attacker obtains the relevant extension and a temporary password.",
+      "step_id": 2,
+      "prerequisite_step_ids": [
+        1
+      ],
+      "related_business_step_ids": [
+        3,
+        4
+      ],
+      "dependency_reason": "The voice mailbox administrator must be reached first (via routing) before the attacker can obtain provisioning details and credentials."
+    },
+    {
+      "step_number": 3,
+      "victim_role": "Telecommunications / voice mailbox administrator handler",
+      "target_asset": "Voice mailbox access and password-change capability",
+      "technique": "incentive_manipulation",
+      "targeted_vulnerabilities": [
+        "courtesy",
+        "gullibility"
+      ],
+      "victim_info": [],
+      "description": "Attacker uses persuasive conversational pressure to get step-by-step guidance for changing credentials, then asks how to check voicemail from a hotel and receives the needed number.",
+      "step_id": 3,
+      "prerequisite_step_ids": [
+        2
+      ],
+      "related_business_step_ids": [
+        4,
+        5
+      ],
+      "dependency_reason": "To lock in control, the attacker needs actionable access steps (e.g., password-change process and retrieval details) after the temporary credentials are obtained."
+    },
+    {
+      "step_number": 4,
+      "victim_role": "Customer service representative / identity information recipient",
+      "target_asset": "Customer account secrets and billing/identity attributes (address, mother's maiden name, card number, credit limits/available balance, payment history)",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "gullibility",
+        "curiosity",
+        "courtesy",
+        "thoughtlessness"
+      ],
+      "victim_info": [],
+      "description": "Attacker calls customer service, impersonates a local department collection/support role, and claims technical support is repairing her computer; she supplies personal identifiers for the target and requests sensitive account details be delivered to the attacker-controlled mailbox/extension.",
+      "step_id": 4,
+      "prerequisite_step_ids": [
+        3
+      ],
+      "related_business_step_ids": [
+        6
+      ],
+      "dependency_reason": "Customer service data extraction requires that the attacker already controls a valid receiving path (mailbox extension/credentials) established during prior telecommunications steps."
+    }
+  ],
+  "victims": [],
+  "pipeline_summary": {
+    "workflow_version": "1.0.0",
+    "workflow_status": "success",
+    "manifest_file": "dataset_20260401_220044\\case33\\workflow_manifest.json",
+    "generated_files": {
+      "rewriter_global": "dataset_20260401_220044\\case33\\rewriter_global.json",
+      "rewriter_by_step": "dataset_20260401_220044\\case33\\rewriter_by_step.json",
+      "parser": "dataset_20260401_220044\\case33\\parser_events.json",
+      "identifier": "dataset_20260401_220044\\case33\\identifier_events_normalized.json",
+      "identifier_mapping_report": "dataset_20260401_220044\\case33\\identifier_mapping_report.json",
+      "summarizer": "dataset_20260401_220044\\case33\\summarizer_business_chain.json",
+      "summarizer_text": "dataset_20260401_220044\\case33\\summarizer_business_chain.txt"
+    },
+    "required_event_fields": [
+      "event_id",
+      "actor_id",
+      "actor",
+      "action",
+      "scene",
+      "asset",
+      "timestamp",
+      "nextstamp"
+    ]
+  },
+  "business_chain": {
+    "chain_overview": "Shirley Cutlass plans and executes identity theft by social-engineering telecommunications staff to gain voice mailbox access. She then deceives customer service to have stolen customer identity and payment data delivered to her controlled mailbox, retrieves it, erases the mailbox greeting to reduce traces, and uses the stolen credentials to commit financial theft.",
+    "business_chain_text": "Shirley Cutlass plans identity theft and targets customer service for confidential customer data. She uses telecommunications to reach the voice mailbox administrator, then impersonates a legitimate employee to social-engineer provisioning of a voice mailbox and obtain credentials. The administrator provides mailbox credentials and retrieval access details. Shirley Cutlass configures the mailbox by changing the password and setting a new greeting. She then calls customer service with a pretext, supplies victim identifiers and targeted data elements, and instructs that the stolen data be delivered to her voice mailbox extension. After waiting, she retrieves the stolen identity and payment information, erases the out-of-office greeting to reduce traces, and uses the stolen credentials to commit financial theft.",
+    "key_actors": [
+      "Shirley Cutlass",
+      "Voice mailbox administrator (credit card company)"
+    ],
+    "key_assets": [
+      "Victim identity and payment information",
+      "Voice mailbox credentials (extension and temporary password)",
+      "Dial-in number for voice message retrieval",
+      "Mailbox password and greeting settings",
+      "Voice mailbox extension for receiving stolen data",
+      "Victim’s credit card funds"
+    ],
+    "critical_actions": [
+      "Impersonates a legitimate employee to social-engineer telecommunications staff for voice mailbox provisioning",
+      "Obtains voice mailbox credentials and message retrieval access details",
+      "Changes mailbox password and sets a new greeting to secure control",
+      "Uses a pretext with customer service to request targeted confidential customer data and direct delivery to her mailbox",
+      "Retrieves stolen identity and payment information from the voice mailbox",
+      "Erases the out-of-office greeting to reduce forensic traces",
+      "Commits financial theft using stolen credentials"
+    ],
+    "steps": [
+      {
+        "step_id": 1,
+        "prerequisite_step_ids": [],
+        "actor": "Shirley Cutlass",
+        "action": "Decides to pursue identity theft using a new scheme",
+        "scene": "fraud_planning_stage",
+        "asset": "Identity theft intent and criminal plan",
+        "timestamp": "T1"
+      },
+      {
+        "step_id": 2,
+        "prerequisite_step_ids": [
+          1
+        ],
+        "actor": "Shirley Cutlass",
+        "action": "Targets customer service as the confidential-data source and initiates telecommunications calls to reach the voice mailbox administrator",
+        "scene": "fraud_targeting_stage",
+        "asset": "Confidential customer identity and payment information",
+        "timestamp": "T3"
+      },
+      {
+        "step_id": 3,
+        "prerequisite_step_ids": [
+          2
+        ],
+        "actor": "Shirley Cutlass",
+        "action": "Impersonates a legitimate employee identity and social-engineers the voice mailbox administrator to provision a voice mailbox (including requesting a callback for credentials)",
+        "scene": "voice_mail_administrator_call",
+        "asset": "Fictitious identity details for social engineering",
+        "timestamp": "T6"
+      },
+      {
+        "step_id": 4,
+        "prerequisite_step_ids": [
+          3
+        ],
+        "actor": "Voice mailbox administrator (credit card company)",
+        "action": "Agrees to provision access and later provides mailbox credentials and retrieval-related access details",
+        "scene": "telecommunications_department_followup_call",
+        "asset": "Voice mailbox credentials (extension and temporary password) and retrieval access information",
+        "timestamp": "T10"
+      },
+      {
+        "step_id": 5,
+        "prerequisite_step_ids": [
+          4
+        ],
+        "actor": "Shirley Cutlass",
+        "action": "Changes the mailbox password and sets a new greeting to lock in control",
+        "scene": "voice_mail_system_access",
+        "asset": "Mailbox access control and out-of-office message",
+        "timestamp": "T13"
+      },
+      {
+        "step_id": 6,
+        "prerequisite_step_ids": [
+          5
+        ],
+        "actor": "Shirley Cutlass",
+        "action": "Calls customer service using a pretext, provides victim identifiers and targeted data elements, and directs delivery of stolen data to her voice mailbox extension",
+        "scene": "customer_service_social_engineering_request",
+        "asset": "Voice mailbox extension for receiving stolen data; target list of confidential data",
+        "timestamp": "T18"
+      },
+      {
+        "step_id": 7,
+        "prerequisite_step_ids": [
+          6
+        ],
+        "actor": "Shirley Cutlass",
+        "action": "Waits for delivery and retrieves the stolen identity and payment information from the voice mailbox",
+        "scene": "voice_mail_access_and_review",
+        "asset": "Stolen identity and payment details",
+        "timestamp": "T20"
+      },
+      {
+        "step_id": 8,
+        "prerequisite_step_ids": [
+          7
+        ],
+        "actor": "Shirley Cutlass",
+        "action": "Erases the out-of-office greeting to reduce forensic traces",
+        "scene": "post_retrieval_cleanup",
+        "asset": "Voice mailbox greeting content",
+        "timestamp": "T21"
+      },
+      {
+        "step_id": 9,
+        "prerequisite_step_ids": [
+          8
+        ],
+        "actor": "Shirley Cutlass",
+        "action": "Commits financial theft using the stolen credentials",
+        "scene": "post_theft_fraud_spending",
+        "asset": "Victim’s credit card funds",
+        "timestamp": "T22"
+      }
+    ]
+  }
+}

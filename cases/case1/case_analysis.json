@@ -1,0 +1,240 @@
+{
+  "attack_chain": [
+    {
+      "step_number": 1,
+      "victim_role": "Bank wire room personnel (authorized staff who handle transfers)",
+      "target_asset": "Confidential daily transfer authorization code",
+      "technique": "distraction",
+      "targeted_vulnerabilities": [
+        "curiosity",
+        "thoughtlessness"
+      ],
+      "victim_info": [],
+      "description": "Attacker enters the wire room under a project-related pretext and observes internal procedures, enabling identification and access to where the daily confidential code is visibly posted.",
+      "step_id": 1,
+      "prerequisite_step_ids": [],
+      "related_business_step_ids": [
+        1,
+        2
+      ],
+      "dependency_reason": "Initial restricted access and observation are needed to locate the daily phone authentication workflow and where the daily code is posted."
+    },
+    {
+      "step_number": 2,
+      "victim_role": "Bank wire room personnel (authorized staff who use posted code for calls)",
+      "target_asset": "Daily transfer authorization code (recorded for later use)",
+      "technique": "reverse_social_engineering",
+      "targeted_vulnerabilities": [
+        "gullibility",
+        "courtesy"
+      ],
+      "victim_info": [],
+      "description": "Attacker secretly reads and memorizes the posted authorization code, preparing to use it to pass verification during a later phone call.",
+      "step_id": 2,
+      "prerequisite_step_ids": [
+        1
+      ],
+      "related_business_step_ids": [
+        3
+      ],
+      "dependency_reason": "The stolen daily code must be obtained from the posted paper after access/observation to enable later call authorization."
+    },
+    {
+      "step_number": 3,
+      "victim_role": "Call receiver at the bank (young female staff member answering transfer-related calls)",
+      "target_asset": "Phone-based transfer authorization workflow",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "fear_of_unknown",
+        "gullibility",
+        "courtesy"
+      ],
+      "victim_info": [],
+      "description": "Using the memorized daily authorization code, attacker impersonates a bank international department staff member and provides transfer details to initiate fraudulent instructions.",
+      "step_id": 3,
+      "prerequisite_step_ids": [
+        2
+      ],
+      "related_business_step_ids": [
+        4,
+        5
+      ],
+      "dependency_reason": "The call-based authorization requires the stolen daily authentication code as a verification factor."
+    },
+    {
+      "step_number": 4,
+      "victim_role": "Cross-office authorization requester/recipient (same or connected banking staff handling authorization checks)",
+      "target_asset": "Cross-office authorization number",
+      "technique": "responsibility_manipulation",
+      "targeted_vulnerabilities": [
+        "diffusion_of_responsibility",
+        "fear_of_unknown",
+        "apathy"
+      ],
+      "victim_info": [],
+      "description": "When asked for an additional authorization number, attacker stalls briefly and calls another department while impersonating the required wire room role to obtain the missing cross-office authorization.",
+      "step_id": 4,
+      "prerequisite_step_ids": [
+        3
+      ],
+      "related_business_step_ids": [
+        6
+      ],
+      "dependency_reason": "This step is required only after the initial call attempt lacks a cross-office authorization number, triggering internal follow-up harvesting."
+    },
+    {
+      "step_number": 5,
+      "victim_role": "Call receiver at the bank (young female staff member)",
+      "target_asset": "Final acceptance of transfer instructions",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "courtesy"
+      ],
+      "victim_info": [],
+      "description": "Attacker returns to the original conversation, supplies the obtained authorization number, and the receiver confirms/accepts per standard procedure.",
+      "step_id": 5,
+      "prerequisite_step_ids": [
+        3,
+        4
+      ],
+      "related_business_step_ids": [
+        7
+      ],
+      "dependency_reason": "Final confirmation depends on both the ongoing impersonation context from the initial call and the presence of the harvested cross-office authorization number to close the verification gate."
+    }
+  ],
+  "victims": [],
+  "pipeline_summary": {
+    "workflow_version": "1.0.0",
+    "workflow_status": "success",
+    "manifest_file": "dataset_20260401_210049\\case1\\workflow_manifest.json",
+    "generated_files": {
+      "rewriter_global": "dataset_20260401_210049\\case1\\rewriter_global.json",
+      "rewriter_by_step": "dataset_20260401_210049\\case1\\rewriter_by_step.json",
+      "parser": "dataset_20260401_210049\\case1\\parser_events.json",
+      "identifier": "dataset_20260401_210049\\case1\\identifier_events_normalized.json",
+      "identifier_mapping_report": "dataset_20260401_210049\\case1\\identifier_mapping_report.json",
+      "summarizer": "dataset_20260401_210049\\case1\\summarizer_business_chain.json",
+      "summarizer_text": "dataset_20260401_210049\\case1\\summarizer_business_chain.txt"
+    },
+    "required_event_fields": [
+      "event_id",
+      "actor_id",
+      "actor",
+      "action",
+      "scene",
+      "asset",
+      "timestamp",
+      "nextstamp"
+    ]
+  },
+  "business_chain": {
+    "chain_overview": "Ruzvkin gains restricted access to the bank wire transfer room, steals the daily phone authentication code, and uses it during a payphone call to impersonate authority and pass phone verification. When additional authorization is required, he delays and harvests a cross-office authorization number via internal impersonation. Finally, the wire transfer room staff confirms the authorization, closing the verification gate and enabling the fraudulent transfer flow.",
+    "business_chain_text": "1) Entry and observation: Ruzvkin gains restricted entry to the wire transfer room and observes the phone-based authentication workflow using a daily code. 2) Credential theft: He steals the daily phone authentication code from the posted paper. 3) Call setup: He leaves and uses a payphone to call the wire transfer room. 4) Authorization bypass and fraud execution: During the call, he impersonates a trusted bank official, provides the office number verification detail, and uses the stolen daily code to authorize a fraudulent transfer request. 5) Escalation for missing authorization: When further authorization is required, he requests delay and harvests a cross-office authorization number via internal impersonation. 6) Verification closure: The wire transfer room staff confirms the authorization number, closing the verification gate and enabling the fraudulent transfer flow.",
+    "key_actors": [
+      "Ruzvkin",
+      "wire_transfer_room_staff"
+    ],
+    "key_assets": [
+      "Wire transfer room physical access (restricted area) and operational workflow",
+      "Daily phone authentication code (stolen)",
+      "Office number verification detail",
+      "Cross-office authorization number",
+      "Payphone/phone line connection to the wire transfer room",
+      "Fraudulent transfer instruction for $10.2 million"
+    ],
+    "critical_actions": [
+      "Access entry to the wire transfer room",
+      "Steal the daily phone authentication code from a visibly posted paper",
+      "Initiate a call to the wire transfer room via payphone",
+      "Impersonate to bypass call-based authorization controls",
+      "Provide office number verification detail and authorize fraudulent transfer using stolen code",
+      "Request delay and harvest cross-office authorization number via internal impersonation",
+      "Wire transfer room staff confirms the authorization number to close the verification gate"
+    ],
+    "steps": [
+      {
+        "step_id": 1,
+        "prerequisite_step_ids": [],
+        "actor": "Ruzvkin",
+        "actor_security_awareness": "medium",
+        "action": "Gains entry to the bank’s wire transfer room to access the operational workflow and where phone authorization is handled.",
+        "scene": "wire_transfer_room",
+        "asset": "Wire transfer room physical access (restricted area) and operational workflow",
+        "timestamp": "T1"
+      },
+      {
+        "step_id": 2,
+        "prerequisite_step_ids": [
+          1
+        ],
+        "actor": "Ruzvkin",
+        "actor_security_awareness": "medium",
+        "action": "Observes the wire transfer procedures and identifies the phone authentication workflow that uses a daily code.",
+        "scene": "wire_transfer_operations_area",
+        "asset": "Daily phone authentication procedure and how it is used for call authorization",
+        "timestamp": "T2"
+      },
+      {
+        "step_id": 3,
+        "prerequisite_step_ids": [
+          2
+        ],
+        "actor": "Ruzvkin",
+        "actor_security_awareness": "medium",
+        "action": "Covertly steals the daily phone authentication code by reading and recording it from the posted paper.",
+        "scene": "wire_transfer_room",
+        "asset": "Daily phone authentication code (stolen)",
+        "timestamp": "T6"
+      },
+      {
+        "step_id": 4,
+        "prerequisite_step_ids": [
+          3
+        ],
+        "actor": "Ruzvkin",
+        "actor_security_awareness": "medium",
+        "action": "Leaves the wire transfer room and goes to a payphone to initiate the authentication call to the wire transfer room staff.",
+        "scene": "bank_lobby",
+        "asset": "Payphone/phone line connection to the wire transfer room",
+        "timestamp": "T8"
+      },
+      {
+        "step_id": 5,
+        "prerequisite_step_ids": [
+          4
+        ],
+        "actor": "Ruzvkin",
+        "actor_security_awareness": "medium",
+        "action": "Impersonates a trusted bank official, provides the required office number verification detail, and uses the stolen daily code to authorize a fraudulent transfer request.",
+        "scene": "phone_call_to_wire_transfer",
+        "asset": "Office number verification detail; Daily phone authentication code (stolen); Fraudulent transfer instruction for $10.2 million",
+        "timestamp": "T12"
+      },
+      {
+        "step_id": 6,
+        "prerequisite_step_ids": [
+          5
+        ],
+        "actor": "Ruzvkin",
+        "actor_security_awareness": "medium",
+        "action": "Requests a delay for missing authorization information, then harvests the cross-office authorization number via internal impersonation and returns to the call.",
+        "scene": "internal_calls_between_departments",
+        "asset": "Cross-office authorization number",
+        "timestamp": "T14"
+      },
+      {
+        "step_id": 7,
+        "prerequisite_step_ids": [
+          6
+        ],
+        "actor": "wire_transfer_room_staff",
+        "actor_security_awareness": "medium",
+        "action": "Confirms acceptance of the cross-office authorization number, closing the verification gate to proceed with the transfer request workflow.",
+        "scene": "phone_call_to_wire_transfer",
+        "asset": "Accepted cross-office authorization number enabling the fraudulent transfer flow",
+        "timestamp": "T15"
+      }
+    ]
+  }
+}

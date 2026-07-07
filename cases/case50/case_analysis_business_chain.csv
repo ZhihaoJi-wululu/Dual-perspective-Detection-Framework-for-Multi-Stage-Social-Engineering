@@ -1,0 +1,7 @@
+﻿step_id,prerequisite_step_ids,actor,action,scene,asset,timestamp
+1,,journalist_external_contact,Offer bribery and rewards to obtain early Cobra 273 product information,workplace_event,incentive plan for obtaining Cobra 273 product information,T1
+2,1,Samantha Gregson,Steal a company network password by shoulder-surfing Johansson's login,office_network_login,company network password for Johansson's account,T2
+3,2,Samantha Gregson,Create a forged internal authorization memo to change security settings,office_workspace_preparing_forgery,forged internal authorization memo targeting Johansson's access,T3
+4,3,Samantha Gregson,Falsify and fax the forged memo to trigger server permission changes,office_fax_transmission,faxed forged memo for server access permission changes,T4
+5,4,Samantha Gregson,"Log in with stolen credentials, retrieve the confidential documents, and download them to a ZIP drive",office_after_hours_document_retrieval,Cobra 273 product specification files on a ZIP drive,T5
+6,5,Samantha Gregson,Prepare delivery of the exfiltrated confidential product information to the journalist,post_theft_evening,exfiltrated confidential product information destined for the journalist,T6

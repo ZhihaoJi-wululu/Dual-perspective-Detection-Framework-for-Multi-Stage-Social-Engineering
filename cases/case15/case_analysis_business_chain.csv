@@ -1,0 +1,11 @@
+﻿step_id,prerequisite_step_ids,actor,action,scene,asset,timestamp
+1,,Craig Caugbonny,Initiates a phone call to request routing/transfer to engineering/project contacts at Gemini Medical Devices reception.,home_phone_reception_to_external_contact,Gemini Medical Devices reception/answering line access,T1 11:30 AM (Saturday ~11:30 AM)
+2,1,Craig Caugbonny,Impersonates a logistics/vendor role to obtain the STH-100 project team lead identity.,external_phone_transfer_to_project_routing,STH-100 project delivery routing and team lead identity,T2
+3,2,Craig Caugbonny,Contacts the intermediary and probes which internal engineering systems the team uses.,phone_call_with_coverer_about_systems,Engineering systems in use (RM22 and GM16),T3
+4,3,Craig Caugbonny,Steers communications logistics from email to fax and negotiates the fax-based delivery workflow.,phone_call_negotiating_delivery_method,Fax-based delivery arrangement for internal contact information,T4
+5,4,Craig Caugbonny,Uses a fax fault pretext to obtain fax routing information and requests fax forwarding/confirmation to an internal consultant path.,phone_call_coordination_fax_routing,Fax routing numbers and forwarding/confirmation workflow,T5 11:36 AM (Saturday ~11:36 AM)
+6,5,Craig Caugbonny,Impersonates IT support during a fabricated server recovery emergency call and requests Steve Cramer's username and password.,home_phone_impostor_it_support_call,Credentials and authorization process for IT recovery,T6 11:36 AM (Saturday ~11:36 AM)
+7,6,Craig Caugbonny,Pressures Steve for credential disclosure using an account/authorization form pretext and reinforces credibility with a known-password claim.,ongoing_phone_call,Username and password disclosure request (verification pretexts),T7 11:40 AM to T8 11:41 AM (Saturday ~11:40 AM to ~11:41 AM)
+8,7,Steve Cramer,Discloses the username and password to the caller for the claimed recovery task.,ongoing_phone_call,Credentials (s_d_cramer / pelican1),T8 11:43 AM (Saturday ~11:43 AM)
+9,8,Steve Cramer,"After the recovery attempt and waiting period, confirms that his files were restored.",computer_at_home,Restored Steve files,T9 11:55 AM
+10,,Anna Cramer,Relays a work-related phone call request to Steve at the front door (background/non-malicious context event).,front_door,Telephone call,T2 11:35 AM (Saturday ~11:35 AM)

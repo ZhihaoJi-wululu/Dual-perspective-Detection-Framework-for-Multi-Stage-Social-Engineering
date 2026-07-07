@@ -1,0 +1,186 @@
+{
+  "attack_chain": [
+    {
+      "step_number": 1,
+      "victim_role": "Retired insurance salesman and frequent online buyer",
+      "target_asset": "PayPal account access and stored payment details (name, address, phone, credit card)",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "gullibility",
+        "curiosity",
+        "courtesy"
+      ],
+      "victim_info": [],
+      "description": "Attacker sends a Christmas/new-year PayPal-styled phishing email offering a $5 reward and instructs the recipient to update account information via a link, prompting trust and action.",
+      "step_id": 1,
+      "prerequisite_step_ids": [],
+      "related_business_step_ids": [
+        1
+      ],
+      "dependency_reason": "Establishes the initial lure and directs the victim toward the counterfeit account-update path."
+    },
+    {
+      "step_number": 2,
+      "victim_role": "Retired insurance salesman and frequent online buyer",
+      "target_asset": "External phishing landing page at fake PayPal domain (http://www.paypal-secure.com/cgi-bin)",
+      "technique": "reverse_social_engineering",
+      "targeted_vulnerabilities": [
+        "fear_of_unknown",
+        "gullibility",
+        "curiosity"
+      ],
+      "victim_info": [],
+      "description": "The recipient clicks the link and reaches an attacker-controlled counterfeit PayPal account-update page that requests sensitive identity and payment information.",
+      "step_id": 2,
+      "prerequisite_step_ids": [
+        1
+      ],
+      "related_business_step_ids": [
+        2
+      ],
+      "dependency_reason": "Requires the phishing email link to be clicked to access the counterfeit landing page."
+    },
+    {
+      "step_number": 3,
+      "victim_role": "Retired insurance salesman and frequent online buyer",
+      "target_asset": "Credit card information and identity data used for fraudulent transactions",
+      "technique": "incentive_manipulation",
+      "targeted_vulnerabilities": [
+        "greed",
+        "thoughtlessness",
+        "gullibility"
+      ],
+      "victim_info": [],
+      "description": "Attacker leverages the promised $5 reward and implied urgency to manipulate the recipient into entering name, address, phone, and credit card details on the counterfeit update form.",
+      "step_id": 3,
+      "prerequisite_step_ids": [
+        2
+      ],
+      "related_business_step_ids": [
+        3
+      ],
+      "dependency_reason": "The recipient must be on the counterfeit page first for the reward/urgency prompt to induce entry of sensitive data."
+    },
+    {
+      "step_number": 4,
+      "victim_role": "Retired insurance salesman and frequent online buyer",
+      "target_asset": "Financial account/credit card funds",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "apathy",
+        "thoughtlessness"
+      ],
+      "victim_info": [],
+      "description": "Using the harvested payment and identity details submitted through the counterfeit form, the attacker enables fraudulent credit-card purchases/charges against the victim’s funds.",
+      "step_id": 4,
+      "prerequisite_step_ids": [
+        3
+      ],
+      "related_business_step_ids": [
+        4
+      ],
+      "dependency_reason": "Fraudulent charging depends on the victim submitting the counterfeit form to hand over the stolen payment credentials."
+    }
+  ],
+  "victims": [],
+  "pipeline_summary": {
+    "workflow_version": "1.0.0",
+    "workflow_status": "success",
+    "manifest_file": "dataset_20260401_220044\\case7\\workflow_manifest.json",
+    "generated_files": {
+      "rewriter_global": "dataset_20260401_220044\\case7\\rewriter_global.json",
+      "rewriter_by_step": "dataset_20260401_220044\\case7\\rewriter_by_step.json",
+      "parser": "dataset_20260401_220044\\case7\\parser_events.json",
+      "identifier": "dataset_20260401_220044\\case7\\identifier_events_normalized.json",
+      "identifier_mapping_report": "dataset_20260401_220044\\case7\\identifier_mapping_report.json",
+      "summarizer": "dataset_20260401_220044\\case7\\summarizer_business_chain.json",
+      "summarizer_text": "dataset_20260401_220044\\case7\\summarizer_business_chain.txt"
+    },
+    "required_event_fields": [
+      "event_id",
+      "actor_id",
+      "actor",
+      "action",
+      "scene",
+      "asset",
+      "timestamp",
+      "nextstamp"
+    ]
+  },
+  "business_chain": {
+    "chain_overview": "During the Christmas period of 2001, an attacker impersonated PayPal to lure Edgar with a $5 reward phishing email. Edgar clicked the link, entered his personal and credit card details on a counterfeit PayPal update page, and the attacker then used the stolen details to commit credit-card fraud, which Edgar later saw as unauthorized charges on his statement.",
+    "business_chain_text": "1) The attacker initiates the scheme by sending a Christmas-season PayPal-styled phishing email offering a $5 reward and directing Edgar to update account details via a link. 2) Edgar clicks the link and reaches a counterfeit PayPal account-update page. 3) The attacker applies reward and urgency/time pressure to induce Edgar to enter sensitive identity and credit card information. 4) Edgar submits the counterfeit form, handing over the stolen details. 5) The attacker uses the harvested payment credentials to commit unauthorized credit-card charges, which Edgar later observes on his next billing cycle.",
+    "key_actors": [
+      "attacker",
+      "edgar"
+    ],
+    "key_assets": [
+      "Counterfeit PayPal phishing landing page (http://www.paypal-secure.com/cgi-bin)",
+      "Credit card information and identity data used for fraudulent transactions",
+      "Financial account/credit card funds",
+      "PayPal account access and stored payment details (name, address, phone, credit card)"
+    ],
+    "critical_actions": [
+      "send_phishing_message",
+      "access_phishing_landing_page_and_submit",
+      "manipulate_to_provide_sensitive_data",
+      "submit_phishing_form",
+      "commit_credit_card_fraud"
+    ],
+    "steps": [
+      {
+        "step_id": 1,
+        "prerequisite_step_ids": [],
+        "actor": "attacker",
+        "action": "Sends a PayPal-styled phishing email offering a $5 reward and instructs Edgar to update account information via a link",
+        "scene": "email_phishing_context",
+        "asset": "PayPal account access and stored payment details (name, address, phone, credit card)",
+        "timestamp": "T1 (Christmas period, 2001)"
+      },
+      {
+        "step_id": 2,
+        "prerequisite_step_ids": [
+          1
+        ],
+        "actor": "edgar",
+        "action": "Clicks the phishing link and accesses the counterfeit PayPal page to update account information",
+        "scene": "fake_payment_site",
+        "asset": "Counterfeit PayPal phishing landing page (http://www.paypal-secure.com/cgi-bin)",
+        "timestamp": "T2 (after the email, during Christmas 2001)"
+      },
+      {
+        "step_id": 3,
+        "prerequisite_step_ids": [
+          2
+        ],
+        "actor": "attacker",
+        "action": "Uses reward and urgency/time pressure to manipulate Edgar into providing sensitive personal and credit card data",
+        "scene": "fake_payment_site",
+        "asset": "Credit card information and identity data used for fraudulent transactions",
+        "timestamp": "T3 (submission phase before Jan 1, 2002)"
+      },
+      {
+        "step_id": 4,
+        "prerequisite_step_ids": [
+          3
+        ],
+        "actor": "edgar",
+        "action": "Submits the counterfeit PayPal form with name, address, phone number, and credit card information",
+        "scene": "fake_payment_site",
+        "asset": "Credit card information and identity data used for fraudulent transactions",
+        "timestamp": "T4 (form submission)"
+      },
+      {
+        "step_id": 5,
+        "prerequisite_step_ids": [
+          4
+        ],
+        "actor": "attacker",
+        "action": "Commits credit-card fraud using the stolen details",
+        "scene": "financial_statement_context",
+        "asset": "Financial account/credit card funds",
+        "timestamp": "T5 (next credit card billing cycle)"
+      }
+    ]
+  }
+}

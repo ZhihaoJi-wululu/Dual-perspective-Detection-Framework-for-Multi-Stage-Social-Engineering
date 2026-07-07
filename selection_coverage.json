@@ -1,0 +1,30 @@
+{
+  "selected_case_count": 20,
+  "class_counts": {
+    "交易欺诈链": 5,
+    "凭证接管链": 5,
+    "情报侦察链": 5,
+    "渗透执行链": 5
+  },
+  "covered_techniques": [
+    "distraction",
+    "impersonation",
+    "incentive_manipulation",
+    "intimidation_manipulation",
+    "responsibility_manipulation",
+    "reverse_social_engineering",
+    "shoulder_surfing"
+  ],
+  "covered_channels": [
+    "email",
+    "onsite",
+    "phone",
+    "web"
+  ],
+  "class_definition": {
+    "情报侦察链": "以情报收集、关系链识别、内部流程摸底为核心目标",
+    "凭证接管链": "以账户、密码、令牌、远程访问权限获取为核心目标",
+    "交易欺诈链": "以转账、支付、账务操作等金融结果落地为核心目标",
+    "渗透执行链": "以恶意载荷投递、物理/基础设施渗透与执行控制为核心目标"
+  }
+}

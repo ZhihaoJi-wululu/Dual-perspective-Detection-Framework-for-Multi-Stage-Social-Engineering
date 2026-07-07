@@ -1,0 +1,8 @@
+﻿step_id,prerequisite_step_ids,actor,action,scene,asset,timestamp
+1,,attacker,Sent an eBay-impersonation phishing email to prompt the victim to verify account status via a link.,email_inbox,Spoofed email sender identity: eBay@ebay.com,T1
+2,1,attacker,Used social engineering and included a clickable phishing hyperlink to route the victim to a counterfeit site.,email_content,Clickable URL: http://error_ebay.tripod.com,T1
+3,2,attacker,Registered and used look-alike PayPal-mimicking domains (including character-confusion variants) to reduce suspicion during redirection.,phishing_url_presentation,Spoofed domain: www.PayPaI.com; Spoofed domain variant: www.PayPa1.com,T2
+4,3,attacker,Delivered a counterfeit eBay-mimicking landing page and operated deceptive navigation/flow to keep the victim engaged.,counterfeit_landing_page,Counterfeit web page (eBay-mimicking logo and navigation),T3
+5,4,attacker,Provided deceptive interaction logic so the victim progresses toward the payment capture step.,counterfeit_landing_page_interaction,Counterfeit landing page behavior and navigation logic,T3
+6,5,victim,Entered stolen payment data into the counterfeit payment form believing it was legitimate.,counterfeit_payment_form,Credit card information input on the counterfeit interface,T4
+7,6,attacker,Forwarded/processed the stolen submitted information using obfuscated (HTML-concealed) handling.,data_exfiltration_handling,Hidden transaction/forwarding path for stolen information (HTML obfuscation and indicators),T5

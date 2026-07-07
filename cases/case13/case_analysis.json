@@ -1,0 +1,340 @@
+{
+  "attack_chain": [
+    {
+      "step_number": 1,
+      "victim_role": "Service desk impersonator (attacker-controlled)",
+      "target_asset": "Target employee contact details and communication channel (phone number exchange)",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "courtesy",
+        "gullibility",
+        "fear_of_unknown"
+      ],
+      "victim_info": [],
+      "description": "Attacker calls a bookkeeping employee pretending to be a service desk technician, claims a network issue may affect them, and obtains trust by asking the employee to report issues and providing a phone number for follow-up.",
+      "step_id": 1,
+      "prerequisite_step_ids": [],
+      "related_business_step_ids": [
+        1,
+        2
+      ],
+      "dependency_reason": "The attacker needs an initial help-desk-style outreach and a trusted callback path to reach the target and prompt port verification."
+    },
+    {
+      "step_number": 2,
+      "victim_role": "IT department operations (NOC)",
+      "target_asset": "Network connectivity for the target employee (6-47 port)",
+      "technique": "reverse_social_engineering",
+      "targeted_vulnerabilities": [
+        "courtesy",
+        "diffusion_of_responsibility",
+        "gullibility"
+      ],
+      "victim_info": [],
+      "description": "Two days later, attacker calls the NOC claiming to be connected to the target’s IT/operations context and requests disabling the specific network port to cut the employee off.",
+      "step_id": 2,
+      "prerequisite_step_ids": [
+        1
+      ],
+      "related_business_step_ids": [
+        4,
+        5,
+        6
+      ],
+      "dependency_reason": "Disabling a specific physical port requires prior establishment of the issue/port identification workflow via the earlier outreach and callback, enabling the attacker to justify the NOC request."
+    },
+    {
+      "step_number": 3,
+      "victim_role": "Target employee (bookkeeping)",
+      "target_asset": "Trust-based re-contact path to complete remote access setup",
+      "technique": "intimidation_manipulation",
+      "targeted_vulnerabilities": [
+        "fear_of_unknown",
+        "curiosity",
+        "thoughtlessness"
+      ],
+      "victim_info": [],
+      "description": "After the employee’s network is disrupted, attacker calls back, identifies himself as the same service desk contact, and pushes urgency to regain connectivity.",
+      "step_id": 3,
+      "prerequisite_step_ids": [
+        2
+      ],
+      "related_business_step_ids": [
+        7,
+        8
+      ],
+      "dependency_reason": "Port shutdown creates the outage state that makes the victim receptive to rapid callbacks and restoration promises to progress toward the software installation."
+    },
+    {
+      "step_number": 4,
+      "victim_role": "Target employee (bookkeeping)",
+      "target_asset": "Endpoint software installation capability on the employee computer",
+      "technique": "incentive_manipulation",
+      "targeted_vulnerabilities": [
+        "gullibility",
+        "curiosity",
+        "courtesy"
+      ],
+      "victim_info": [],
+      "description": "Attacker pretends the remaining step is a quick fix/optimization, then instructs the employee to download and run a small program from a website to prevent future issues.",
+      "step_id": 4,
+      "prerequisite_step_ids": [
+        3
+      ],
+      "related_business_step_ids": [
+        9
+      ],
+      "dependency_reason": "Once the victim is engaged in restoring service, the attacker can leverage controlled restoration timing to persuade execution of a purported preventive fix."
+    },
+    {
+      "step_number": 5,
+      "victim_role": "Target employee (bookkeeping)",
+      "target_asset": "Endpoint execution and malware deployment (remote access/Trojan installation)",
+      "technique": "responsibility_manipulation",
+      "targeted_vulnerabilities": [
+        "gullibility",
+        "thoughtlessness",
+        "apathy"
+      ],
+      "victim_info": [],
+      "description": "Attacker guides the employee through steps after the download/run behavior (including telling them to remove it), resulting in installation of malicious functionality that enables attacker control and later access.",
+      "step_id": 5,
+      "prerequisite_step_ids": [
+        4
+      ],
+      "related_business_step_ids": [
+        10
+      ],
+      "dependency_reason": "The remote-access capability only appears after the victim executes the guided program; the cleanup/deletion step helps the victim believe the task is complete."
+    },
+    {
+      "step_number": 6,
+      "victim_role": "Target employee (bookkeeping)",
+      "target_asset": "Compromised workstation for data access (files, email, and sensitive documents)",
+      "technique": "reverse_social_engineering",
+      "targeted_vulnerabilities": [
+        "apathy",
+        "diffusion_of_responsibility"
+      ],
+      "victim_info": [],
+      "description": "With malware installed, the attacker can remotely access the computer and search/copy useful records, including emails and private internal notes.",
+      "step_id": 6,
+      "prerequisite_step_ids": [
+        5
+      ],
+      "related_business_step_ids": [
+        11,
+        12,
+        13
+      ],
+      "dependency_reason": "The attacker’s ability to remotely access and conduct record searches depends on successful Trojan installation and established remote control."
+    }
+  ],
+  "victims": [],
+  "pipeline_summary": {
+    "workflow_version": "1.0.0",
+    "workflow_status": "success",
+    "manifest_file": "dataset_20260401_210049\\case13\\workflow_manifest.json",
+    "generated_files": {
+      "rewriter_global": "dataset_20260401_210049\\case13\\rewriter_global.json",
+      "rewriter_by_step": "dataset_20260401_210049\\case13\\rewriter_by_step.json",
+      "parser": "dataset_20260401_210049\\case13\\parser_events.json",
+      "identifier": "dataset_20260401_210049\\case13\\identifier_events_normalized.json",
+      "identifier_mapping_report": "dataset_20260401_210049\\case13\\identifier_mapping_report.json",
+      "summarizer": "dataset_20260401_210049\\case13\\summarizer_business_chain.json",
+      "summarizer_text": "dataset_20260401_210049\\case13\\summarizer_business_chain.txt"
+    },
+    "required_event_fields": [
+      "event_id",
+      "actor_id",
+      "actor",
+      "action",
+      "scene",
+      "asset",
+      "timestamp",
+      "nextstamp"
+    ]
+  },
+  "business_chain": {
+    "chain_overview": "Bob Wallace uses help-desk/support style social engineering to identify Tom Deere’s specific network port (6-47), then calls the NOC (after a burner-phone planning delay) to disable that port. During the resulting outage, Wallace manages expectations via timed callbacks and guides Tom to download, execute, and then delete a small program—installing hidden remote access (Trojan). Wallace then gains remote shell control, searches emails/memos for sensitive information, and finally disposes of the burner phone to reduce traceability.",
+    "business_chain_text": "Eddie Martin initiates help-desk outreach and provides a callback number to pull Tom Deere into verifying the suspected issue. Through calls, Tom confirms the target physical network port as 6-47. Bob Wallace then purchases a burner phone, waits, and contacts the NOC to request disabling port 6-47; the NOC schedules shutdown with later restoration. During the outage, Wallace answers Tom’s callbacks, manages expectations and restoration timing, and persuades Tom to download and execute a small program framed as a preventive fix, then delete it afterward. After execution, the Trojan installs hidden remote access, enabling Wallace to gain remote shell control, search emails and memos for sensitive information, and finally dispose of the burner phone (including removing its battery) to reduce traceability.",
+    "key_actors": [
+      "Bob Wallace",
+      "Eddie Martin",
+      "Tom Deere",
+      "noc_it_representative"
+    ],
+    "key_assets": [
+      "Network port 6-47",
+      "Burner phone",
+      "Mobile callback number 555 867 5309",
+      "NOC port control process",
+      "Trojan remote-access capability (hidden program)",
+      "Remote command shell access",
+      "Compromised records (emails and private memos)"
+    ],
+    "critical_actions": [
+      "Social-engineering outreach and callback to obtain the target port identifier (6-47)",
+      "Purchasing a burner phone and using it to request NOC shutdown of port 6-47",
+      "Answering Tom’s callback during the outage and promising a controlled restoration window",
+      "Guiding Tom to download/execute a program framed as a fix/preventive maintenance step and then delete it",
+      "Installing hidden remote access and gaining remote shell control",
+      "Reconnaissance by searching emails and private memos for sensitive terms",
+      "Destroying the burner phone (and removing its battery) to reduce traceability"
+    ],
+    "steps": [
+      {
+        "step_id": 1,
+        "prerequisite_step_ids": [],
+        "actor": "Eddie Martin",
+        "action": "Initiates a help-desk-style outreach call, provides a callback number, and instructs Tom to verify the exact network port involved in the suspected connectivity issue.",
+        "scene": "shipyard_office",
+        "asset": "Telephone network access and caller contact information for 555 867 5309.",
+        "timestamp": "T1 (Monday, Feb 12, 3:25 PM)"
+      },
+      {
+        "step_id": 2,
+        "prerequisite_step_ids": [
+          1
+        ],
+        "actor": "Eddie Martin",
+        "action": "Calls Tom Deere, requests immediate reporting of affected connections, and directs Tom to confirm the exact physical rear-panel port label.",
+        "scene": "shipyard_office",
+        "asset": "Phone call to Tom Deere; Eddie’s callback phone number.",
+        "timestamp": "T2"
+      },
+      {
+        "step_id": 3,
+        "prerequisite_step_ids": [
+          2
+        ],
+        "actor": "Tom Deere",
+        "action": "Inspects the back panel and confirms the physical network port identifier as 6-47.",
+        "scene": "office_computer_area",
+        "asset": "Network port identifier: 6-47.",
+        "timestamp": "T4"
+      },
+      {
+        "step_id": 4,
+        "prerequisite_step_ids": [
+          3
+        ],
+        "actor": "Bob Wallace",
+        "action": "Pre-attack planning: purchases a burner phone for later impersonation and offsite control.",
+        "scene": "convenience_store",
+        "asset": "Burner phone purchased for 39.95 USD.",
+        "timestamp": "T15 (Pre-attack planning phase)"
+      },
+      {
+        "step_id": 5,
+        "prerequisite_step_ids": [
+          4
+        ],
+        "actor": "Bob Wallace",
+        "action": "After a delay to reduce suspicion, calls the NOC to request disabling network port 6-47.",
+        "scene": "remote_phone_call",
+        "asset": "Port shutdown authorization request for port 6-47.",
+        "timestamp": "T16 (Pre-port-cut delay and cutoff initiation)"
+      },
+      {
+        "step_id": 6,
+        "prerequisite_step_ids": [
+          5
+        ],
+        "actor": "noc_it_representative",
+        "action": "Acknowledges the request and schedules the port shutdown with restoration based on later notification.",
+        "scene": "network_operations_center",
+        "asset": "Network port control process for port 6-47.",
+        "timestamp": "T6"
+      },
+      {
+        "step_id": 7,
+        "prerequisite_step_ids": [
+          6
+        ],
+        "actor": "Bob Wallace",
+        "action": "Answers Tom’s callback during the outage window and continues social engineering to manage timing and urgency, including promises of restoration within a controlled timeframe.",
+        "scene": "department_store",
+        "asset": "Mobile phone used for ongoing impersonation and communication timing.",
+        "timestamp": "T7 (About 1 hour after port was disabled)"
+      },
+      {
+        "step_id": 8,
+        "prerequisite_step_ids": [
+          7
+        ],
+        "actor": "Tom Deere",
+        "action": "Reports the connection outage and requests restoration timing due to business impact.",
+        "scene": "department_store",
+        "asset": "Tom’s network outage state at port 6-47.",
+        "timestamp": "T8"
+      },
+      {
+        "step_id": 9,
+        "prerequisite_step_ids": [
+          8
+        ],
+        "actor": "Bob Wallace",
+        "action": "Promises restoration, later calls Tom to test connectivity, claims it is fixed, and persuades Tom to run a software step framed as a preventive fix.",
+        "scene": "remote_phone_call",
+        "asset": "Service restoration promise mechanism and social-engineering to obtain execution of a purported fix.",
+        "timestamp": "T9-T11"
+      },
+      {
+        "step_id": 10,
+        "prerequisite_step_ids": [
+          9
+        ],
+        "actor": "Tom Deere",
+        "action": "Downloads and attempts to run the guided program, then performs the follow-on cleanup step (deleting the visible program) as instructed.",
+        "scene": "office_computer_area",
+        "asset": "Downloaded software file and Tom’s execution attempt; deletion of the visible program.",
+        "timestamp": "T12-T13"
+      },
+      {
+        "step_id": 11,
+        "prerequisite_step_ids": [
+          10
+        ],
+        "actor": "Bob Wallace",
+        "action": "Uses the executed/installed payload to gain hidden remote access and establishes remote control on the compromised host.",
+        "scene": "compromised_host_remote_session",
+        "asset": "Trojan remote-access capability (hidden program) enabling remote control.",
+        "timestamp": "T17"
+      },
+      {
+        "step_id": 12,
+        "prerequisite_step_ids": [
+          11
+        ],
+        "actor": "Bob Wallace",
+        "action": "Gains a full remote command shell and searches for useful record files.",
+        "scene": "compromised_host_remote_session",
+        "asset": "Remote command shell access to the compromised host.",
+        "timestamp": "T18"
+      },
+      {
+        "step_id": 13,
+        "prerequisite_step_ids": [
+          12
+        ],
+        "actor": "Bob Wallace",
+        "action": "Performs reconnaissance by searching emails and private memos using full-text queries for sensitive terms.",
+        "scene": "compromised_host_remote_session",
+        "asset": "Compromised records (emails and private memos) and full-text search capability.",
+        "timestamp": "T19"
+      },
+      {
+        "step_id": 14,
+        "prerequisite_step_ids": [
+          13
+        ],
+        "actor": "Bob Wallace",
+        "action": "Reduces traceability by disposing of the burner phone, deleting call records, and removing its battery.",
+        "scene": "home_exit_area",
+        "asset": "Burner phone, stored call log, and removed battery.",
+        "timestamp": "T20"
+      }
+    ]
+  }
+}

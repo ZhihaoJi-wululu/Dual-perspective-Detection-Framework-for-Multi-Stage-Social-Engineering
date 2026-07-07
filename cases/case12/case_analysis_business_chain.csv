@@ -1,0 +1,14 @@
+﻿step_id,prerequisite_step_ids,actor,action,scene,asset,timestamp
+1,,radio_show_producer,Discovers a publicly available copy of an NCIC access/operations manual online.,Online research environment,Publicly available NCIC operations manual copy,T1
+2,1,radio_show_producer,Finds an online version of the sensitive NCIC operations manual.,Online research environment,Online FBI/NCIC sensitive manual for querying the national crime database,T2
+3,2,ncic_operations_manual_document,"Provides operational guidance, including NCIC query syntax/commands and support contact information.",Manual content context,NCIC query syntax/commands and support telephone numbers,T3
+4,3,government_and_law_enforcement_posters,"Publishes the manuals online, unintentionally making the content broadly discoverable.",Public web posting environment,Public copies of the sensitive NCIC operations manual,T5
+5,4,government_and_law_enforcement_posters,Enables broad access by allowing search-engine indexing to expose the manuals.,Internet exposure environment,Search-engine-accessible manual content,T6
+6,5,social_engineer,Uses manual-derived technical knowledge to prepare a credible deception approach for a phone call.,Deception call preparation,Manual-derived access knowledge and operational details,T8
+7,6,social_engineer,Calls local telegraph/terminal staff and uses manual codes as a pretext to initiate the interaction.,Phone social engineering environment,Target staff contact and manual code(s),T9
+8,7,social_engineer,Requests assistance by specifying the intended NCIC query type context (OFF/WPF) and using an operational pretext.,Phone social engineering interaction,NCIC query terms (OFF) and WPF wanted-person query context,T10
+9,8,telegraph_operator,Assesses the caller’s credibility using familiarity with NCIC procedures and continues after checks.,Phone call evaluation,Operator perception of caller knowledge,T11
+10,9,social_engineer,Provides target identity parameters and requests execution of an OFF command lookup for the specified person.,Phone call detailed lookup,OFF command request; target identity and DOB,T13
+11,10,social_engineer,Requests and supplies the required sosh/Social Security number to complete the query identifiers.,Phone call detailed lookup,Provided sosh/Social Security number,T14
+12,11,telegraph_operator,Returns the offense code result associated with the queried identity over the phone.,Phone call result delivery,Offense code 2602,T15
+13,12,social_engineer,Looks up the meaning of the returned offense code online to interpret the result.,Online research environment,Online lookup of NCIC offense-code meanings,T16

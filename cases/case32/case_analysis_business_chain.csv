@@ -1,0 +1,16 @@
+﻿step_id,prerequisite_step_ids,actor,action,scene,asset,timestamp
+1,,Eric,Look up the DMV public headquarters phone number via phone directory services.,phone_directory_lookup,DMV public headquarters number 503-555-5000,T1
+2,1,Eric,Call the sheriff's office and request connection to the teletype room for records/document routing.,phone_contact_center,Sheriff's office teletype room,T2
+3,2,Eric,Impersonate an authorized caller to obtain a law-enforcement calling number used for DMV communications.,teletype_room_conversation,Claimed law-enforcement number 503-555-5753,T3
+4,3,Teletype officer,Verify Eric's claimed identity and provide the confirmed DMV law-enforcement direct-line number.,teletype_room_identity_verification,DMV law-enforcement direct-line number 503-555-6127,T4
+5,4,Eric,Reconnaissance planning to identify the exchange configuration and line scope needed to target DMV law-enforcement call routing.,prepositioning_planning,Target telephone exchange configuration,T6
+6,5,Eric,Impersonate a telecom/vendor representative and obtain a transfer to an exchange technician.,phone_call_state_telecom_office,DMS-100 exchange technician contact path,T7
+7,6,Eric,Impersonate technical support to request the exchange trunk/input details needed for remote upgrade/access.,exchange_technician_conversation,Exchange trunk/input number,T8
+8,7,Exchange technician,Disclose the exchange access phone number and related access information.,exchange_access_details_handover,Exchange access phone number,T9
+9,8,Eric,Attempt authentication to the exchange using default account name and guessed passwords.,exchange_login_attempts,Default exchange account name NTAS; guessed passwords,T10
+10,9,Eric,"Query exchange administration data, enumerate DMV law-enforcement-connected lines, and analyze call-hunting/routing behavior.",exchange_administration_interface,DMV law-enforcement routing; list of 20 lines,T11
+11,10,Eric,Configure call forwarding on line 18 to a prepaid mobile number using a busy/trigger condition so diverted calls reliably route to the destination.,exchange_configuration_changes,Line 18 call-forwarding setting; Line 18 call-forwarding trigger condition; Prepaid mobile phone number,T13
+12,11,Eric,Receive redirected law-enforcement calls and impersonate DMV communications during the diverted sessions to collect officer and identity/verification information.,phone_call_reception,Redirected inbound calls; Eric's phone,T15
+13,12,Eric,"Answer calls and extract/record sensitive identifiers (including Soundex-related records request context, query code, driver license number, and birth date), then terminate the call under a technical excuse.",telephone_call_verification_and_closure,"Collected identity/verification data (query code, driver license number, birth date)",T18
+14,13,Eric,Return to the exchange and disable call forwarding after harvesting the required details.,exchange_access_after_collection,Collected query codes; call-forwarding configuration,T19
+15,14,Eric,Repeat the exchange access and call-forwarding diversion/harvest operation over subsequent months to collect additional officer identity information.,multi_month_repeat_operations,Exchange access; call-forwarding capability; additional harvested officer identity data,T20

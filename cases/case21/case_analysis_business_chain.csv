@@ -1,0 +1,6 @@
+﻿step_id,prerequisite_step_ids,actor,action,scene,asset,timestamp
+1,,attacker,Sends a PayPal-styled phishing email offering a $5 reward and instructs Edgar to update account information via a link,email_phishing_context,"PayPal account access and stored payment details (name, address, phone, credit card)","T1 (Christmas period, 2001)"
+2,1,edgar,Clicks the phishing link and accesses the counterfeit PayPal page to update account information,fake_payment_site,Counterfeit PayPal phishing landing page (http://www.paypal-secure.com/cgi-bin),"T2 (after the email, during Christmas 2001)"
+3,2,attacker,Uses reward and urgency/time pressure to manipulate Edgar into providing sensitive personal and credit card data,fake_payment_site,Credit card information and identity data used for fraudulent transactions,"T3 (submission phase before Jan 1, 2002)"
+4,3,edgar,"Submits the counterfeit PayPal form with name, address, phone number, and credit card information",fake_payment_site,Credit card information and identity data used for fraudulent transactions,T4 (form submission)
+5,4,attacker,Commits credit-card fraud using the stolen details,financial_statement_context,Financial account/credit card funds,T5 (next credit card billing cycle)

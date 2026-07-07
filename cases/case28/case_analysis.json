@@ -1,0 +1,349 @@
+{
+  "attack_chain": [
+    {
+      "step_number": 1,
+      "victim_role": "Mary Harris (senior accountant)",
+      "target_asset": "telephone call to accounting department (identity & access via remote support)",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "courtesy",
+        "fear_of_unknown",
+        "gullibility"
+      ],
+      "victim_info": [],
+      "description": "Attacker impersonates a third-party IT services provider to contact Mary and claim to be responding to computer issues, establishing trust and legitimacy for further interaction.",
+      "step_id": 1,
+      "prerequisite_step_ids": [],
+      "related_business_step_ids": [
+        1
+      ],
+      "dependency_reason": "The call-based IT impersonation is the initial condition that enables Mary to engage and confirm her identity."
+    },
+    {
+      "step_number": 2,
+      "victim_role": "Mary Harris (senior accountant)",
+      "target_asset": "Mary's workstation during remote troubleshooting window",
+      "technique": "reverse_social_engineering",
+      "targeted_vulnerabilities": [
+        "curiosity",
+        "courtesy",
+        "gullibility",
+        "thoughtlessness"
+      ],
+      "victim_info": [],
+      "description": "Attacker uses reverse social engineering by requesting keyboard-input tests and password-handling actions while claiming the credentials are protected/only visible to him, lowering resistance and normalizing sensitive actions.",
+      "step_id": 2,
+      "prerequisite_step_ids": [
+        1
+      ],
+      "related_business_step_ids": [
+        2,
+        3
+      ],
+      "dependency_reason": "Mary must answer/confirm identity first so the attacker can proceed to guided remote troubleshooting and interactive keyboard engagement."
+    },
+    {
+      "step_number": 3,
+      "victim_role": "Mary Harris (senior accountant)",
+      "target_asset": "password change process (Windows 2000 standard component)",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "gullibility",
+        "fear_of_unknown",
+        "courtesy"
+      ],
+      "victim_info": [],
+      "description": "",
+      "step_id": 3,
+      "prerequisite_step_ids": [
+        2
+      ],
+      "related_business_step_ids": [
+        4,
+        5
+      ],
+      "dependency_reason": "To reach the guided Windows password-change workflow, the attacker first needs Mary to perform password/credential-related steps during the troubleshooting session."
+    },
+    {
+      "step_number": 4,
+      "victim_role": "Mary Harris (senior accountant)",
+      "target_asset": "authentication credentials (setting a known password)",
+      "technique": "incentive_manipulation",
+      "targeted_vulnerabilities": [
+        "fear_of_unknown",
+        "gullibility",
+        "courtesy",
+        "thoughtlessness"
+      ],
+      "victim_info": [],
+      "description": "Attacker instructs Mary to use a specific replacement password value (e.g., 'test123') during the password reset and confirmation steps, enabling later unauthorized access.",
+      "step_id": 4,
+      "prerequisite_step_ids": [
+        3
+      ],
+      "related_business_step_ids": [
+        6
+      ],
+      "dependency_reason": "The attacker-known replacement password can only be forced after Mary is already inside the Windows password-change flow."
+    },
+    {
+      "step_number": 5,
+      "victim_role": "Mary Harris (senior accountant)",
+      "target_asset": "workstation access using the new credentials",
+      "technique": "intimidation_manipulation",
+      "targeted_vulnerabilities": [
+        "fear_of_unknown",
+        "apathy",
+        "courtesy",
+        "gullibility"
+      ],
+      "victim_info": [],
+      "description": "Attacker directs Mary to disconnect and reconnect so the new known password can be used, then convinces her that everything is resolved to prevent suspicion.",
+      "step_id": 5,
+      "prerequisite_step_ids": [
+        4
+      ],
+      "related_business_step_ids": [
+        7
+      ],
+      "dependency_reason": "Disconnect/reconnect is required to apply the password change before authentication with the attacker-known password will succeed."
+    },
+    {
+      "step_number": 6,
+      "victim_role": "Mary Harris (senior accountant)",
+      "target_asset": "compromised system session & screen visibility",
+      "technique": "responsibility_manipulation",
+      "targeted_vulnerabilities": [
+        "diffusion_of_responsibility",
+        "courtesy",
+        "gullibility"
+      ],
+      "victim_info": [],
+      "description": "Attacker leverages the established remote-access position to take control of the system and observe the user’s screen, framed as legitimate support validation.",
+      "step_id": 6,
+      "prerequisite_step_ids": [
+        5
+      ],
+      "related_business_step_ids": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "dependency_reason": "Compromised control and screen visibility depend on the post-change login completing successfully and the attacker maintaining the remote session."
+    },
+    {
+      "step_number": 7,
+      "victim_role": "Mary Harris (senior accountant)",
+      "target_asset": "accounting network data (salary reports & contract comparison files)",
+      "technique": "reverse_social_engineering",
+      "targeted_vulnerabilities": [
+        "curiosity",
+        "gullibility"
+      ],
+      "victim_info": [],
+      "description": "Attacker uses unauthorized system access to locate sensitive directories and obtain salary/report data used to compare contract terms and support a competing negotiation.",
+      "step_id": 7,
+      "prerequisite_step_ids": [
+        6
+      ],
+      "related_business_step_ids": [
+        12,
+        13
+      ],
+      "dependency_reason": "Reconnaissance and file collection require active, attacker-controlled access with screen visibility established in the prior step."
+    }
+  ],
+  "victims": [],
+  "pipeline_summary": {
+    "workflow_version": "1.0.0",
+    "workflow_status": "success",
+    "manifest_file": "dataset_20260401_220044\\case14\\workflow_manifest.json",
+    "generated_files": {
+      "rewriter_global": "dataset_20260401_220044\\case14\\rewriter_global.json",
+      "rewriter_by_step": "dataset_20260401_220044\\case14\\rewriter_by_step.json",
+      "parser": "dataset_20260401_220044\\case14\\parser_events.json",
+      "identifier": "dataset_20260401_220044\\case14\\identifier_events_normalized.json",
+      "identifier_mapping_report": "dataset_20260401_220044\\case14\\identifier_mapping_report.json",
+      "summarizer": "dataset_20260401_220044\\case14\\summarizer_business_chain.json",
+      "summarizer_text": "dataset_20260401_220044\\case14\\summarizer_business_chain.txt"
+    },
+    "required_event_fields": [
+      "event_id",
+      "actor_id",
+      "actor",
+      "action",
+      "scene",
+      "asset",
+      "timestamp",
+      "nextstamp"
+    ]
+  },
+  "business_chain": {
+    "chain_overview": "Peter Sheppard impersonates IT support to socially engineer Mary Harris into performing a guided Windows 2000 password change. He forces an attacker-known replacement password, then drives disconnect/reconnect and login so he gains controlled workstation access. After establishing control, he installs remote access and performs reconnaissance to collect sensitive accounting files.",
+    "business_chain_text": "Peter Sheppard initiates a phone call to the accounting office as if he is IT support and gains Mary Harris’s trust. After Mary answers and confirms her identity, he guides remote troubleshooting and requests interactive keyboard testing to keep her engaged. He then instructs Mary to enter her password and escalates to a guided Windows 2000 password-change flow. Peter forces an attacker-known replacement password and directs Mary to disconnect, reconnect, and log in so the new credentials take effect, resulting in compromised workstation access. He closes the call to preserve legitimacy, installs remote access for persistence, and uses screen visibility to search and collect sensitive accounting files (including salary reports and contract comparison materials), continuing reconnaissance while access remains active.",
+    "key_actors": [
+      "Peter Sheppard",
+      "Mary Harris"
+    ],
+    "key_assets": [
+      "Office telephone call to Mary",
+      "Mary’s workstation session",
+      "Windows 2000 password change component",
+      "Compromised system session & screen visibility",
+      "Accounting network data (salary reports and contract comparison files)"
+    ],
+    "critical_actions": [
+      "Start phone call impersonating IT support and establish legitimacy",
+      "Request interactive keyboard/remote troubleshooting engagement",
+      "Induce password entry and escalate to guided Windows password-change",
+      "Force an attacker-known replacement password and have it take effect",
+      "Drive disconnect/reconnect and login using attacker-known credentials",
+      "Install remote access capability for persistence and screen viewing",
+      "Search and collect sensitive accounting files during remote reconnaissance"
+    ],
+    "steps": [
+      {
+        "step_id": 1,
+        "prerequisite_step_ids": [],
+        "actor": "Peter Sheppard",
+        "action": "Initiates a phone call to the accounting office, posing as IT support and questioning the timing of the reported issue to establish legitimacy.",
+        "scene": "accounting_office",
+        "asset": "Office telephone call to Mary",
+        "timestamp": "Monday, 11/23, 7:49 AM"
+      },
+      {
+        "step_id": 2,
+        "prerequisite_step_ids": [
+          1
+        ],
+        "actor": "Mary Harris",
+        "action": "Answers the call and confirms identity, allowing the attacker to proceed with remote troubleshooting instructions.",
+        "scene": "accounting_office",
+        "asset": "Mary as the target of the impersonation",
+        "timestamp": "Monday, 11/23, 7:49 AM"
+      },
+      {
+        "step_id": 3,
+        "prerequisite_step_ids": [
+          2
+        ],
+        "actor": "Peter Sheppard",
+        "action": "Conducts remote phone-based troubleshooting and requests interactive keyboard testing to keep Mary engaged and under guidance.",
+        "scene": "remote_phone_troubleshooting",
+        "asset": "Mary’s workstation session during troubleshooting",
+        "timestamp": "T1"
+      },
+      {
+        "step_id": 4,
+        "prerequisite_step_ids": [
+          3
+        ],
+        "actor": "Peter Sheppard",
+        "action": "Obtains credentials indirectly by instructing Mary to enter her password while claiming he cannot view it.",
+        "scene": "remote_phone_troubleshooting",
+        "asset": "Mary’s password entry input during the session",
+        "timestamp": "T2"
+      },
+      {
+        "step_id": 5,
+        "prerequisite_step_ids": [
+          4
+        ],
+        "actor": "Peter Sheppard",
+        "action": "Escalates to a guided Windows 2000 password-change procedure and provides step-by-step instructions for the password update on the workstation.",
+        "scene": "password_change_workstation",
+        "asset": "Windows 2000 password change component",
+        "timestamp": "T3"
+      },
+      {
+        "step_id": 6,
+        "prerequisite_step_ids": [
+          5
+        ],
+        "actor": "Peter Sheppard",
+        "action": "Forces a replacement password value chosen by the attacker and has Mary confirm it before submitting the change.",
+        "scene": "password_change_workstation",
+        "asset": "Authentication credentials (setting the attacker-known password)",
+        "timestamp": "T5"
+      },
+      {
+        "step_id": 7,
+        "prerequisite_step_ids": [
+          6
+        ],
+        "actor": "Peter Sheppard",
+        "action": "Applies the credential change by directing Mary to disconnect and then reconnect so the new password takes effect.",
+        "scene": "password_change_workstation",
+        "asset": "Workstation authentication state transition",
+        "timestamp": "T6"
+      },
+      {
+        "step_id": 8,
+        "prerequisite_step_ids": [
+          7
+        ],
+        "actor": "Peter Sheppard",
+        "action": "Orders Mary to reconnect and log in using the newly set attacker-known password to enable attacker-controlled access.",
+        "scene": "password_change_workstation",
+        "asset": "Workstation access using the new credentials",
+        "timestamp": "T7"
+      },
+      {
+        "step_id": 9,
+        "prerequisite_step_ids": [
+          8
+        ],
+        "actor": "Mary Harris",
+        "action": "Completes disconnect/reconnect and performs the post-change login, resulting in compromised workstation access.",
+        "scene": "password_change_workstation",
+        "asset": "Compromised workstation access using attacker-known credentials",
+        "timestamp": "T8"
+      },
+      {
+        "step_id": 10,
+        "prerequisite_step_ids": [
+          9
+        ],
+        "actor": "Peter Sheppard",
+        "action": "Closes the support call while maintaining legitimacy and continuing control of the compromised session.",
+        "scene": "remote_phone_troubleshooting",
+        "asset": "Compromised system session & screen visibility",
+        "timestamp": "T9"
+      },
+      {
+        "step_id": 11,
+        "prerequisite_step_ids": [
+          10
+        ],
+        "actor": "Peter Sheppard",
+        "action": "Installs remote access capability for later system control and screen viewing.",
+        "scene": "remote_system_access",
+        "asset": "Compromised system session & screen visibility",
+        "timestamp": "T10"
+      },
+      {
+        "step_id": 12,
+        "prerequisite_step_ids": [
+          11
+        ],
+        "actor": "Peter Sheppard",
+        "action": "Performs remote reconnaissance by searching directories and collecting sensitive accounting files, including salary reports and contract comparison materials.",
+        "scene": "remote_system_access",
+        "asset": "Accounting network data (salary reports and contract comparison files)",
+        "timestamp": "T11"
+      },
+      {
+        "step_id": 13,
+        "prerequisite_step_ids": [
+          12
+        ],
+        "actor": "Peter Sheppard",
+        "action": "Continues discovery and collection during ongoing remote access by leveraging screen visibility.",
+        "scene": "remote_system_access",
+        "asset": "Accounting network data discovery",
+        "timestamp": "T12"
+      }
+    ]
+  }
+}

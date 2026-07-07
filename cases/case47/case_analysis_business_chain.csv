@@ -1,0 +1,10 @@
+﻿step_id,prerequisite_step_ids,actor,action,scene,asset,timestamp
+1,,Shirley Cutlass,Decides to pursue identity theft using a new scheme,fraud_planning_stage,Identity theft intent and criminal plan,T1
+2,1,Shirley Cutlass,Targets customer service as the confidential-data source and initiates telecommunications calls to reach the voice mailbox administrator,fraud_targeting_stage,Confidential customer identity and payment information,T3
+3,2,Shirley Cutlass,Impersonates a legitimate employee identity and social-engineers the voice mailbox administrator to provision a voice mailbox (including requesting a callback for credentials),voice_mail_administrator_call,Fictitious identity details for social engineering,T6
+4,3,Voice mailbox administrator (credit card company),Agrees to provision access and later provides mailbox credentials and retrieval-related access details,telecommunications_department_followup_call,Voice mailbox credentials (extension and temporary password) and retrieval access information,T10
+5,4,Shirley Cutlass,Changes the mailbox password and sets a new greeting to lock in control,voice_mail_system_access,Mailbox access control and out-of-office message,T13
+6,5,Shirley Cutlass,"Calls customer service using a pretext, provides victim identifiers and targeted data elements, and directs delivery of stolen data to her voice mailbox extension",customer_service_social_engineering_request,Voice mailbox extension for receiving stolen data; target list of confidential data,T18
+7,6,Shirley Cutlass,Waits for delivery and retrieves the stolen identity and payment information from the voice mailbox,voice_mail_access_and_review,Stolen identity and payment details,T20
+8,7,Shirley Cutlass,Erases the out-of-office greeting to reduce forensic traces,post_retrieval_cleanup,Voice mailbox greeting content,T21
+9,8,Shirley Cutlass,Commits financial theft using the stolen credentials,post_theft_fraud_spending,Victim’s credit card funds,T22

@@ -1,0 +1,14 @@
+﻿step_id,prerequisite_step_ids,actor,action,scene,asset,timestamp
+1,,Peter Sheppard,"Initiates a phone call to the accounting office, posing as IT support and questioning the timing of the reported issue to establish legitimacy.",accounting_office,Office telephone call to Mary,"Monday, 11/23, 7:49 AM"
+2,1,Mary Harris,"Answers the call and confirms identity, allowing the attacker to proceed with remote troubleshooting instructions.",accounting_office,Mary as the target of the impersonation,"Monday, 11/23, 7:49 AM"
+3,2,Peter Sheppard,Conducts remote phone-based troubleshooting and requests interactive keyboard testing to keep Mary engaged and under guidance.,remote_phone_troubleshooting,Mary’s workstation session during troubleshooting,T1
+4,3,Peter Sheppard,Obtains credentials indirectly by instructing Mary to enter her password while claiming he cannot view it.,remote_phone_troubleshooting,Mary’s password entry input during the session,T2
+5,4,Peter Sheppard,Escalates to a guided Windows 2000 password-change procedure and provides step-by-step instructions for the password update on the workstation.,password_change_workstation,Windows 2000 password change component,T3
+6,5,Peter Sheppard,Forces a replacement password value chosen by the attacker and has Mary confirm it before submitting the change.,password_change_workstation,Authentication credentials (setting the attacker-known password),T5
+7,6,Peter Sheppard,Applies the credential change by directing Mary to disconnect and then reconnect so the new password takes effect.,password_change_workstation,Workstation authentication state transition,T6
+8,7,Peter Sheppard,Orders Mary to reconnect and log in using the newly set attacker-known password to enable attacker-controlled access.,password_change_workstation,Workstation access using the new credentials,T7
+9,8,Mary Harris,"Completes disconnect/reconnect and performs the post-change login, resulting in compromised workstation access.",password_change_workstation,Compromised workstation access using attacker-known credentials,T8
+10,9,Peter Sheppard,Closes the support call while maintaining legitimacy and continuing control of the compromised session.,remote_phone_troubleshooting,Compromised system session & screen visibility,T9
+11,10,Peter Sheppard,Installs remote access capability for later system control and screen viewing.,remote_system_access,Compromised system session & screen visibility,T10
+12,11,Peter Sheppard,"Performs remote reconnaissance by searching directories and collecting sensitive accounting files, including salary reports and contract comparison materials.",remote_system_access,Accounting network data (salary reports and contract comparison files),T11
+13,12,Peter Sheppard,Continues discovery and collection during ongoing remote access by leveraging screen visibility.,remote_system_access,Accounting network data discovery,T12

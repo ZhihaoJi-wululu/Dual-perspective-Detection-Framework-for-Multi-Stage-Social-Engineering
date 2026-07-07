@@ -1,0 +1,277 @@
+{
+  "attack_chain": [
+    {
+      "step_number": 1,
+      "victim_role": "Account holder who checks email for account verification messages",
+      "target_asset": "Spoofed email sender identity for eBay/PayPal (e.g., eBay@ebay.com) and the victim’s email inbox interaction surface",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "gullibility",
+        "courtesy",
+        "fear_of_unknown",
+        "thoughtlessness"
+      ],
+      "victim_info": [],
+      "description": "The attacker sends spoofed eBay/PayPal-themed emails claiming the user’s account is being abused or requires immediate verification, urging the recipient to click a provided link.",
+      "step_id": 1,
+      "prerequisite_step_ids": [],
+      "related_business_step_ids": [
+        1
+      ],
+      "dependency_reason": "This creates the initial contact and pressure in the victim’s inbox to prompt later link interaction."
+    },
+    {
+      "step_number": 2,
+      "victim_role": "Email link recipient who decides to click",
+      "target_asset": "Clickable phishing URL/domain path embedded in the email (e.g., http://error_ebay.tripod.com)",
+      "technique": "reverse_social_engineering",
+      "targeted_vulnerabilities": [
+        "curiosity",
+        "gullibility",
+        "thoughtlessness",
+        "apathy"
+      ],
+      "victim_info": [],
+      "description": "The attacker relies on the victim clicking the embedded hyperlink, using the hyperlink itself as the social-engineering trigger to redirect toward counterfeit infrastructure.",
+      "step_id": 2,
+      "prerequisite_step_ids": [
+        1
+      ],
+      "related_business_step_ids": [
+        2
+      ],
+      "dependency_reason": "Without the earlier phishing email prompting verification, the victim would not be exposed to (and likely would not click) the attacker-controlled hyperlink."
+    },
+    {
+      "step_number": 3,
+      "victim_role": "Redirected web visitor trying to authenticate or verify via the fake site",
+      "target_asset": "Look-alike (PayPal-mimicking) domains and character-confusion variants (e.g., www.PayPaI.com, www.PayPa1.com)",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "gullibility",
+        "thoughtlessness",
+        "apathy"
+      ],
+      "victim_info": [],
+      "description": "After the click, the attacker presents look-alike domains to reduce suspicion during the redirect, including subtle character substitutions that make the URL appear legitimate.",
+      "step_id": 3,
+      "prerequisite_step_ids": [
+        2
+      ],
+      "related_business_step_ids": [
+        3
+      ],
+      "dependency_reason": "This step depends on the victim reaching the attacker-controlled redirect path from the earlier hyperlink."
+    },
+    {
+      "step_number": 4,
+      "victim_role": "Web visitor attempting to complete the account verification/checkout flow",
+      "target_asset": "Counterfeit eBay-mimicking landing page UI (logos, navigation, and interaction flow)",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "gullibility",
+        "courtesy",
+        "fear_of_unknown"
+      ],
+      "victim_info": [],
+      "description": "The attacker delivers a counterfeit landing page that closely mimics the legitimate brand experience (eBay-like presentation), guiding the victim toward the next interaction stage.",
+      "step_id": 4,
+      "prerequisite_step_ids": [
+        3
+      ],
+      "related_business_step_ids": [
+        4
+      ],
+      "dependency_reason": "The counterfeit landing page can only be reached after the victim arrives via the look-alike domain redirect."
+    },
+    {
+      "step_number": 5,
+      "victim_role": "User engaging with the counterfeit UI and proceeding to payment",
+      "target_asset": "Deceptive counterfeit landing page navigation/interaction logic that steers toward payment",
+      "technique": "reverse_social_engineering",
+      "targeted_vulnerabilities": [
+        "fear_of_unknown",
+        "diffusion_of_responsibility",
+        "thoughtlessness"
+      ],
+      "victim_info": [],
+      "description": "The attacker uses deceptive UI flow, prompts, and interaction logic to keep the victim moving forward (e.g., making verification/payment appear necessary) until the payment stage is reached.",
+      "step_id": 5,
+      "prerequisite_step_ids": [
+        4
+      ],
+      "related_business_step_ids": [
+        5
+      ],
+      "dependency_reason": "This is required to transition the victim from the landing page into the counterfeit payment progression step."
+    },
+    {
+      "step_number": 6,
+      "victim_role": "Victim entering payment credentials into a fake checkout form",
+      "target_asset": "Counterfeit payment data entry point (credit card/payment form)",
+      "technique": "intimidation_manipulation",
+      "targeted_vulnerabilities": [
+        "fear_of_unknown",
+        "thoughtlessness",
+        "gullibility"
+      ],
+      "victim_info": [],
+      "description": "The counterfeit interface induces the victim to enter credit card/payment information (and/or confirm account details) by leveraging urgency and realistic brand presentation.",
+      "step_id": 6,
+      "prerequisite_step_ids": [
+        5
+      ],
+      "related_business_step_ids": [
+        6
+      ],
+      "dependency_reason": "Payment data capture requires the victim to have been steered into the counterfeit payment form by the prior interaction-flow step."
+    },
+    {
+      "step_number": 7,
+      "victim_role": "None directly (backend stage after submission)",
+      "target_asset": "Hidden transaction/forwarding path for stolen information (obfuscated HTML handling and submission indicators)",
+      "technique": "distraction",
+      "targeted_vulnerabilities": [
+        "apathy",
+        "thoughtlessness"
+      ],
+      "victim_info": [],
+      "description": "The attacker processes and forwards the submitted payment data using obfuscated handling (e.g., concealed form actions/HTML indicators) to reduce the chance of early detection.",
+      "step_id": 7,
+      "prerequisite_step_ids": [
+        6
+      ],
+      "related_business_step_ids": [
+        7
+      ],
+      "dependency_reason": "This backend capture/forwarding depends on the victim having submitted the stolen payment information in the prior step."
+    }
+  ],
+  "victims": [],
+  "pipeline_summary": {
+    "workflow_version": "1.0.0",
+    "workflow_status": "success",
+    "manifest_file": "dataset_20260401_220044\\case8\\workflow_manifest.json",
+    "generated_files": {
+      "rewriter_global": "dataset_20260401_220044\\case8\\rewriter_global.json",
+      "rewriter_by_step": "dataset_20260401_220044\\case8\\rewriter_by_step.json",
+      "parser": "dataset_20260401_220044\\case8\\parser_events.json",
+      "identifier": "dataset_20260401_220044\\case8\\identifier_events_normalized.json",
+      "identifier_mapping_report": "dataset_20260401_220044\\case8\\identifier_mapping_report.json",
+      "summarizer": "dataset_20260401_220044\\case8\\summarizer_business_chain.json",
+      "summarizer_text": "dataset_20260401_220044\\case8\\summarizer_business_chain.txt"
+    },
+    "required_event_fields": [
+      "event_id",
+      "actor_id",
+      "actor",
+      "action",
+      "scene",
+      "asset",
+      "timestamp",
+      "nextstamp"
+    ]
+  },
+  "business_chain": {
+    "chain_overview": "The attacker compromises a user through eBay-impersonation phishing, redirects the victim to attacker-controlled counterfeit infrastructure using clickable links and look-alike domains, uses deceptive navigation to keep the user engaged, then captures and forwards stolen payment data via obfuscated handling.",
+    "business_chain_text": "1) The attacker sends an eBay-impersonation phishing email that reaches the victim’s inbox and pressures account verification via a link (spoofed sender identity). 2) The attacker adds a clickable phishing hyperlink to redirect the victim toward counterfeit infrastructure. 3) The attacker uses look-alike PayPal-mimicking domains (including character-confusion variants) to reduce suspicion during the redirect. 4) The attacker delivers an eBay-mimicking counterfeit landing page and uses deceptive navigation/interaction flow to keep the victim moving toward payment. 5) The victim enters credit card/payment data into the counterfeit form. 6) The attacker then forwards/processes the stolen information using obfuscated handling, completing the capture-to-forwarding chain.",
+    "key_actors": [
+      "attacker",
+      "victim"
+    ],
+    "key_assets": [
+      "Spoofed email sender identity: eBay@ebay.com",
+      "Clickable URL: http://error_ebay.tripod.com",
+      "Spoofed domain: www.PayPaI.com",
+      "Spoofed domain variant: www.PayPa1.com",
+      "Counterfeit web page (eBay-mimicking logo and navigation)",
+      "Credit card information input on the counterfeit interface",
+      "Hidden transaction/forwarding path for stolen information (HTML obfuscation and indicators)"
+    ],
+    "critical_actions": [
+      "Send eBay-impersonation phishing email to prompt account verification via a link",
+      "Provide a clickable phishing hyperlink to redirect to attacker-controlled counterfeit infrastructure",
+      "Use look-alike (PayPal-mimicking) domains to reduce suspicion during redirection",
+      "Deliver a counterfeit eBay-mimicking landing page and use deceptive navigation/flow",
+      "Capture payment data entered by the victim on the counterfeit payment form",
+      "Forward/process stolen information using obfuscated handling"
+    ],
+    "steps": [
+      {
+        "step_id": 1,
+        "prerequisite_step_ids": [],
+        "actor": "attacker",
+        "action": "Sent an eBay-impersonation phishing email to prompt the victim to verify account status via a link.",
+        "scene": "email_inbox",
+        "asset": "Spoofed email sender identity: eBay@ebay.com",
+        "timestamp": "T1"
+      },
+      {
+        "step_id": 2,
+        "prerequisite_step_ids": [
+          1
+        ],
+        "actor": "attacker",
+        "action": "Used social engineering and included a clickable phishing hyperlink to route the victim to a counterfeit site.",
+        "scene": "email_content",
+        "asset": "Clickable URL: http://error_ebay.tripod.com",
+        "timestamp": "T1"
+      },
+      {
+        "step_id": 3,
+        "prerequisite_step_ids": [
+          2
+        ],
+        "actor": "attacker",
+        "action": "Registered and used look-alike PayPal-mimicking domains (including character-confusion variants) to reduce suspicion during redirection.",
+        "scene": "phishing_url_presentation",
+        "asset": "Spoofed domain: www.PayPaI.com; Spoofed domain variant: www.PayPa1.com",
+        "timestamp": "T2"
+      },
+      {
+        "step_id": 4,
+        "prerequisite_step_ids": [
+          3
+        ],
+        "actor": "attacker",
+        "action": "Delivered a counterfeit eBay-mimicking landing page and operated deceptive navigation/flow to keep the victim engaged.",
+        "scene": "counterfeit_landing_page",
+        "asset": "Counterfeit web page (eBay-mimicking logo and navigation)",
+        "timestamp": "T3"
+      },
+      {
+        "step_id": 5,
+        "prerequisite_step_ids": [
+          4
+        ],
+        "actor": "attacker",
+        "action": "Provided deceptive interaction logic so the victim progresses toward the payment capture step.",
+        "scene": "counterfeit_landing_page_interaction",
+        "asset": "Counterfeit landing page behavior and navigation logic",
+        "timestamp": "T3"
+      },
+      {
+        "step_id": 6,
+        "prerequisite_step_ids": [
+          5
+        ],
+        "actor": "victim",
+        "action": "Entered stolen payment data into the counterfeit payment form believing it was legitimate.",
+        "scene": "counterfeit_payment_form",
+        "asset": "Credit card information input on the counterfeit interface",
+        "timestamp": "T4"
+      },
+      {
+        "step_id": 7,
+        "prerequisite_step_ids": [
+          6
+        ],
+        "actor": "attacker",
+        "action": "Forwarded/processed the stolen submitted information using obfuscated (HTML-concealed) handling.",
+        "scene": "data_exfiltration_handling",
+        "asset": "Hidden transaction/forwarding path for stolen information (HTML obfuscation and indicators)",
+        "timestamp": "T5"
+      }
+    ]
+  }
+}

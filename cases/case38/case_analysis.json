@@ -1,0 +1,382 @@
+{
+  "attack_chain": [
+    {
+      "step_number": 1,
+      "victim_role": "Local telephone company business office receptionist/agent",
+      "target_asset": "Telephone switching/service configuration (direct inward dialing lines) for a designated area",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "gullibility",
+        "courtesy",
+        "curiosity"
+      ],
+      "victim_info": [],
+      "description": "Impersonates an authorized federal procurement administrator to obtain information about existing phone lines and monthly costs, then uses the information to identify which associated DID/Direct Connect lines can be tested for inbound rejection behavior.",
+      "step_id": 1,
+      "prerequisite_step_ids": [],
+      "related_business_step_ids": [
+        1
+      ],
+      "dependency_reason": ""
+    },
+    {
+      "step_number": 2,
+      "victim_role": "Local telephone company business office receptionist/agent",
+      "target_asset": "Line classification/code and call restriction settings (rejecting terminal/inbound blocking)",
+      "technique": "reverse_social_engineering",
+      "targeted_vulnerabilities": [
+        "thoughtlessness",
+        "gullibility",
+        "courtesy",
+        "fear_of_unknown",
+        "apathy"
+      ],
+      "victim_info": [],
+      "description": "Calls back under a maintenance/repair pretext and performs a line-behavior check (blocked/rejected/disconnected) using the previously identified target lines to confirm which ones are currently rejecting inbound calls and should be targeted for modification.",
+      "step_id": 2,
+      "prerequisite_step_ids": [
+        1
+      ],
+      "related_business_step_ids": [
+        2
+      ],
+      "dependency_reason": "The testing requires accurate DID/line identifiers obtained from the initial impersonation and discovery."
+    },
+    {
+      "step_number": 3,
+      "victim_role": "Local telephone company business office receptionist/agent",
+      "target_asset": "RCMAC line-change authority route (administrative service path for modifications)",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "curiosity",
+        "courtesy",
+        "gullibility",
+        "bureaucratic obedience"
+      ],
+      "victim_info": [],
+      "description": "Uses the established willingness to help to impersonate a role that can direct routing for line-change requests, obtaining the correct administrative contact path and process details needed to request changes to the target line’s classification/restriction state.",
+      "step_id": 3,
+      "prerequisite_step_ids": [
+        2
+      ],
+      "related_business_step_ids": [
+        3
+      ],
+      "dependency_reason": "After confirming which lines reject inbound, the attacker needs the correct authority route/process to request a configuration change."
+    },
+    {
+      "step_number": 4,
+      "victim_role": "Local telephone company business office receptionist/agent",
+      "target_asset": "RCMAC line classification/code and call restriction settings (current inbound blocking state)",
+      "technique": "reverse_social_engineering",
+      "targeted_vulnerabilities": [
+        "thoughtlessness",
+        "gullibility",
+        "courtesy",
+        "fear_of_unknown"
+      ],
+      "victim_info": [],
+      "description": "Impersonates to obtain the receptionist’s assistance in looking up the specific line’s current status/classification and inbound restriction state so the subsequent change request targets the exact setting that produces inbound rejection.",
+      "step_id": 4,
+      "prerequisite_step_ids": [
+        3
+      ],
+      "related_business_step_ids": [
+        4
+      ],
+      "dependency_reason": "The authorization/change request depends on knowing the current classification/inbound restriction state of the target line."
+    },
+    {
+      "step_number": 5,
+      "victim_role": "Local telephone company / RCMAC authorization reviewer via receptionist-mediated workflow",
+      "target_asset": "RCMAC line classification/code and call restriction settings; authorization gating for changes",
+      "technique": "incentive_manipulation",
+      "targeted_vulnerabilities": [
+        "gullibility",
+        "courtesy",
+        "compliance bias",
+        "apathy"
+      ],
+      "victim_info": [],
+      "description": "Requests an approved change to remove inbound terminal rejection by submitting a line-change request under a fabricated justification, thereby securing permission to modify the line classification/settings that currently block inbound calls.",
+      "step_id": 5,
+      "prerequisite_step_ids": [
+        4
+      ],
+      "related_business_step_ids": [
+        5
+      ],
+      "dependency_reason": "Authorization is required before switching/service configuration can be changed to enable inbound calling."
+    },
+    {
+      "step_number": 6,
+      "victim_role": "RCMAC switching/service configuration operator (system change executor)",
+      "target_asset": "Bulk inbound call blocking settings across multiple lines",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "process trust",
+        "automation reliance",
+        "work-order compliance"
+      ],
+      "victim_info": [],
+      "description": "Executes the switching/service change to disable inbound rejection for the target line and then applies expanded bulk updates to remove inbound blocking across the ten targeted lines, enabling inbound calls to the prison-unit-related numbers.",
+      "step_id": 6,
+      "prerequisite_step_ids": [
+        5
+      ],
+      "related_business_step_ids": [
+        6
+      ],
+      "dependency_reason": "Bulk enablement depends on the previously obtained approval and on the line-change capability initiated by the authorized request."
+    },
+    {
+      "step_number": 7,
+      "victim_role": "Detention/prison staff at a facility handling inmate information system calls",
+      "target_asset": "Sentry computer / inmate location information and room assignment details",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "curiosity",
+        "courtesy",
+        "gullibility",
+        "verification fatigue"
+      ],
+      "victim_info": [],
+      "description": "Impersonates legitimate prison staff support to obtain Sentry access and identity verification, then retrieves Gondorff’s room/unit assignment (North Unit 10) to identify the correct internal destination for the enabled inbound calling path.",
+      "step_id": 7,
+      "prerequisite_step_ids": [
+        6
+      ],
+      "related_business_step_ids": [
+        7
+      ],
+      "dependency_reason": "Access to the correct unit/room assignment is required before the attacker can find and reach the specific internal phone routing for that unit."
+    },
+    {
+      "step_number": 8,
+      "victim_role": "Inmate / prison-associated phone responder (reachable via internal endpoints)",
+      "target_asset": "Internal phone routing to a specific room/unit",
+      "technique": "reverse_social_engineering",
+      "targeted_vulnerabilities": [
+        "curiosity",
+        "courtesy",
+        "thoughtlessness"
+      ],
+      "victim_info": [],
+      "description": "Discovers and confirms the internal extension that reaches the North Unit 10 phone by making trial internal calls and observing call completion/connection behavior, establishing the exact room/unit-to-phone mapping to use for subsequent transfer and coordination.",
+      "step_id": 8,
+      "prerequisite_step_ids": [
+        7
+      ],
+      "related_business_step_ids": [
+        8
+      ],
+      "dependency_reason": "The attacker needs confirmation of the exact internal extension/route so subsequent transfer and detainee contact occur on the correct line."
+    },
+    {
+      "step_number": 9,
+      "victim_role": "Correctional facility staff routing/transfer operator (phone transfer to an internal desk/extension)",
+      "target_asset": "Internal call transfer/routing to the room/unit of the detainee",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "gullibility",
+        "courtesy",
+        "fear_of_unknown",
+        "authority compliance"
+      ],
+      "victim_info": [],
+      "description": "Impersonates an insider authority to request a call transfer to the North Unit 10 phone line, prompting staff to route the call so the attacker can reach Gondorff through the unit’s handset connection.",
+      "step_id": 9,
+      "prerequisite_step_ids": [
+        8
+      ],
+      "related_business_step_ids": [
+        9
+      ],
+      "dependency_reason": "Transferring to the unit requires the previously confirmed extension and then staff-mediated routing to get the detainee on the line."
+    },
+    {
+      "step_number": 10,
+      "victim_role": "Reception/processing authority persona and detainee contact point (staff member on the line)",
+      "target_asset": "Detainee communications channel (phone conversation coordination and timing)",
+      "technique": "responsibility_manipulation",
+      "targeted_vulnerabilities": [
+        "diffusion_of_responsibility",
+        "apathy",
+        "gullibility"
+      ],
+      "victim_info": [],
+      "description": "Coordinates the direct phone interaction by directing the detainee to stay silent, providing fabricated justification/message details, and aligning timing for Public Defender contact and follow-on offsite rescue planning while attempting to avoid monitoring.",
+      "step_id": 10,
+      "prerequisite_step_ids": [
+        9
+      ],
+      "related_business_step_ids": [
+        10
+      ],
+      "dependency_reason": "The communication and timing stage depends on having already transferred successfully to the detainee’s reachable line."
+    }
+  ],
+  "victims": [],
+  "pipeline_summary": {
+    "workflow_version": "1.0.0",
+    "workflow_status": "success",
+    "manifest_file": "dataset_20260401_220044\\case24\\workflow_manifest.json",
+    "generated_files": {
+      "rewriter_global": "dataset_20260401_220044\\case24\\rewriter_global.json",
+      "rewriter_by_step": "dataset_20260401_220044\\case24\\rewriter_by_step.json",
+      "parser": "dataset_20260401_220044\\case24\\parser_events.json",
+      "identifier": "dataset_20260401_220044\\case24\\identifier_events_normalized.json",
+      "identifier_mapping_report": "dataset_20260401_220044\\case24\\identifier_mapping_report.json",
+      "summarizer": "dataset_20260401_220044\\case24\\summarizer_business_chain.json",
+      "summarizer_text": "dataset_20260401_220044\\case24\\summarizer_business_chain.txt"
+    },
+    "required_event_fields": [
+      "event_id",
+      "actor_id",
+      "actor",
+      "action",
+      "scene",
+      "asset",
+      "timestamp",
+      "nextstamp"
+    ]
+  },
+  "business_chain": {
+    "chain_overview": "Johnny uses impersonation and social engineering to obtain and manipulate telecommunications routing and authorization so inbound calls to targeted prison unit lines are enabled. He then impersonates prison staff to access Sentry records, determine Gondorff’s unit (North Unit 10), find and reach the correct internal line, and coordinate a timed phone interaction intended to support Public Defender contact and offsite rescue planning while attempting to avoid monitoring.",
+    "business_chain_text": "1) Johnny impersonates an authorized procurement/admin role to obtain DID/service details, costs, and associated phone numbers from the telephone business office. 2) He tests inbound behavior on target lines to confirm which ones reject/disconnect inbound calls. 3) He impersonates to obtain the correct RCMAC administrative contact route and requests a receptionist lookup for the target line’s current status/classification and inbound restriction state. 4) He requests a change to remove inbound terminal rejection and secures approval using a fabricated pretext. 5) The RCMAC agent executes the change and then performs bulk updates to enable inbound calling across ten targeted lines. 6) Johnny shifts to the prison environment, impersonates prison staff to access Sentry, passes identity verification, and retrieves Gondorff’s North Unit 10 room/unit assignment. 7) He discovers and confirms the internal extension that reaches the North Unit 10 phone, successfully reaching the line on a trial call. 8) He coordinates routing/timing, impersonates insider authority to request a transfer, and prompts staff to summon Gondorff to the handset. 9) Johnny directs Gondorff to stay silent, provides fabricated justification/message details, coordinates the timing for Public Defender contact, and continues follow-on coordination for offsite rescue planning while attempting to avoid monitoring.",
+    "key_actors": [
+      "Johnny",
+      "rcmac_agent",
+      "prison_staff",
+      "Gondorff"
+    ],
+    "key_assets": [
+      "Telephone switching/service configuration (DID lines and inbound rejection/blocking settings)",
+      "RCMAC line classification/code and call restriction settings",
+      "Sentry computer outputs (identity verification and inmate room/unit assignment)",
+      "Internal prison phone routing to North Unit 10 (PDO-connected unit phone line)",
+      "Detainee communications channel (North Unit 10 phone) for message/timing coordination"
+    ],
+    "critical_actions": [
+      "Impersonate procurement/admin at the telephone business office to obtain DID/service details and target phone information",
+      "Test a target line to verify inbound blocking/disconnection behavior",
+      "Impersonate to obtain the correct RCMAC administrative contact path and request line-status/classification lookup",
+      "Secure approval using a fabricated pretext, then request a change to remove inbound terminal rejection",
+      "RCMAC executes the change for one line and performs bulk updates to remove inbound blocking across ten lines",
+      "Impersonate prison staff to obtain Sentry access, pass identity verification, and retrieve Gondorff’s North Unit 10 room/unit assignment",
+      "Discover and confirm the internal extension that reaches the North Unit 10 phone, then successfully reach it",
+      "Impersonate insider roles to request a call transfer and have staff summon Gondorff to the handset",
+      "Instruct Gondorff to stay silent, provide fabricated justification/message details, coordinate timing for Public Defender contact, and continue follow-on coordination for offsite rescue planning while attempting to avoid monitoring"
+    ],
+    "steps": [
+      {
+        "step_id": 1,
+        "prerequisite_step_ids": [],
+        "actor": "Johnny",
+        "action": "Impersonates a procurement/admin contact to request DID line details, monthly costs, and associated phone numbers from the telephone business office.",
+        "scene": "Telephone company business office reception area",
+        "asset": "Telephone switching/service configuration (DID lines) and monthly Direct Connect costs",
+        "timestamp": "T1"
+      },
+      {
+        "step_id": 2,
+        "prerequisite_step_ids": [
+          1
+        ],
+        "actor": "Johnny",
+        "action": "Tests the targeted line to verify inbound behavior (blocked/rejected or disconnected) to refine targeting.",
+        "scene": "Telephone line testing from an external phone",
+        "asset": "Telephone switching/service configuration (DID lines configured to reject inbound calls)",
+        "timestamp": "T2"
+      },
+      {
+        "step_id": 3,
+        "prerequisite_step_ids": [
+          2
+        ],
+        "actor": "Johnny",
+        "action": "Impersonates to obtain the correct RCMAC administrative contact route for line-change authority.",
+        "scene": "Telephone business office reception area",
+        "asset": "RCMAC administrative service route details for line-change authority",
+        "timestamp": "T3"
+      },
+      {
+        "step_id": 4,
+        "prerequisite_step_ids": [
+          3
+        ],
+        "actor": "Johnny",
+        "action": "Impersonates to have the receptionist look up the specific line’s current status/classification and inbound restriction state.",
+        "scene": "RCMAC call queue / receptionist interaction",
+        "asset": "RCMAC line classification/code and call restriction settings (current inbound blocking state)",
+        "timestamp": "T4"
+      },
+      {
+        "step_id": 5,
+        "prerequisite_step_ids": [
+          4
+        ],
+        "actor": "Johnny",
+        "action": "Requests an authorized change to remove inbound terminal rejection by modifying line classification/settings, then secures approval using a fabricated pretext.",
+        "scene": "RCMAC authorization review and line-change request handling",
+        "asset": "RCMAC line classification/code and call restriction settings; authorization gating for changes",
+        "timestamp": "T5"
+      },
+      {
+        "step_id": 6,
+        "prerequisite_step_ids": [
+          5
+        ],
+        "actor": "rcmac_agent",
+        "action": "Executes the switching/service change to disable inbound rejection for the target line and proceeds to expanded bulk updates to remove inbound blocking across multiple targeted lines.",
+        "scene": "RCMAC system change entry and confirmation; multi-line bulk configuration updates",
+        "asset": "Bulk inbound call blocking settings across ten lines (inbound enabled)",
+        "timestamp": "T7"
+      },
+      {
+        "step_id": 7,
+        "prerequisite_step_ids": [
+          6
+        ],
+        "actor": "Johnny",
+        "action": "Impersonates prison staff to obtain Sentry access, requests identity verification, and obtains Gondorff’s room/unit assignment (North Unit 10).",
+        "scene": "Federal prison phone intake / Sentry computer support contact",
+        "asset": "Sentry computer output fields (identity verification and room/unit assignment)",
+        "timestamp": "T10"
+      },
+      {
+        "step_id": 8,
+        "prerequisite_step_ids": [
+          7
+        ],
+        "actor": "Johnny",
+        "action": "Discovers and confirms the internal extension that reaches the North Unit 10 phone, then successfully reaches the North Unit 10 line on a trial call.",
+        "scene": "Internal phone calling and mapping confirmation to North Unit 10",
+        "asset": "Internal phone routing to North Unit 10 (PDO-connected unit phone line)",
+        "timestamp": "10:00 AM (approx.)"
+      },
+      {
+        "step_id": 9,
+        "prerequisite_step_ids": [
+          8
+        ],
+        "actor": "Johnny",
+        "action": "Coordinates routing and timing, impersonates insider authority to request a call transfer, and prompts staff to summon Gondorff to the handset.",
+        "scene": "Correctional facility phone transfer desk to unit; officer interaction after transfer request",
+        "asset": "Internal call transfer/routing to North Unit 10 and inmate handoff via unit phone connection",
+        "timestamp": "T16"
+      },
+      {
+        "step_id": 10,
+        "prerequisite_step_ids": [
+          9
+        ],
+        "actor": "Johnny",
+        "action": "Instructs Gondorff to stay silent, provides fabricated justification/message details, coordinates follow-up timing for Public Defender contact, and continues calm follow-on coordination for offsite rescue planning while attempting to avoid monitoring.",
+        "scene": "Direct inmate phone conversation; follow-on coordination via the same detainee call channel",
+        "asset": "Detainee communications channel (North Unit 10) for message/timing and coordination",
+        "timestamp": "T19"
+      }
+    ]
+  }
+}

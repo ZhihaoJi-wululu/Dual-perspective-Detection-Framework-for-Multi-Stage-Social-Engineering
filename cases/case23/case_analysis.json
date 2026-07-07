@@ -1,0 +1,260 @@
+{
+  "attack_chain": [
+    {
+      "step_number": 1,
+      "victim_role": "Caller (impersonated office contact)",
+      "target_asset": "Trust and access boundary at film studio reception/security workflow",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "gullibility",
+        "courtesy"
+      ],
+      "victim_info": [],
+      "description": "Attacker calls the studio office and introduces themselves using a believable identity linked to a specific office/person, to initiate a chain of routing and authorization.",
+      "step_id": 1,
+      "prerequisite_step_ids": [],
+      "related_business_step_ids": [
+        1,
+        2
+      ],
+      "dependency_reason": "Impersonation is required to obtain initial contact and set up subsequent routing/authorization steps using Dorothy’s context."
+    },
+    {
+      "step_number": 2,
+      "victim_role": "Reception/secretary or office contact (Dorothy)",
+      "target_asset": "Security routing and visitor admission procedures",
+      "technique": "reverse_social_engineering",
+      "targeted_vulnerabilities": [
+        "curiosity",
+        "courtesy",
+        "fear_of_unknown"
+      ],
+      "victim_info": [],
+      "description": "Attacker asks for guidance about how entry should be handled for a planned writer/production visit, prompting Dorothy to direct them to security and to reference her recommendation if the request is answered by another employee.",
+      "step_id": 2,
+      "prerequisite_step_ids": [
+        1
+      ],
+      "related_business_step_ids": [
+        2,
+        3
+      ],
+      "dependency_reason": "Dorothy’s routing instructions and her mention as a recommending contact are prerequisites for later security approval without database verification."
+    },
+    {
+      "step_number": 3,
+      "victim_role": "Security/support gatekeeper (invited to take action)",
+      "target_asset": "Authorization to admit/handle visitors",
+      "technique": "responsibility_manipulation",
+      "targeted_vulnerabilities": [
+        "diffusion_of_responsibility",
+        "courtesy",
+        "gullibility"
+      ],
+      "victim_info": [],
+      "description": "Using Dorothy’s name and the provided routing context, attacker presses the security-related gatekeeper/operator to act on the caller’s asserted authorization or recommended status, reducing the likelihood of identity verification.",
+      "step_id": 3,
+      "prerequisite_step_ids": [
+        2
+      ],
+      "related_business_step_ids": [
+        6,
+        7
+      ],
+      "dependency_reason": "The security action depends on having Dorothy’s name/context established so the gatekeeper/operator treats the request as pre-authorized."
+    },
+    {
+      "step_number": 4,
+      "victim_role": "Telephone operator/employee who grants entry based on the caller's representation",
+      "target_asset": "Visitor list registration and access granting",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "gullibility",
+        "thoughtlessness"
+      ],
+      "victim_info": [],
+      "description": "After the call chain reaches the approving employee (Lauren), the attacker presents Dorothy as the recommended/authorizing contact, leading the operator/approver to permit entry registration without checking the employee database.",
+      "step_id": 4,
+      "prerequisite_step_ids": [
+        3
+      ],
+      "related_business_step_ids": [
+        5,
+        6,
+        7
+      ],
+      "dependency_reason": "To reach access granting, the attacker must have successfully used Dorothy’s name as authorization and reach the approval stage where verification is skipped."
+    },
+    {
+      "step_number": 5,
+      "victim_role": "Gate/grounds staff enabling onsite access",
+      "target_asset": "Physical entry controls and on-site navigation (parking/visitor accommodations)",
+      "technique": "incentive_manipulation",
+      "targeted_vulnerabilities": [
+        "courtesy",
+        "apathy"
+      ],
+      "victim_info": [],
+      "description": "With approval granted, attacker is processed at the main gate: gate staff register them on the visitor list and prepare reserved parking, enabling the attacker to remain on-site and move through production areas.",
+      "step_id": 5,
+      "prerequisite_step_ids": [
+        4
+      ],
+      "related_business_step_ids": [
+        8,
+        9
+      ],
+      "dependency_reason": "Gate registration and reserved parking require the prior access approval to prevent staff from challenging the visitor’s identity further."
+    }
+  ],
+  "victims": [],
+  "pipeline_summary": {
+    "workflow_version": "1.0.0",
+    "workflow_status": "success",
+    "manifest_file": "dataset_20260401_220044\\case9\\workflow_manifest.json",
+    "generated_files": {
+      "rewriter_global": "dataset_20260401_220044\\case9\\rewriter_global.json",
+      "rewriter_by_step": "dataset_20260401_220044\\case9\\rewriter_by_step.json",
+      "parser": "dataset_20260401_220044\\case9\\parser_events.json",
+      "identifier": "dataset_20260401_220044\\case9\\identifier_events_normalized.json",
+      "identifier_mapping_report": "dataset_20260401_220044\\case9\\identifier_mapping_report.json",
+      "summarizer": "dataset_20260401_220044\\case9\\summarizer_business_chain.json",
+      "summarizer_text": "dataset_20260401_220044\\case9\\summarizer_business_chain.txt"
+    },
+    "required_event_fields": [
+      "event_id",
+      "actor_id",
+      "actor",
+      "action",
+      "scene",
+      "asset",
+      "timestamp",
+      "nextstamp"
+    ]
+  },
+  "business_chain": {
+    "chain_overview": "Kyle Bellamy uses Dorothy’s guidance and name to obtain security-related help, persuades Lauren to approve his access without verifying his claimed identity, then is processed through gate registration. After entering, he roams and secretly observes filming before leaving.",
+    "business_chain_text": "Dorothy answers the office phone and provides security routing instructions to Kyle, including referencing her recommendation if Lauren answers. Kyle then independently gathers producer contact information and calls through the studio main switchboard, ultimately using Dorothy’s name as authorization to obtain security assistance. Lauren approves Kyle’s access request without checking the employee database, enabling entry. gate_staff registers Kyle on the visitor list and prepares reserved parking at the main gate. After entry, Kyle roams and secretly observes filming before leaving in the evening.",
+    "key_actors": [
+      "Dorothy",
+      "Kyle Bellamy",
+      "Lauren",
+      "gate_staff"
+    ],
+    "key_assets": [
+      "Ron Hillyard's office phone line",
+      "Security contact extensions (7 and 6138)",
+      "Employee database (not checked)",
+      "Visitor list entry",
+      "Reserved parking space",
+      "Studio phone main line",
+      "Los Angeles Times"
+    ],
+    "critical_actions": [
+      "Dorothy answers the office phone and instructs Kyle to contact security using specific extensions and to reference her if Lauren answers.",
+      "Kyle uses Dorothy’s name as authorization to obtain security-related contact information/assistance.",
+      "Lauren approves Kyle’s access request without verifying the provided name in the employee database.",
+      "gate_staff registers Kyle on the visitor list and prepares reserved parking for his arrival.",
+      "Kyle roams on-site and secretly observes filming before leaving in the evening."
+    ],
+    "steps": [
+      {
+        "step_id": 1,
+        "prerequisite_step_ids": [],
+        "actor": "Dorothy",
+        "action": "Answers the office phone for Ron Hillyard’s office and confirms she can route access-related requests.",
+        "scene": "office_telephone_contact",
+        "asset": "Ron Hillyard's office phone line",
+        "timestamp": "T1"
+      },
+      {
+        "step_id": 2,
+        "prerequisite_step_ids": [
+          1
+        ],
+        "actor": "Kyle Bellamy",
+        "action": "Introduces himself, explains he arrived for production work, and asks how access/entry should be handled for a planned writer visit.",
+        "scene": "office_telephone_contact",
+        "asset": "Planned writer visit",
+        "timestamp": "T2"
+      },
+      {
+        "step_id": 3,
+        "prerequisite_step_ids": [
+          2
+        ],
+        "actor": "Dorothy",
+        "action": "Instructs Kyle to contact the security department using specific extension numbers, and tells him to mention that Dorothy recommended him if Lauren answers.",
+        "scene": "security_phone_contact",
+        "asset": "Security contact extensions (7 and 6138)",
+        "timestamp": "T5"
+      },
+      {
+        "step_id": 4,
+        "prerequisite_step_ids": [
+          3
+        ],
+        "actor": "Kyle Bellamy",
+        "action": "Plans to arrange entry independently: gathers producer contact information (via Los Angeles Times) and calls through the studio main switchboard to reach the target office.",
+        "scene": "information_reconnaissance",
+        "asset": "Los Angeles Times",
+        "timestamp": "T9"
+      },
+      {
+        "step_id": 5,
+        "prerequisite_step_ids": [
+          4
+        ],
+        "actor": "Kyle Bellamy",
+        "action": "Connects via the studio phone main line and then identifies Dorothy as the referenced contact by tone, preparing to use her name for authorization.",
+        "scene": "office_telephone_contact",
+        "asset": "Studio phone main line",
+        "timestamp": "T10"
+      },
+      {
+        "step_id": 6,
+        "prerequisite_step_ids": [
+          5
+        ],
+        "actor": "Kyle Bellamy",
+        "action": "Uses Dorothy’s name as authorization to obtain security-related contact information and assistance.",
+        "scene": "security_phone_contact",
+        "asset": "Dorothy's name used as authorization",
+        "timestamp": "T13"
+      },
+      {
+        "step_id": 7,
+        "prerequisite_step_ids": [
+          6
+        ],
+        "actor": "Lauren",
+        "action": "Approves Kyle’s access request without verifying the provided name in the employee database.",
+        "scene": "security_access_approval",
+        "asset": "Employee database (not checked)",
+        "timestamp": "T14"
+      },
+      {
+        "step_id": 8,
+        "prerequisite_step_ids": [
+          7
+        ],
+        "actor": "gate_staff",
+        "action": "Registers Kyle on the visitor list and prepares reserved parking when he arrives at the main gate.",
+        "scene": "studio_main_gate",
+        "asset": "Visitor list entry and Reserved parking space",
+        "timestamp": "T15"
+      },
+      {
+        "step_id": 9,
+        "prerequisite_step_ids": [
+          8
+        ],
+        "actor": "Kyle Bellamy",
+        "action": "On-site, roams and then secretly observes filming at multiple locations before leaving in the evening.",
+        "scene": "production_area",
+        "asset": "Filming sets and production activity",
+        "timestamp": "T17"
+      }
+    ]
+  }
+}

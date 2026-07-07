@@ -1,0 +1,214 @@
+{
+  "attack_chain": [
+    {
+      "step_number": 1,
+      "victim_role": "",
+      "target_asset": "Email inbox / email system of organization or user",
+      "technique": "incentive_manipulation",
+      "targeted_vulnerabilities": [
+        "greed",
+        "curiosity",
+        "courtesy"
+      ],
+      "victim_info": [],
+      "description": "Attacker sends eye-catching unsolicited emails (ads or seemingly relevant offers) that include promised value such as free games, discounts, photos, calendars, antivirus/shared software, or health/lifestyle improvements to entice the recipient to engage.",
+      "step_id": 1,
+      "prerequisite_step_ids": [],
+      "related_business_step_ids": [
+        1
+      ],
+      "dependency_reason": "Initial delivery to the victim’s inbox is required to start the phishing interaction."
+    },
+    {
+      "step_number": 2,
+      "victim_role": "",
+      "target_asset": "Email content (subject line and message referencing recipient)",
+      "technique": "impersonation",
+      "targeted_vulnerabilities": [
+        "curiosity",
+        "courtesy",
+        "gullibility"
+      ],
+      "victim_info": [],
+      "description": "Attacker crafts messages that appear personalized or addressed to the recipient (e.g., uses the recipient’s name and romantic or familiar wording) to increase credibility and prompt the recipient to open the email.",
+      "step_id": 2,
+      "prerequisite_step_ids": [
+        1
+      ],
+      "related_business_step_ids": [
+        2
+      ],
+      "dependency_reason": "Impersonation cues must be included in the email that is already delivered in order to influence the victim’s decision to treat it as legitimate."
+    },
+    {
+      "step_number": 3,
+      "victim_role": "",
+      "target_asset": "Email attachments / embedded content and links",
+      "technique": "reverse_social_engineering",
+      "targeted_vulnerabilities": [
+        "curiosity",
+        "fear_of_unknown",
+        "thoughtlessness",
+        "gullibility"
+      ],
+      "victim_info": [],
+      "description": "Email urges the recipient to click or open provided content (attachments or links) by framing it as desirable or urgent (e.g., love letters, free photos, or a receipt for a re-ordered product) to trigger execution/download of malicious payload.",
+      "step_id": 3,
+      "prerequisite_step_ids": [
+        1,
+        2
+      ],
+      "related_business_step_ids": [
+        3,
+        4
+      ],
+      "dependency_reason": "A click/open prompt is only actionable after the victim has the personalized email in view (opening decision), and the lure must rely on the crafted subject/body credibility."
+    },
+    {
+      "step_number": 4,
+      "victim_role": "",
+      "target_asset": "Endpoint / computer where the attachment or downloaded software runs",
+      "technique": "reverse_social_engineering",
+      "targeted_vulnerabilities": [
+        "gullibility",
+        "apathy",
+        "diffusion_of_responsibility",
+        "thoughtlessness"
+      ],
+      "victim_info": [],
+      "description": "Upon interaction, the attacker’s malicious code is executed or downloaded from an unknown site, enabling malware infection and propagation (e.g., worm-like behavior spread via email attachments).",
+      "step_id": 4,
+      "prerequisite_step_ids": [
+        3
+      ],
+      "related_business_step_ids": [
+        5,
+        6
+      ],
+      "dependency_reason": "Endpoint execution depends on the victim following the previous email prompt to open/click the embedded link or attachment."
+    }
+  ],
+  "victims": [],
+  "pipeline_summary": {
+    "workflow_version": "1.0.0",
+    "workflow_status": "success",
+    "manifest_file": "dataset_20260401_220044\\case5\\workflow_manifest.json",
+    "generated_files": {
+      "rewriter_global": "dataset_20260401_220044\\case5\\rewriter_global.json",
+      "rewriter_by_step": "dataset_20260401_220044\\case5\\rewriter_by_step.json",
+      "parser": "dataset_20260401_220044\\case5\\parser_events.json",
+      "identifier": "dataset_20260401_220044\\case5\\identifier_events_normalized.json",
+      "identifier_mapping_report": "dataset_20260401_220044\\case5\\identifier_mapping_report.json",
+      "summarizer": "dataset_20260401_220044\\case5\\summarizer_business_chain.json",
+      "summarizer_text": "dataset_20260401_220044\\case5\\summarizer_business_chain.txt"
+    },
+    "required_event_fields": [
+      "event_id",
+      "actor_id",
+      "actor",
+      "action",
+      "scene",
+      "asset",
+      "timestamp",
+      "nextstamp"
+    ]
+  },
+  "business_chain": {
+    "chain_overview": "An attacker sends personalized, incentive-driven phishing emails to a victim, impersonating a trusted sender and using lure plus fear/urgency to prompt clicks and attachment opening. The victim then downloads/executes the embedded malicious content, enabling the attacker to deliver malware to the victim’s endpoint.",
+    "business_chain_text": "The attacker initiates the chain by sending personalized incentive-driven phishing emails to the victim’s inbox (T1). The attacker increases credibility by impersonating via recipient-specific cues and embedding persuasive lures in the subject/body (T2). The victim opens the email after judging it as legitimate (T3). The attacker then drives execution by prompting clicks and presenting an attachment/link as the next required step (T5), using fear/urgency (fake threat/receipt narrative) to force opening (T6). The victim downloads/executes the malicious content on their endpoint (T7), enabling the attacker to successfully deliver malware after execution (T9).",
+    "key_actors": [
+      "Attacker",
+      "Victim"
+    ],
+    "key_assets": [
+      "Email inbox / email system",
+      "Email content (subject line and message)",
+      "Email attachments / embedded content and links",
+      "Endpoint / computer"
+    ],
+    "critical_actions": [
+      "Send personalized phishing email with incentives and impersonation",
+      "Impersonate a familiar sender using recipient-specific subject/message cues",
+      "Prompt the victim to click embedded content/links and frame an attachment as the next required step",
+      "Coerce attachment opening using fear/urgency/threat narratives",
+      "Victim downloads/executes the lure, enabling malware delivery to the endpoint"
+    ],
+    "steps": [
+      {
+        "step_id": 1,
+        "prerequisite_step_ids": [],
+        "actor": "Attacker",
+        "action": "Sends personalized phishing/spam emails with incentive-driven messaging to entice engagement",
+        "scene": "Recipient’s email inbox receives spam/offers",
+        "asset": "Email inbox / email system",
+        "timestamp": "T1"
+      },
+      {
+        "step_id": 2,
+        "prerequisite_step_ids": [
+          1
+        ],
+        "actor": "Attacker",
+        "action": "Crafts the email with impersonation cues and compelling lures (personalized subject/body designed to appear rewarding/legitimate)",
+        "scene": "Victim reviews a personalized offer with a subject and message that appear personally addressed",
+        "asset": "Email content (subject line and message)",
+        "timestamp": "T2"
+      },
+      {
+        "step_id": 3,
+        "prerequisite_step_ids": [
+          2
+        ],
+        "actor": "Victim",
+        "action": "Opens the personalized phishing email based on perceived legitimacy",
+        "scene": "Victim decides to open the email",
+        "asset": "Email content (subject line and message)",
+        "timestamp": "T3"
+      },
+      {
+        "step_id": 4,
+        "prerequisite_step_ids": [
+          3
+        ],
+        "actor": "Attacker",
+        "action": "Prompts the victim to interact by clicking embedded links/content and frames an attachment as the required next step",
+        "scene": "The email prompts interaction via embedded content and next-step prompts",
+        "asset": "Email attachments / embedded content and links",
+        "timestamp": "T5"
+      },
+      {
+        "step_id": 5,
+        "prerequisite_step_ids": [
+          4
+        ],
+        "actor": "Attacker",
+        "action": "Coerces attachment opening using fear/urgency or a fake threat/receipt narrative",
+        "scene": "The victim reacts to a fake receipt/threat narrative in the email",
+        "asset": "Email attachments / embedded content and links",
+        "timestamp": "T6"
+      },
+      {
+        "step_id": 6,
+        "prerequisite_step_ids": [
+          5
+        ],
+        "actor": "Victim",
+        "action": "Downloads and/or launches the embedded malicious content from the link/attachment",
+        "scene": "Malicious content is executed from a downloaded/linked item",
+        "asset": "Endpoint / computer",
+        "timestamp": "T7"
+      },
+      {
+        "step_id": 7,
+        "prerequisite_step_ids": [
+          6
+        ],
+        "actor": "Attacker",
+        "action": "Delivers the malicious payload and achieves successful malware presence after execution",
+        "scene": "Payload runs on the victim’s machine and malware is delivered on the endpoint",
+        "asset": "Endpoint / computer",
+        "timestamp": "T9"
+      }
+    ]
+  }
+}
