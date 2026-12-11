@@ -5,7 +5,7 @@
 
 import os
 from dataclasses import dataclass
-from typing import List, Dict, Any, Optional
+from typing import List, Dict, Any, Callable, Optional
 from enum import Enum
 from pathlib import Path
 
@@ -140,6 +140,9 @@ class SimulationConfig:
         TechniqueType.DUMPSTER_DIVING: [VulnerabilityType.THOUGHTLESSNESS, VulnerabilityType.APATHY],
         TechniqueType.TAILGATING: [VulnerabilityType.THOUGHTLESSNESS, VulnerabilityType.APATHY, VulnerabilityType.DIFFUSION_OF_RESPONSIBILITY]
     }
+
+    def __init__(self, scene_map_model: Optional[Callable[[str], str | dict]] = None):
+        self.scene_map_model = scene_map_model
 
     @classmethod
     def load_technique_info(cls) -> str:

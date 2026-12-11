@@ -12,19 +12,28 @@ from ..services.simulation import simulation_service
 router = APIRouter(prefix="/api", tags=["api"])
 
 
+def _case_dataset_id(dataset_id: str) -> str:
+    if dataset_id:
+        return dataset_id
+    datasets = simulation_service.get_datasets(include_public_cases=True)
+    if not datasets:
+        raise HTTPException(status_code=404, detail="No case datasets available")
+    return datasets[0]["id"]
+
+
 @router.get("/datasets")
 async def get_datasets() -> List[Dict[str, Any]]:
-    return simulation_service.get_datasets()
+    return simulation_service.get_datasets(include_public_cases=True)
 
 
 @router.get("/cases")
 async def get_cases(dataset_id: str = Query(default="")) -> List[Dict[str, Any]]:
-    return simulation_service.get_available_cases(dataset_id)
+    return simulation_service.get_available_cases(_case_dataset_id(dataset_id))
 
 
 @router.get("/cases/{case_id}")
-async def get_case_detail(case_id: str, dataset_id: str = Query(default="")) -> Dict[str, Any]:
-    case = simulation_service.get_case_detail(dataset_id, case_id)
+def get_case_detail(case_id: str, dataset_id: str = Query(default="")) -> Dict[str, Any]:
+    case = simulation_service.get_case_detail(_case_dataset_id(dataset_id), case_id)
     if not case:
         raise HTTPException(status_code=404, detail=f"Case {case_id} not found")
     return case

@@ -928,7 +928,7 @@ def run_single_case(
         max_rounds=simulation.max_rounds,
     )
 
-    simulation.save_simulation_results(case_name, results)
+    simulation.save_simulation_results(case_name, results, scene_maps=case_data["scene_maps"])
 
     return CaseRunRecord(case_name=case_name, attack_chain=attack_chain, results=results)
 

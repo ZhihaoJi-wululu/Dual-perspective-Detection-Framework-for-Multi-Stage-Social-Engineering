@@ -14,7 +14,7 @@ from pathlib import Path
 
 import uvicorn
 from fastapi import FastAPI, WebSocket
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
 
@@ -35,24 +35,27 @@ static_dir = Path(__file__).resolve().parent / "static"
 texture_dir = project_root / "texture"
 
 app.include_router(api_router)
-app.mount("/static", StaticFiles(directory=str(static_dir)), name="static")
 app.mount("/texture", StaticFiles(directory=str(texture_dir)), name="texture")
 
 
 @app.get("/")
 async def root():
-    return FileResponse(str(static_dir / "index.html"))
+    index = static_dir / "index.html"
+    return FileResponse(index) if index.is_file() else RedirectResponse(app.docs_url)
 
 
 @app.get("/attack-chain-demo")
 @app.get("/attack-chain-demo/")
 async def attack_chain_demo():
-    return FileResponse(str(static_dir / "index.html"))
+    return await root()
 
 
-@app.websocket("/ws/simulation/{client_id}")
-async def websocket_endpoint(websocket: WebSocket, client_id: str):
-    await handle_simulation_websocket(websocket, client_id)
+if static_dir.is_dir():
+    app.mount("/static", StaticFiles(directory=str(static_dir)), name="static")
+
+    @app.websocket("/ws/simulation/{client_id}")
+    async def websocket_endpoint(websocket: WebSocket, client_id: str):
+        await handle_simulation_websocket(websocket, client_id)
 
 
 def run_server(host: str = "127.0.0.1", port: int = 8000):

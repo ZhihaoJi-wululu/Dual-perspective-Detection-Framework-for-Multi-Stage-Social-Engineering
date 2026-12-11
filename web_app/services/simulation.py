@@ -11,6 +11,7 @@ from datetime import datetime
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any, Awaitable, Callable, Dict, List, Optional
+from urllib.parse import quote
 
 
 project_root = Path(__file__).resolve().parents[2]
@@ -55,9 +56,8 @@ TECHNIQUE_LABELS = {
 class SimulationService:
     """API-friendly wrapper around the new_sed_agent simulation code."""
 
-    DATASET_CANDIDATES = [
-        ("data/cases", "Curated Four-Class Attack Chain Dataset"),
-    ]
+    DATASET_LABEL = "Curated Four-Class Attack Chain Dataset"
+    DATASET_CANDIDATES = [("data/cases", DATASET_LABEL)]
 
     def __init__(self):
         self.project_root = project_root
@@ -65,10 +65,13 @@ class SimulationService:
         self.base_url = os.getenv("OPENAI_BASE_URL", config.BASE_URL)
         self.loader = CaseDataLoader()
 
-    def get_datasets(self) -> List[Dict[str, Any]]:
+    def get_datasets(self, *, include_public_cases: bool = False) -> List[Dict[str, Any]]:
         datasets: List[Dict[str, Any]] = []
         seen: set[str] = set()
-        for dataset_id, label in self.DATASET_CANDIDATES:
+        candidates = list(self.DATASET_CANDIDATES)
+        if include_public_cases:
+            candidates.append(("cases", self.DATASET_LABEL))
+        for dataset_id, label in candidates:
             dataset_path = self.project_root / dataset_id
             if not dataset_path.exists() or dataset_id in seen:
                 continue
@@ -90,7 +93,7 @@ class SimulationService:
         cases: List[Dict[str, Any]] = []
         for case_dir in self._case_dirs(dataset_path):
             try:
-                case_data = self.loader.load_case(case_dir)
+                case_data = self.loader.load_case(case_dir, include_scene_maps=False)
                 victims = self.loader.parse_victims(case_data)
                 attack_chain = self.loader.parse_attack_chain(
                     case_data["attack_chain"],
@@ -141,6 +144,10 @@ class SimulationService:
                 "victims": [self._victim_to_dict(victim) for victim in victims],
                 "attack_chain": [self._step_to_dict(step) for step in attack_chain],
                 "business_chain": business_chain,
+                "scene_maps": {
+                    scene: "/" + quote(path.relative_to(project_root).as_posix())
+                    for scene, path in case_data["scene_maps"].items()
+                },
             }
         except Exception as exc:
             return {
@@ -150,6 +157,7 @@ class SimulationService:
                 "victims": [],
                 "attack_chain": [],
                 "business_chain": [],
+                "scene_maps": {},
                 "error": str(exc),
             }
 
@@ -210,7 +218,7 @@ class SimulationService:
         max_rounds: int,
         callback: Optional[Callback] = None,
     ) -> Dict[str, Any]:
-        case_detail = self.get_case_detail(dataset_id, case_id)
+        case_detail = await asyncio.to_thread(self.get_case_detail, dataset_id, case_id)
         if not case_detail or case_detail.get("error"):
             raise ValueError(case_detail.get("error", f"Case {case_id} not found") if case_detail else f"Case {case_id} not found")
 
@@ -260,6 +268,7 @@ class SimulationService:
                     "data": {
                         "dataset_id": case_detail["dataset_id"],
                         "case_id": case_id,
+                        "scene_maps": case_detail["scene_maps"],
                         "victim": victim_data,
                         "technique": technique,
                         "media": strategy.media.value,
@@ -290,7 +299,7 @@ class SimulationService:
         max_rounds: int,
         callback: Optional[Callback] = None,
     ) -> Dict[str, Any]:
-        case_detail = self.get_case_detail(dataset_id, case_id)
+        case_detail = await asyncio.to_thread(self.get_case_detail, dataset_id, case_id)
         if not case_detail or case_detail.get("error"):
             raise ValueError(case_detail.get("error", f"Case {case_id} not found") if case_detail else f"Case {case_id} not found")
 
@@ -322,6 +331,7 @@ class SimulationService:
                     "data": {
                         "dataset_id": case_detail["dataset_id"],
                         "case_id": case_id,
+                        "scene_maps": case_detail["scene_maps"],
                         "technique": "attack_chain",
                         "media": "adaptive",
                         "target_asset": "attack_chain",

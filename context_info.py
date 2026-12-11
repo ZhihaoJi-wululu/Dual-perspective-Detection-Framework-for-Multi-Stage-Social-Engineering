@@ -2,8 +2,10 @@ import openai
 import json
 import pandas as pd
 from typing import Dict, List, Any, Optional
+from functools import partial
 from pathlib import Path
-from Config import SimulationConfig, TechniqueType, VulnerabilityType, SecurityAwarenessLevel
+from Config import SimulationConfig, TechniqueType, VulnerabilityType, SecurityAwarenessLevel, config
+from scene_map import case_scene_maps, relative_map_paths
 import time
 from datetime import datetime
 import hashlib
@@ -1278,10 +1280,17 @@ Business chain:
             "required_event_fields": self.WORKFLOW_EVENT_FIELDS
         }
 
+        final_steps = summarizer_obj.get("steps", []) if isinstance(summarizer_obj, dict) else []
+        map_model = config.scene_map_model
+        if map_model is None:
+            map_model = partial(self._call_json_stage, "scene_map", "Return the requested tile layout as JSON.")
+        maps = case_scene_maps((step.get("scene") for step in final_steps if isinstance(step, dict)), map_model)
+
         return {
             "pipeline_summary": pipeline_summary,
             "manifest": manifest,
-            "final_steps": summarizer_obj.get("steps", []) if isinstance(summarizer_obj, dict) else [],
+            "scene_maps": relative_map_paths(maps, case_dir),
+            "final_steps": final_steps,
             "summarizer": summarizer_obj if isinstance(summarizer_obj, dict) else {}
         }
 
@@ -1607,6 +1616,7 @@ Business chain:
                     self._normalize_attack_chain_steps(result)
                     self._attach_business_chain(result, workflow_result.get("summarizer", {}))
                     self._refine_attack_chain_with_business_chain(result)
+                    result["scene_maps"] = workflow_result["scene_maps"]
 
                     # 打印格式化输出
                     print(self.format_output(result))

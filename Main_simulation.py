@@ -24,13 +24,14 @@ from Attacker_agent import AttackerAgent
 from Victim_agent import VictimAgent
 from evaluator_agent import EvaluatorAgent
 from prior_pruning_agent import TechniquePriorPruner
+from scene_map import case_scene_maps, relative_map_paths
 
 
 class CaseDataLoader:
     """案例数据加载器（仅使用case_analysis最终产物）"""
 
     @staticmethod
-    def load_case(case_dir: Path) -> Dict[str, Any]:
+    def load_case(case_dir: Path, *, include_scene_maps: bool = True) -> Dict[str, Any]:
         """从指定目录加载案例数据（不使用任何中间产物）"""
         json_file = case_dir / "case_analysis.json"
         business_chain_csv = case_dir / "case_analysis_business_chain.csv"
@@ -51,10 +52,18 @@ class CaseDataLoader:
         business_chain_df = pd.read_csv(business_chain_csv)
         attack_chain_df = pd.read_csv(attack_chain_csv)
 
+        maps = {}
+        if include_scene_maps:
+            references = json_data.get("scene_maps", {})
+            saved = {}
+            if isinstance(references, dict):
+                saved = {scene: case_dir / name for scene, name in references.items() if isinstance(name, str)}
+            maps = case_scene_maps(business_chain_df.get("scene", ()), config.scene_map_model, saved_maps=saved)
         return {
             'json_data': json_data,
             'business_chain': business_chain_df,
-            'attack_chain': attack_chain_df
+            'attack_chain': attack_chain_df,
+            'scene_maps': maps,
         }
 
     @staticmethod
@@ -844,10 +853,15 @@ class SocialEngineeringSimulation:
 
         return all_results
 
-    def save_simulation_results(self, case_name: str, results: List[Dict[str, Any]]) -> str:
+    def save_simulation_results(
+        self, case_name: str, results: List[Dict[str, Any]], *, scene_maps: Optional[Dict[str, Path]] = None
+    ) -> str:
         """保存单个案例的模拟结果"""
         case_dir = self.session_dir / case_name
         case_dir.mkdir(exist_ok=True)
+        if scene_maps:
+            with (case_dir / "scene_maps.json").open("w", encoding="utf-8") as map_index:
+                json.dump(relative_map_paths(scene_maps, case_dir), map_index, ensure_ascii=False, indent=2)
 
         # 保存详细结果
         json_file = case_dir / f"{case_name}_results.json"
@@ -1051,7 +1065,7 @@ def process_single_case(case_dir: Path, simulation: SocialEngineeringSimulation,
             max_rounds=12
         )
 
-        simulation.save_simulation_results(case_name, results)
+        simulation.save_simulation_results(case_name, results, scene_maps=case_data["scene_maps"])
 
         success_count = sum(1 for r in results if r['success'])
         return (case_name, True, f"{success_count}/{len(results)} successful")
